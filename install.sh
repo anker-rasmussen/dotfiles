@@ -37,27 +37,27 @@ link "$DOTFILES/home/.bash_logout"            "$HOME/.bash_logout"
 link "$DOTFILES/home/.gitconfig"              "$HOME/.gitconfig"
 link "$DOTFILES/home/.config/starship.toml"   "$HOME/.config/starship.toml"
 
-# VS Code (OS-detected target)
+# VS Code (OS-detected target). On Linux, link any of {Code, Code - OSS} that exist.
+vscode_targets=()
 case "$(uname -s)" in
     Darwin)
-        vscode_user="$HOME/Library/Application Support/Code/User"
+        vscode_targets+=("$HOME/Library/Application Support/Code/User")
         ;;
     Linux)
-        if [ -d "$HOME/.config/Code/User" ]; then
-            vscode_user="$HOME/.config/Code/User"
-        else
-            vscode_user="$HOME/.config/Code - OSS/User"
-        fi
+        for d in "$HOME/.config/Code/User" "$HOME/.config/Code - OSS/User"; do
+            [ -d "$d" ] && vscode_targets+=("$d")
+        done
+        # If neither exists, default to Code - OSS so a fresh machine still gets linked.
+        [ ${#vscode_targets[@]} -eq 0 ] && vscode_targets+=("$HOME/.config/Code - OSS/User")
         ;;
     *)
         echo "  skip    VS Code (unsupported OS: $(uname -s))"
-        vscode_user=""
         ;;
 esac
-if [ -n "$vscode_user" ]; then
+for vscode_user in "${vscode_targets[@]}"; do
     mkdir -p "$vscode_user"
     link "$DOTFILES/vscode/User/settings.json" "$vscode_user/settings.json"
-fi
+done
 
 # Render fastfetch logo for this host
 "$DOTFILES/home/.config/fastfetch/render.sh"
