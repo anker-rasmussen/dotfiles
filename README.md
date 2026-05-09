@@ -57,15 +57,19 @@ Excluded by design:
 
 ## First run on a home machine (Tailscale fleet)
 
-After `./install.sh` symlinks `~/.ssh/config`, you still need to (a) join the tailnet and (b) push your public key to each host:
-
 ```bash
-./install.sh                       # default: --profile=home
-sudo tailscale up                  # browser auth flow
-./scripts/ssh-bootstrap.sh         # interactive: ssh-copy-id to every Host entry
+sudo tailscale up      # join the tailnet first (browser auth)
+./install.sh           # default: --profile=home
 ```
 
-`ssh-bootstrap.sh` parses `~/.ssh/config`, generates `~/.ssh/id_ed25519` if you don't have one yet, and runs `ssh-copy-id` for each concrete Host entry. Idempotent — re-running on a partial fleet just tops up the missing ones. Use `--dry-run` to preview the host list without connecting.
+At the end of a home-profile install, `install.sh` prompts to run `scripts/ssh-bootstrap.sh` interactively. It parses `~/.ssh/config`, generates `~/.ssh/id_ed25519` if missing, and runs `ssh-copy-id` for every concrete Host entry — you type the password once per host. Answer `n` at the prompt to defer (no Tailscale yet, etc.); you can run the script standalone later:
+
+```bash
+./scripts/ssh-bootstrap.sh             # interactive
+./scripts/ssh-bootstrap.sh --dry-run   # just print the host list
+```
+
+Idempotent — re-running tops up only the hosts that don't yet have your key.
 
 ## macOS
 
