@@ -140,3 +140,10 @@ if [ "$backed_up" = "1" ]; then
     echo
     echo "Existing files backed up to: $BACKUP"
 fi
+
+# Home profile: nudge toward the SSH key push step. (Needs Tailscale up first.)
+if [ "$PROFILE" = "home" ] && [ -x "$DOTFILES/scripts/ssh-bootstrap.sh" ]; then
+    echo
+    echo "Tip: once Tailscale is up, run ./scripts/ssh-bootstrap.sh to push your"
+    echo "     SSH key to every fleet host listed in ~/.ssh/config."
+fi

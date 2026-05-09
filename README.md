@@ -48,11 +48,24 @@ Common across both: GNU userland (bash/coreutils/findutils/gnu-sed), modern CLI 
 | `macos/defaults.sh` | Tasteful macOS system defaults (run once) |
 | `macos/wallpaper.sh` | Sets desktop wallpaper from `wallpapers/` |
 | `wallpapers/` | Drop images here; first file alphabetically wins |
+| `scripts/ssh-bootstrap.sh` | Pushes your SSH key to every host in `~/.ssh/config` |
 
 Excluded by design:
 - `~/.bashrc`, `~/.zshrc`, `~/.config/{kitty,btop}` — managed by [ML4W](https://github.com/mylinuxforwork/dotfiles) on Linux
 - KDE/Plasma settings, app state, browser profiles, Steam, etc.
 - Anything with credentials (`glab-cli`, `veilid`, AI tool dirs, `.aws/`, SSH keys)
+
+## First run on a home machine (Tailscale fleet)
+
+After `./install.sh` symlinks `~/.ssh/config`, you still need to (a) join the tailnet and (b) push your public key to each host:
+
+```bash
+./install.sh                       # default: --profile=home
+sudo tailscale up                  # browser auth flow
+./scripts/ssh-bootstrap.sh         # interactive: ssh-copy-id to every Host entry
+```
+
+`ssh-bootstrap.sh` parses `~/.ssh/config`, generates `~/.ssh/id_ed25519` if you don't have one yet, and runs `ssh-copy-id` for each concrete Host entry. Idempotent — re-running on a partial fleet just tops up the missing ones. Use `--dry-run` to preview the host list without connecting.
 
 ## macOS
 
