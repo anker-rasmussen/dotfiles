@@ -90,6 +90,11 @@ fi
 "$DOTFILES/home/.config/fastfetch/render.sh"
 echo "  render  ~/.config/fastfetch/logo.txt"
 
+# macOS wallpaper (no-op if wallpapers/ is empty)
+if [ "$(uname -s)" = "Darwin" ]; then
+    "$DOTFILES/macos/wallpaper.sh"
+fi
+
 if [ "$backed_up" = "1" ]; then
     echo
     echo "Existing files backed up to: $BACKUP"

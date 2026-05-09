@@ -18,6 +18,8 @@ Cross-platform dev-environment configs (Linux + macOS).
 | `vscode/extensions.txt` | Replayed by `install.sh` via `code --install-extension` |
 | `macos/Brewfile` | CLI deps + GUI casks (Rectangle, Chrome, OrbStack, etc.) |
 | `macos/bootstrap.sh` | Xcode CLT → Homebrew → `brew bundle` |
+| `macos/wallpaper.sh` | Sets desktop wallpaper from `wallpapers/` via osascript |
+| `wallpapers/` | Drop images here; first file alphabetically wins |
 
 Excluded by design:
 - `~/.bashrc`, `~/.zshrc`, `~/.config/{kitty,btop}` — managed by [ML4W](https://github.com/mylinuxforwork/dotfiles)
@@ -63,6 +65,21 @@ code --list-extensions | sort > vscode/extensions.txt
 ```
 
 On macOS the VS Code cask doesn't add `code` to PATH automatically; `install.sh` falls back to `/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code` directly so this works on a fresh machine.
+
+## Fonts
+
+The Brewfile installs `font-jetbrains-mono-nerd-font`, which is what the alacritty + ghostty configs in this repo reference. Add more nerd fonts (e.g. `font-fira-code-nerd-font`, `font-hack-nerd-font`) to the Brewfile if you want alternatives available.
+
+## Wallpaper
+
+Drop an image into `wallpapers/` (jpg/png/heic/tiff). On macOS, `install.sh` runs `macos/wallpaper.sh`, which sets the **first file alphabetically** as the wallpaper across every screen via AppleScript. To set manually:
+
+```bash
+./macos/wallpaper.sh                    # uses first file in wallpapers/
+./macos/wallpaper.sh /path/to/img.jpg   # explicit path
+```
+
+If `wallpapers/` is empty, the script prints a `skip` line and exits cleanly — install never fails because of a missing wallpaper.
 
 ## Per-host fastfetch logo
 
