@@ -3,4 +3,6 @@
 #
 
 [[ -f ~/.bashrc ]] && . ~/.bashrc
-export PATH="/home/broadcom/flutter/bin:$PATH"
+
+# Flutter (only if installed for this user)
+[ -d "$HOME/flutter/bin" ] && export PATH="$HOME/flutter/bin:$PATH"

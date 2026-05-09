@@ -1,17 +1,17 @@
 [init]
 	defaultBranch = master
 [credential "https://github.com"]
-	helper = 
-	helper = !/usr/bin/gh auth git-credential
+	helper =
+	helper = !gh auth git-credential
 [credential "https://gist.github.com"]
-	helper = 
-	helper = !/usr/bin/gh auth git-credential
+	helper =
+	helper = !gh auth git-credential
 [user]
 	name = anker-rasmussen
 	email = anker@rasmussen.engineering
 [credential "https://gitlab.com"]
-	helper = 
-	helper = !/usr/bin/glab auth git-credential
+	helper =
+	helper = !glab auth git-credential
 [core]
 	editor = vim
 [push]
