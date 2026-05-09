@@ -15,7 +15,8 @@ Cross-platform dev-environment configs (Linux + macOS).
 | `home/.config/nvim/` | Single-file `init.vim` |
 | `home/.config/starship.toml` | Prompt |
 | `vscode/User/settings.json` | OS-detected install target |
-| `macos/Brewfile` | CLI deps + GUI casks (Rectangle, Raycast, etc.) |
+| `vscode/extensions.txt` | Replayed by `install.sh` via `code --install-extension` |
+| `macos/Brewfile` | CLI deps + GUI casks (Rectangle, Chrome, OrbStack, etc.) |
 | `macos/bootstrap.sh` | Xcode CLT → Homebrew → `brew bundle` |
 
 Excluded by design:
@@ -52,6 +53,16 @@ SKIP_BOOTSTRAP=1 ./install.sh
 ```
 
 Edit `macos/Brewfile` to add/remove tools, then re-run `./install.sh` (or `brew bundle --file=macos/Brewfile` directly).
+
+## VS Code extensions
+
+`vscode/extensions.txt` is the source of truth — one extension ID per line. `install.sh` runs `code --install-extension <id> --force` for each entry (idempotent). To capture the current set after installing something new:
+
+```bash
+code --list-extensions | sort > vscode/extensions.txt
+```
+
+On macOS the VS Code cask doesn't add `code` to PATH automatically; `install.sh` falls back to `/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code` directly so this works on a fresh machine.
 
 ## Per-host fastfetch logo
 
