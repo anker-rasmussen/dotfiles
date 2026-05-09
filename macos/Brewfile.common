@@ -1,5 +1,5 @@
-# macOS deps for this dotfiles repo.
-# Apply with: brew bundle --file=macos/Brewfile
+# macOS deps installed for every profile.
+# Applied by macos/bootstrap.sh together with Brewfile.<profile>.
 # Re-running is safe and idempotent.
 
 # ---- GNU userland (macOS ships old/BSD versions) ----
@@ -18,9 +18,9 @@ brew "neovim"
 brew "htop"
 brew "fastfetch"
 brew "starship"
+brew "tmux"
 
 # ---- Modern CLI essentials ----
-brew "tmux"
 brew "ripgrep"
 brew "fd"
 brew "fzf"
@@ -38,21 +38,12 @@ cask "ghostty"
 cask "alacritty"
 cask "visual-studio-code"
 
-# ---- Web dev ----
-brew "fnm"            # Node version manager (corepack → pnpm/yarn)
-
-# ---- Network / fleet ----
-cask "tailscale"      # joins the fleet (defcom/mincom/centcom/...)
+# ---- Browsers (Safari is default) ----
+cask "google-chrome"
+cask "firefox"
 
 # ---- Containers (no Docker Desktop) ----
 cask "orbstack"       # Docker-compatible runtime + lightweight Linux VMs
-
-# ---- Browsers (Safari is default) ----
-cask "google-chrome"  # primary DevTools target
-cask "firefox"        # secondary DevTools target
-
-# ---- HTTP / API client ----
-cask "bruno"          # open-source Postman alternative
 
 # ---- GUI apps: window mgmt + productivity ----
 cask "rectangle"      # tiling/snap window manager

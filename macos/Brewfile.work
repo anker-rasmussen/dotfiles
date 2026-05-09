@@ -1,0 +1,8 @@
+# Work-profile additions on top of Brewfile.common.
+# Applied with: ./install.sh --profile=work
+
+# ---- Web dev ----
+brew "fnm"            # Node version manager (corepack handles pnpm/yarn)
+
+# ---- API client ----
+cask "bruno"          # open-source Postman alternative

@@ -1,0 +1,17 @@
+# Home-profile additions on top of Brewfile.common.
+# Applied with: ./install.sh --profile=home (the default)
+
+# ---- Fleet / networking ----
+cask "tailscale"      # joins defcom/mincom/centcom/fieldcom/fleetcom/flightcom
+
+# Slot for dissertation toolchain — uncomment what you actually need on the
+# specific machine (these are not always wanted on a fresh install):
+#
+# brew "rustup-init"           # bootstraps rustup (then `rustup-init -y`)
+# brew "yosys"                 # FPGA synthesis (EE8 / iCE40)
+# brew "icestorm"
+# brew "nextpnr"
+# cask "logisim-evolution"
+# brew "pandoc"
+# cask "basictex"              # minimal LaTeX (basictex ~100MB vs mactex 5GB)
+# cask "zotero"                # references
