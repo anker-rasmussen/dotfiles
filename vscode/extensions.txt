@@ -1,8 +1,12 @@
 anthropic.claude-code
 dart-code.dart-code
 dart-code.flutter
+dbaeumer.vscode-eslint
 dtoplak.vscode-glsllint
+eamodio.gitlens
+editorconfig.editorconfig
 enkia.tokyo-night
+esbenp.prettier-vscode
 james-yu.latex-workshop
 mathematic.vscode-latex
 ms-azuretools.vscode-containers
@@ -15,6 +19,7 @@ ms-vscode-remote.remote-containers
 redhat.java
 rust-lang.rust-analyzer
 slevesque.shader
+streetsidesoftware.code-spell-checker
 tomoki1207.pdf
 vscjava.vscode-gradle
 vscjava.vscode-java-debug
