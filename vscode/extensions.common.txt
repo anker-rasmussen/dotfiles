@@ -1,0 +1,8 @@
+anthropic.claude-code
+eamodio.gitlens
+editorconfig.editorconfig
+enkia.tokyo-night
+ms-azuretools.vscode-containers
+ms-vscode-remote.remote-containers
+streetsidesoftware.code-spell-checker
+tomoki1207.pdf
