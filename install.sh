@@ -1,17 +1,50 @@
 #!/usr/bin/env bash
 # Symlink dotfiles into $HOME. Backs up any existing real files.
 # Idempotent: re-running is safe; symlinks already pointing at us are skipped.
+#
+# Usage:
+#   ./install.sh                    # default: --profile=home
+#   ./install.sh --profile=work     # work machine (no SSH fleet, web-dev casks)
+#   ./install.sh --profile=home     # personal machines (Tailscale, dissertation kit)
+#
+# Env:
+#   SKIP_BOOTSTRAP=1   skip macos/bootstrap.sh on Darwin (e.g. you manage brew yourself)
+#   DOTFILES_PROFILE   alternative to --profile flag
 
 set -euo pipefail
+
+PROFILE="${DOTFILES_PROFILE:-home}"
+for arg in "$@"; do
+    case "$arg" in
+        --profile=*) PROFILE="${arg#--profile=}" ;;
+        -h|--help)
+            sed -n '2,12p' "$0"
+            exit 0
+            ;;
+        *)
+            echo "install.sh: unknown argument: $arg" >&2
+            echo "Try --help" >&2
+            exit 2
+            ;;
+    esac
+done
+case "$PROFILE" in
+    work|home) ;;
+    *)
+        echo "install.sh: unknown profile '$PROFILE' (expected: work | home)" >&2
+        exit 2
+        ;;
+esac
+echo "==> Profile: $PROFILE"
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP="$HOME/.dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
 backed_up=0
 
-# On macOS, run the bootstrap (Xcode CLT + Homebrew + Brewfile) before symlinking,
+# On macOS, run the bootstrap (Xcode CLT + Homebrew + Brewfiles) before symlinking,
 # so the apps/binaries the configs reference are present. Set SKIP_BOOTSTRAP=1 to skip.
 if [ "$(uname -s)" = "Darwin" ] && [ "${SKIP_BOOTSTRAP:-0}" != "1" ]; then
-    "$DOTFILES/macos/bootstrap.sh"
+    "$DOTFILES/macos/bootstrap.sh" --profile="$PROFILE"
 fi
 
 link() {
@@ -33,7 +66,7 @@ link() {
 }
 
 # Directory-level symlinks (whole dirs we own end-to-end)
-for d in alacritty fastfetch ghostty git htop nvim; do
+for d in alacritty fastfetch ghostty git htop nvim tmux; do
     link "$DOTFILES/home/.config/$d" "$HOME/.config/$d"
 done
 
@@ -42,6 +75,11 @@ link "$DOTFILES/home/.bash_profile"           "$HOME/.bash_profile"
 link "$DOTFILES/home/.bash_logout"            "$HOME/.bash_logout"
 link "$DOTFILES/home/.gitconfig"              "$HOME/.gitconfig"
 link "$DOTFILES/home/.config/starship.toml"   "$HOME/.config/starship.toml"
+
+# SSH config — home profile only (work machines don't reach the personal fleet).
+if [ "$PROFILE" = "home" ] && [ -f "$DOTFILES/home/.ssh/config" ]; then
+    link "$DOTFILES/home/.ssh/config" "$HOME/.ssh/config"
+fi
 
 # VS Code (OS-detected target). On Linux, link any of {Code, Code - OSS} that exist.
 vscode_targets=()
@@ -65,8 +103,8 @@ for vscode_user in "${vscode_targets[@]}"; do
     link "$DOTFILES/vscode/User/settings.json" "$vscode_user/settings.json"
 done
 
-# VS Code extensions: replay vscode/extensions.txt via the `code` CLI.
-# Idempotent — `code --install-extension` is a no-op if the version is current.
+# VS Code extensions: replay common + per-profile lists via `code --install-extension`.
+# Idempotent — already-current extensions are no-ops.
 code_cli=""
 if command -v code >/dev/null 2>&1; then
     code_cli="code"
@@ -75,14 +113,17 @@ elif command -v code-oss >/dev/null 2>&1; then
 elif [ -x "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" ]; then
     code_cli="/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"
 fi
-if [ -n "$code_cli" ] && [ -f "$DOTFILES/vscode/extensions.txt" ]; then
+if [ -n "$code_cli" ]; then
     echo "==> Installing VS Code extensions via $code_cli"
-    while IFS= read -r ext || [ -n "$ext" ]; do
-        case "$ext" in ''|\#*) continue ;; esac
-        "$code_cli" --install-extension "$ext" --force >/dev/null
-        echo "  ext     $ext"
-    done < "$DOTFILES/vscode/extensions.txt"
-elif [ -f "$DOTFILES/vscode/extensions.txt" ]; then
+    for f in "$DOTFILES/vscode/extensions.common.txt" "$DOTFILES/vscode/extensions.$PROFILE.txt"; do
+        [ -f "$f" ] || continue
+        while IFS= read -r ext || [ -n "$ext" ]; do
+            case "$ext" in ''|\#*) continue ;; esac
+            "$code_cli" --install-extension "$ext" --force >/dev/null
+            echo "  ext     $ext"
+        done < "$f"
+    done
+else
     echo "  skip    VS Code extensions (no \`code\` CLI in PATH)"
 fi
 

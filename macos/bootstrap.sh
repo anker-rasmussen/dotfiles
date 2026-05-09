@@ -1,8 +1,26 @@
 #!/usr/bin/env bash
 # macos/bootstrap.sh — install Xcode CLT, Homebrew, and Brewfile deps.
 # Idempotent: re-running is safe.
+#
+# Usage:
+#   ./macos/bootstrap.sh                  # default: --profile=home
+#   ./macos/bootstrap.sh --profile=work
+#
+# install.sh on Darwin invokes this with the profile it was given.
 
 set -euo pipefail
+
+PROFILE="${DOTFILES_PROFILE:-home}"
+for arg in "$@"; do
+    case "$arg" in
+        --profile=*) PROFILE="${arg#--profile=}" ;;
+        *) echo "bootstrap.sh: unknown argument: $arg" >&2; exit 2 ;;
+    esac
+done
+case "$PROFILE" in
+    work|home) ;;
+    *) echo "bootstrap.sh: unknown profile '$PROFILE' (expected: work | home)" >&2; exit 2 ;;
+esac
 
 if [ "$(uname -s)" != "Darwin" ]; then
     echo "bootstrap.sh: not macOS (uname=$(uname -s)), skipping"
@@ -39,8 +57,11 @@ fi
 echo "==> brew update"
 brew update
 
-echo "==> brew bundle install (Brewfile)"
-brew bundle install --file="$DOTFILES/macos/Brewfile"
+echo "==> brew bundle install (Brewfile.common)"
+brew bundle install --file="$DOTFILES/macos/Brewfile.common"
+
+echo "==> brew bundle install (Brewfile.$PROFILE)"
+brew bundle install --file="$DOTFILES/macos/Brewfile.$PROFILE"
 
 echo
-echo "Bootstrap complete. Next: run ./install.sh from the repo root to symlink configs."
+echo "Bootstrap complete. Next: run ./install.sh --profile=$PROFILE from the repo root to symlink configs."
