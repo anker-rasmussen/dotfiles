@@ -1,0 +1,45 @@
+# macOS deps for this dotfiles repo.
+# Apply with: brew bundle --file=macos/Brewfile
+# Re-running is safe and idempotent.
+
+# ---- GNU userland (macOS ships old/BSD versions) ----
+brew "bash"           # /opt/homebrew/bin/bash 5.x; macOS ships 3.2
+brew "coreutils"
+brew "findutils"
+brew "gnu-sed"
+
+# ---- VCS / hosts (used by .gitconfig credential helpers) ----
+brew "git"
+brew "gh"
+brew "glab"
+
+# ---- Tools whose configs are tracked in this repo ----
+brew "neovim"
+brew "htop"
+brew "fastfetch"
+brew "starship"
+
+# ---- Modern CLI essentials ----
+brew "tmux"
+brew "ripgrep"
+brew "fd"
+brew "fzf"
+brew "jq"
+brew "bat"
+brew "eza"
+brew "tree"
+brew "wget"
+
+# ---- Fonts (referenced by alacritty + ghostty configs) ----
+cask "font-jetbrains-mono-nerd-font"
+
+# ---- Terminals + editor (configs tracked in this repo) ----
+cask "ghostty"
+cask "alacritty"
+cask "visual-studio-code"
+
+# ---- GUI apps: window mgmt + productivity ----
+cask "rectangle"      # tiling/snap window manager
+cask "alt-tab"        # Linux-style alt-tab
+cask "raycast"        # Spotlight replacement
+cask "stats"          # menubar system stats

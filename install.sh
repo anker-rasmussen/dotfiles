@@ -8,6 +8,12 @@ DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP="$HOME/.dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
 backed_up=0
 
+# On macOS, run the bootstrap (Xcode CLT + Homebrew + Brewfile) before symlinking,
+# so the apps/binaries the configs reference are present. Set SKIP_BOOTSTRAP=1 to skip.
+if [ "$(uname -s)" = "Darwin" ] && [ "${SKIP_BOOTSTRAP:-0}" != "1" ]; then
+    "$DOTFILES/macos/bootstrap.sh"
+fi
+
 link() {
     local src="$1" dst="$2"
     if [ -L "$dst" ]; then
