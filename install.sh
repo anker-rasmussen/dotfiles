@@ -65,6 +65,27 @@ for vscode_user in "${vscode_targets[@]}"; do
     link "$DOTFILES/vscode/User/settings.json" "$vscode_user/settings.json"
 done
 
+# VS Code extensions: replay vscode/extensions.txt via the `code` CLI.
+# Idempotent — `code --install-extension` is a no-op if the version is current.
+code_cli=""
+if command -v code >/dev/null 2>&1; then
+    code_cli="code"
+elif command -v code-oss >/dev/null 2>&1; then
+    code_cli="code-oss"
+elif [ -x "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" ]; then
+    code_cli="/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"
+fi
+if [ -n "$code_cli" ] && [ -f "$DOTFILES/vscode/extensions.txt" ]; then
+    echo "==> Installing VS Code extensions via $code_cli"
+    while IFS= read -r ext || [ -n "$ext" ]; do
+        case "$ext" in ''|\#*) continue ;; esac
+        "$code_cli" --install-extension "$ext" --force >/dev/null
+        echo "  ext     $ext"
+    done < "$DOTFILES/vscode/extensions.txt"
+elif [ -f "$DOTFILES/vscode/extensions.txt" ]; then
+    echo "  skip    VS Code extensions (no \`code\` CLI in PATH)"
+fi
+
 # Render fastfetch logo for this host
 "$DOTFILES/home/.config/fastfetch/render.sh"
 echo "  render  ~/.config/fastfetch/logo.txt"
