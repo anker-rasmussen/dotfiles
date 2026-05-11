@@ -21,19 +21,23 @@ cd ~/dotfiles
 |---|---|---|
 | **Use case** | Personal Linux box, personal Mac | Work-issued Mac (web dev) |
 | **Brewfile** | `Brewfile.common` + `Brewfile.home` | `Brewfile.common` + `Brewfile.work` |
-| **Extra brew** | Tailscale (slot for dissertation toolchain) | fnm, Bruno |
+| **Extra brew** | Tailscale, Chrome/Firefox, AltTab/Raycast/Stats (slot for dissertation toolchain) | fnm, Bruno |
 | **VS Code extras** | Rust / C++ / Java / Dart / LaTeX / shader | ESLint, Prettier |
+| **Git config** | Symlinked | Skipped (work keeps its own identity) |
 | **SSH config** | Symlinked (fleet hosts) | Skipped |
 
-Common across both: GNU userland (bash/coreutils/findutils/gnu-sed), modern CLI (ripgrep/fd/fzf/jq/bat/eza/tree/wget), configured tools (neovim/htop/fastfetch/starship/tmux), terminals (ghostty/alacritty), VS Code, Chrome/Firefox, OrbStack, Rectangle/AltTab/Raycast/Stats, JetBrains Mono Nerd Font, baseline VS Code extensions (claude-code, gitlens, editorconfig, tokyo-night theme, spell-checker, devcontainers, PDF viewer).
+Work is scoped tight on purpose: devtools + terminal customization + Rectangle, nothing else. Productivity GUI (browsers, alt-tab, raycast, stats) lives in the home profile so the work machine doesn't fight with IT-provisioned tooling.
+
+Common across both: GNU userland (bash/coreutils/findutils/gnu-sed), modern CLI (ripgrep/fd/fzf/jq/bat/eza/tree/wget), configured tools (neovim/htop/fastfetch/starship/tmux), terminals (ghostty/alacritty), VS Code, OrbStack, Rectangle, JetBrains Mono Nerd Font, baseline VS Code extensions (claude-code, gitlens, editorconfig, tokyo-night theme, spell-checker, devcontainers, PDF viewer).
 
 ## What's tracked
 
 | Path | Notes |
 |---|---|
 | `home/.bash_profile`, `home/.bash_logout` | Minimal — sources `.bashrc`, sets PATH |
-| `home/.gitconfig`, `home/.config/git/ignore` | Global git config + ignore |
-| `home/.ssh/config` | Fleet hosts (home profile only) |
+| `home/.gitconfig` | Global git config — **home profile only** (work keeps its own identity) |
+| `home/.config/git/ignore` | Global git ignore (both profiles) |
+| `home/.ssh/config` | Fleet hosts — **home profile only** |
 | `home/.config/alacritty/` | Terminal |
 | `home/.config/fastfetch/` | Logo templated per-host |
 | `home/.config/ghostty/` | Terminal (XDG path on macOS) |

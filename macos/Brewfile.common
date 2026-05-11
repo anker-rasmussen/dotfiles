@@ -1,4 +1,8 @@
 # macOS deps installed for every profile.
+# Scope: devtools + terminal customization + Rectangle. Productivity GUI apps
+# (browsers, alt-tab, raycast, stats) live in Brewfile.home so a work machine
+# stays minimal — IT-provisioned tooling there isn't fought with.
+#
 # Applied by macos/bootstrap.sh together with Brewfile.<profile>.
 # Re-running is safe and idempotent.
 
@@ -38,15 +42,8 @@ cask "ghostty"
 cask "alacritty"
 cask "visual-studio-code"
 
-# ---- Browsers (Safari is default) ----
-cask "google-chrome"
-cask "firefox"
-
 # ---- Containers (no Docker Desktop) ----
 cask "orbstack"       # Docker-compatible runtime + lightweight Linux VMs
 
-# ---- GUI apps: window mgmt + productivity ----
+# ---- Window management ----
 cask "rectangle"      # tiling/snap window manager
-cask "alt-tab"        # Linux-style alt-tab
-cask "raycast"        # Spotlight replacement
-cask "stats"          # menubar system stats

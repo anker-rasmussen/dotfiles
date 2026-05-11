@@ -4,6 +4,15 @@
 # ---- Fleet / networking ----
 cask "tailscale"      # joins defcom/mincom/centcom/fieldcom/fleetcom/flightcom
 
+# ---- Browsers (Safari is default; these are for personal use + cross-browser testing) ----
+cask "google-chrome"
+cask "firefox"
+
+# ---- Productivity GUI apps ----
+cask "alt-tab"        # Linux-style alt-tab
+cask "raycast"        # Spotlight replacement
+cask "stats"          # menubar system stats
+
 # Slot for dissertation toolchain — uncomment what you actually need on the
 # specific machine (these are not always wanted on a fresh install):
 #

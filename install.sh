@@ -73,12 +73,15 @@ done
 # File-level symlinks
 link "$DOTFILES/home/.bash_profile"           "$HOME/.bash_profile"
 link "$DOTFILES/home/.bash_logout"            "$HOME/.bash_logout"
-link "$DOTFILES/home/.gitconfig"              "$HOME/.gitconfig"
 link "$DOTFILES/home/.config/starship.toml"   "$HOME/.config/starship.toml"
 
-# SSH config — home profile only (work machines don't reach the personal fleet).
-if [ "$PROFILE" = "home" ] && [ -f "$DOTFILES/home/.ssh/config" ]; then
-    link "$DOTFILES/home/.ssh/config" "$HOME/.ssh/config"
+# Identity-bearing configs — home profile only. Work machines have their own
+# git identity (work email) and SSH setup; we don't want to clobber either.
+if [ "$PROFILE" = "home" ]; then
+    link "$DOTFILES/home/.gitconfig" "$HOME/.gitconfig"
+    if [ -f "$DOTFILES/home/.ssh/config" ]; then
+        link "$DOTFILES/home/.ssh/config" "$HOME/.ssh/config"
+    fi
 fi
 
 # VS Code (OS-detected target). On Linux, link any of {Code, Code - OSS} that exist.
