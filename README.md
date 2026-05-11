@@ -35,6 +35,7 @@ Common across both: GNU userland (bash/coreutils/findutils/gnu-sed), modern CLI 
 | Path | Notes |
 |---|---|
 | `home/.bash_profile`, `home/.bash_logout` | Minimal — sources `.bashrc`, sets PATH |
+| `home/.zprofile`, `home/.zshrc` | zsh entry points — **macOS only** (Linux defers to ML4W). Wire up brew shellenv, starship, fzf, eza aliases |
 | `home/.gitconfig` | Global git config — **home profile only** (work keeps its own identity) |
 | `home/.config/git/ignore` | Global git ignore (both profiles) |
 | `home/.ssh/config` | Fleet hosts — **home profile only** |
@@ -55,7 +56,7 @@ Common across both: GNU userland (bash/coreutils/findutils/gnu-sed), modern CLI 
 | `scripts/ssh-bootstrap.sh` | Pushes your SSH key to every host in `~/.ssh/config` |
 
 Excluded by design:
-- `~/.bashrc`, `~/.zshrc`, `~/.config/{kitty,btop}` — managed by [ML4W](https://github.com/mylinuxforwork/dotfiles) on Linux
+- `~/.bashrc`, `~/.config/{kitty,btop}` — managed by [ML4W](https://github.com/mylinuxforwork/dotfiles) on Linux. `~/.zshrc`/`.zprofile` are also ML4W-managed on Linux, but tracked here for macOS where there's no ML4W.
 - KDE/Plasma settings, app state, browser profiles, Steam, etc.
 - Anything with credentials (`glab-cli`, `veilid`, AI tool dirs, `.aws/`, SSH keys)
 

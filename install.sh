@@ -75,6 +75,12 @@ link "$DOTFILES/home/.bash_profile"           "$HOME/.bash_profile"
 link "$DOTFILES/home/.bash_logout"            "$HOME/.bash_logout"
 link "$DOTFILES/home/.config/starship.toml"   "$HOME/.config/starship.toml"
 
+# zsh entry points — macOS only (Linux defers .zshrc/.zprofile to ML4W).
+if [ "$(uname -s)" = "Darwin" ]; then
+    link "$DOTFILES/home/.zprofile" "$HOME/.zprofile"
+    link "$DOTFILES/home/.zshrc"    "$HOME/.zshrc"
+fi
+
 # Identity-bearing configs — home profile only. Work machines have their own
 # git identity (work email) and SSH setup; we don't want to clobber either.
 if [ "$PROFILE" = "home" ]; then
