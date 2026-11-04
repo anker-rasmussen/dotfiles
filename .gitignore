@@ -1,1 +1,4 @@
 home/.config/fastfetch/logo.txt
+
+# Linux fastfetch logo images (third-party art, kept local)
+home/.config/fastfetch-linux/logos/*.png

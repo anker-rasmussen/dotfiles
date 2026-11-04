@@ -66,9 +66,17 @@ link() {
 }
 
 # Directory-level symlinks (whole dirs we own end-to-end)
-for d in alacritty fastfetch ghostty git htop nvim tmux; do
+for d in alacritty btop ghostty git htop kitty nvim tmux; do
     link "$DOTFILES/home/.config/$d" "$HOME/.config/$d"
 done
+
+# fastfetch: Linux gets the kitty-image config (fastfetch-linux/), macOS the templated
+# text logo (fastfetch/, rendered per host below).
+if [ "$(uname -s)" = "Linux" ]; then
+    link "$DOTFILES/home/.config/fastfetch-linux" "$HOME/.config/fastfetch"
+else
+    link "$DOTFILES/home/.config/fastfetch" "$HOME/.config/fastfetch"
+fi
 
 # File-level symlinks
 link "$DOTFILES/home/.bash_profile"           "$HOME/.bash_profile"
@@ -136,9 +144,11 @@ else
     echo "  skip    VS Code extensions (no \`code\` CLI in PATH)"
 fi
 
-# Render fastfetch logo for this host
-"$DOTFILES/home/.config/fastfetch/render.sh"
-echo "  render  ~/.config/fastfetch/logo.txt"
+# Render fastfetch logo for this host (macOS config only; Linux uses an image logo)
+if [ "$(uname -s)" != "Linux" ]; then
+    "$DOTFILES/home/.config/fastfetch/render.sh"
+    echo "  render  ~/.config/fastfetch/logo.txt"
+fi
 
 # macOS wallpaper (no-op if wallpapers/ is empty)
 if [ "$(uname -s)" = "Darwin" ]; then

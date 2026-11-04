@@ -2,21 +2,23 @@
 add_newline = true
 
 [username]
-style_user = "purple bold"
+style_user = "bold #f5c2e7"
 style_root = "red bold"
-format = "[$user]($style)"
+format = "[♡ $user]($style)"
 disabled = false
 show_always = true
 
 [hostname]
 ssh_only = false
-format = ' on [$hostname](bold purple) '
+format = '[@](bold purple)[$hostname](bold #cba6f7) '
 trim_at = "."
 disabled = false
 ssh_symbol = " "
 
 [character]
-success_symbol = '[❯](bold cyan)'
+success_symbol = '[(˶ᵔ ᵕ ᵔ˶)](bold #f5c2e7) [❯](bold purple)'
+error_symbol = '[(｡•́︿•̀｡)](bold red) [❯](bold red)'
+vimcmd_symbol = '[(=^･ω･^=)](bold green) [❮](bold green)'
 
 [git_state]
 style = "bold red"
@@ -66,7 +68,7 @@ read_only = " 󰌾"
 truncate_to_repo = true
 truncation_length = 10
 style = "bold italic blue"
-format = "in [$path]($style) "
+format = "[󱓞 ](bold #89dceb)[$path]($style) "
 
 [docker_context]
 symbol = " "

@@ -40,11 +40,14 @@ Common across both: GNU userland (bash/coreutils/findutils/gnu-sed), modern CLI 
 | `home/.config/git/ignore` | Global git ignore (both profiles) |
 | `home/.ssh/config` | Fleet hosts — **home profile only** |
 | `home/.config/alacritty/` | Terminal |
-| `home/.config/fastfetch/` | Logo templated per-host |
+| `home/.config/btop/` | Catppuccin Mocha theme |
+| `home/.config/fastfetch/` | **macOS**: logo templated per-host |
+| `home/.config/fastfetch-linux/` | **Linux**: linked as `~/.config/fastfetch`; kitty image logo from `logos/` (images not committed) |
 | `home/.config/ghostty/` | Terminal (XDG path on macOS) |
 | `home/.config/htop/` | |
+| `home/.config/kitty/` | Terminal on defcom: Catppuccin Mocha, Maple Mono NF, round tabs |
 | `home/.config/nvim/` | Single-file `init.vim` |
-| `home/.config/starship.toml` | Prompt |
+| `home/.config/starship.toml` | Prompt (kaomoji, pink/mauve) |
 | `home/.config/tmux/tmux.conf` | Ctrl-a prefix, mouse, vi copy mode |
 | `vscode/User/settings.json` | OS-detected install target |
 | `vscode/extensions.{common,work,home}.txt` | Replayed via `code --install-extension` |
@@ -124,4 +127,4 @@ If `wallpapers/` is empty, the script prints a `skip` line and exits cleanly.
 
 ## Per-host fastfetch logo
 
-`logo.txt` is generated, not committed. The template `logo.txt.tmpl` has a `__HOSTNAME__` placeholder, and `render.sh` substitutes the short hostname (via bash's `$HOSTNAME`, with any `.foo` suffix stripped). `install.sh` runs `render.sh` automatically.
+`logo.txt` is generated, not committed. The template `logo.txt.tmpl` has a `__HOSTNAME__` placeholder, and `render.sh` substitutes the short hostname (via bash's `$HOSTNAME`, with any `.foo` suffix stripped). `install.sh` runs `render.sh` automatically on macOS. Linux uses `fastfetch-linux/` instead.
