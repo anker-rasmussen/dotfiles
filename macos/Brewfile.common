@@ -36,6 +36,7 @@ brew "wget"
 
 # ---- Fonts (referenced by alacritty + ghostty configs) ----
 cask "font-jetbrains-mono-nerd-font"
+cask "font-departure-mono-nerd-font"   # reliquary terminal/bar font
 
 # ---- Terminals + editor (configs tracked in this repo) ----
 cask "ghostty"

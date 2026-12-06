@@ -1,0 +1,63 @@
+# wallhaven.cc ids, fetched and fitted to the screen by bin/reliquary-wallpapers.
+# Art belongs to the artists; only the ids are committed.
+# Lines tagged "work" make up the office-safe subset (reliquary-wallpapers --work).
+
+# --- signal / dither / ascii
+5ypy88  work
+7jmpy9  work
+mlr3x1  work
+k8l167  work
+og7vpm  work
+9omgp1
+yq2zwl
+8xzqvo  work
+13lyrw  work
+
+# --- hud / schematic
+49o92w  work
+kxm5v7  work
+yqmx5d  work
+yx76z7  work
+xl8w7l  work
+yx7jdk
+
+# --- industrial / megastructure (Nihei-adjacent)
+k92pw7
+qr5dql  work
+lqjmjp
+7pm6m3  work
+vq75j8  work
+mpo7g1
+e87jk8
+qrr21r
+
+# --- biomechanical
+0w887x
+g8mppq
+nkk8j7
+nroqeq
+nzopvg
+eol1k8
+4de8v3
+vgj8lp
+p2xdym
+8xzywo
+8x3zmk
+o5oomm
+r7zl3j
+
+# --- techno-gothic / halo
+qrj31d
+xew6xd
+zpvqyj  work
+zpqz5j
+gwwg5l
+9d152k
+3zqk8y
+ly9q5p
+mlo89k
+d8pk1g
+5y7e99
+g87x8l
+4269mx
+6lkyeq

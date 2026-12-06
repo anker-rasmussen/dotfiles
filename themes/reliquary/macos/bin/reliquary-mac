@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# reliquary-mac wall [next|FILE]  : set a reliquary wallpaper on every display
+set -euo pipefail
+profile="$(cat "$HOME/.config/reliquary-profile" 2>/dev/null || echo home)"
+if [ "$profile" = work ]; then dir="$HOME/Pictures/Wallpapers/reliquary-work"; else dir="$HOME/Pictures/Wallpapers/reliquary"; fi
+state="$HOME/.config/reliquary-current"
+
+case "${1:-}" in
+wall)
+    arg="${2:-next}"
+    if [ "$arg" = next ]; then
+        cur="$(cat "$state" 2>/dev/null || true)"
+        f="$(find "$dir" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.png' \) ! -path "$cur" 2>/dev/null | sort -R | head -1)"
+    else
+        f="$(cd "$(dirname "$arg")" && pwd)/$(basename "$arg")"
+    fi
+    [ -n "${f:-}" ] && [ -f "$f" ] || { echo "no wallpapers in $dir (run reliquary-wallpapers)" >&2; exit 1; }
+    osascript - "$f" <<'APPLESCRIPT'
+on run argv
+    tell application "System Events"
+        repeat with d in (every desktop)
+            set picture of d to POSIX file (item 1 of argv)
+        end repeat
+    end tell
+end run
+APPLESCRIPT
+    echo "$f" > "$state"
+    ;;
+*) sed -n '2p' "$0"; exit 2 ;;
+esac

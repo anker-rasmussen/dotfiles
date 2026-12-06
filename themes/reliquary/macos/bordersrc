@@ -1,0 +1,10 @@
+#!/bin/bash
+# RELIQUARY // JankyBorders: square hairline, signal red on the focused window
+options=(
+    style=square
+    width=2.0
+    hidpi=on
+    active_color=0xffe3241b
+    inactive_color=0xff262523
+)
+borders "${options[@]}"

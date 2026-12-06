@@ -1,0 +1,124 @@
+#!/usr/bin/env bash
+# reliquary: switch the Hyprland/ML4W desktop in and out of the reliquary look.
+#
+#   reliquary on | off | status
+#   reliquary shader [off|static|live|cycle]
+#   reliquary wall [next|FILE]
+#   reliquary lock | launcher
+set -euo pipefail
+
+STATE="$HOME/.config/reliquary"
+DIR="$HOME/.config/hypr/reliquary"
+WALLS="${RELIQUARY_WALLPAPERS:-$HOME/Pictures/Wallpapers/reliquary}"
+ML4W="$HOME/.config/ml4w"
+CACHE="$HOME/.cache/reliquary"
+mkdir -p "$STATE" "$CACHE"
+
+: "${XDG_RUNTIME_DIR:=/run/user/$(id -u)}"
+if [ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && [ -d "$XDG_RUNTIME_DIR/hypr" ]; then
+    HYPRLAND_INSTANCE_SIGNATURE="$(ls -t "$XDG_RUNTIME_DIR/hypr" | head -1)"
+    export HYPRLAND_INSTANCE_SIGNATURE
+fi
+: "${WAYLAND_DISPLAY:=wayland-1}"
+export XDG_RUNTIME_DIR WAYLAND_DISPLAY
+
+active() { [ -e "$STATE/active" ]; }
+note() { notify-send -a reliquary -u low "RELIQUARY" "$1" 2>/dev/null || true; }
+
+restart_waybar() {
+    pkill -x waybar 2>/dev/null || true
+    sleep 0.4
+    setsid -f "$HOME/.config/waybar/launch.sh" >/dev/null 2>&1
+}
+
+restart_dock() {
+    [ -x "$HOME/.config/nwg-dock-hyprland/launch.sh" ] || return 0
+    pgrep -x nwg-dock-hyprla >/dev/null || pgrep -f nwg-dock-hyprland >/dev/null || return 0
+    setsid -f "$HOME/.config/nwg-dock-hyprland/launch.sh" >/dev/null 2>&1
+}
+
+set_wall() {
+    local f="$1"
+    ln -sfn "$f" "$CACHE/current"
+    "$ML4W/scripts/ml4w-wallpaper" "$f" --skip-theming >/dev/null 2>&1 \
+        || awww img "$f" --transition-type fade >/dev/null 2>&1 || true
+}
+
+pick_wall() {
+    local cur
+    cur="$(readlink "$CACHE/current" 2>/dev/null || true)"
+    find "$WALLS" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.png' \) ! -path "$cur" 2>/dev/null | shuf -n1
+}
+
+case "${1:-status}" in
+on)
+    if ! active; then
+        cp "$ML4W/settings/waybar-theme.sh" "$STATE/prev-waybar-theme" 2>/dev/null || true
+        cp "$ML4W/settings/wallpaper-folder" "$STATE/prev-wallpaper-folder" 2>/dev/null || true
+        cat "$HOME/.cache/ml4w/hyprland-dotfiles/current_wallpaper" > "$STATE/prev-wallpaper" 2>/dev/null || true
+        cp "$ML4W/settings/dock-theme" "$STATE/prev-dock-theme" 2>/dev/null || true
+    fi
+    touch "$STATE/active"
+    [ -f "$STATE/shader" ] || echo static > "$STATE/shader"
+    echo "/reliquary;/reliquary" > "$ML4W/settings/waybar-theme.sh"
+    echo "$WALLS" > "$ML4W/settings/wallpaper-folder"
+    echo reliquary > "$ML4W/settings/dock-theme"
+    "$HOME/.local/bin/matugen" image /dev/null >/dev/null 2>&1 || true
+    f="$(readlink "$CACHE/current" 2>/dev/null || true)"
+    [ -n "$f" ] && [ -f "$f" ] || f="$(pick_wall)"
+    [ -n "$f" ] && set_wall "$f"
+    hyprctl reload >/dev/null
+    restart_waybar
+    restart_dock
+    swaync-client -rs >/dev/null 2>&1 || true
+    note "Session sealed. Reliquary active."
+    ;;
+off)
+    rm -f "$STATE/active"
+    [ -f "$STATE/prev-waybar-theme" ] && cp "$STATE/prev-waybar-theme" "$ML4W/settings/waybar-theme.sh"
+    [ -f "$STATE/prev-wallpaper-folder" ] && cp "$STATE/prev-wallpaper-folder" "$ML4W/settings/wallpaper-folder"
+    [ -f "$STATE/prev-dock-theme" ] && cp "$STATE/prev-dock-theme" "$ML4W/settings/dock-theme"
+    restart_dock
+    prev="$(cat "$STATE/prev-wallpaper" 2>/dev/null || true)"
+    hyprctl reload >/dev/null
+    if [ -n "$prev" ] && [ -f "$prev" ]; then
+        "$ML4W/scripts/ml4w-wallpaper" "$prev" >/dev/null 2>&1 || true
+    else
+        restart_waybar
+    fi
+    swaync-client -rs >/dev/null 2>&1 || true
+    echo "reliquary off (ML4W theming restored)"
+    ;;
+shader)
+    cur="$(cat "$STATE/shader" 2>/dev/null || echo static)"
+    want="${2:-cycle}"
+    if [ "$want" = cycle ]; then
+        case "$cur" in off) want=static ;; static) want=live ;; *) want=off ;; esac
+    fi
+    case "$want" in off|static|live) ;; *) echo "shader: off|static|live|cycle" >&2; exit 2 ;; esac
+    echo "$want" > "$STATE/shader"
+    hyprctl reload >/dev/null
+    note "CRT shader: $want"
+    ;;
+wall)
+    arg="${2:-next}"
+    if [ "$arg" = next ]; then f="$(pick_wall)"; else f="$(realpath "$arg")"; fi
+    [ -n "$f" ] && [ -f "$f" ] || { echo "no wallpaper found in $WALLS (run reliquary-wallpapers)" >&2; exit 1; }
+    set_wall "$f"
+    ;;
+lock)
+    pidof hyprlock >/dev/null && exit 0
+    if active; then exec hyprlock -c "$DIR/hyprlock.conf"; fi
+    exec hyprlock -c "$HOME/.config/hypr/hyprlock-custom.conf"
+    ;;
+launcher)
+    if active; then exec rofi -show drun -theme "$DIR/rofi.rasi"; fi
+    exec "$ML4W/scripts/ml4w-launcher"
+    ;;
+status)
+    if active; then echo "reliquary: on  (shader $(cat "$STATE/shader" 2>/dev/null || echo static))"; else echo "reliquary: off"; fi
+    echo "wallpaper: $(readlink "$CACHE/current" 2>/dev/null || echo none)"
+    ;;
+*)
+    sed -n '2,8p' "$0"; exit 2 ;;
+esac

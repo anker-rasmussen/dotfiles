@@ -1,0 +1,7 @@
+[Unit]
+Description=Rotate the reliquary wallpaper
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/bin/test -e %h/.config/reliquary/active
+ExecStart=%h/.config/hypr/reliquary/bin/reliquary wall next

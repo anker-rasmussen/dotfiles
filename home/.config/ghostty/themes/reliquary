@@ -1,0 +1,23 @@
+# reliquary: black field, bone subject, signal red, phosphor green
+background = #080808
+foreground = #d6d0c3
+cursor-color = #e3241b
+cursor-text = #080808
+selection-background = #e3241b
+selection-foreground = #080808
+palette = 0=#0e0e0d
+palette = 1=#e3241b
+palette = 2=#63d92e
+palette = 3=#c8b37a
+palette = 4=#8794a0
+palette = 5=#d29a8f
+palette = 6=#8fb3a3
+palette = 7=#d6d0c3
+palette = 8=#3a3835
+palette = 9=#ff4a3d
+palette = 10=#8cf25a
+palette = 11=#e2d3a1
+palette = 12=#aab6c0
+palette = 13=#e8b9b0
+palette = 14=#b2d2c4
+palette = 15=#eee9de

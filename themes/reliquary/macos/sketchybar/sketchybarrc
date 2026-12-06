@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# RELIQUARY // SketchyBar HUD (macOS). Mirrors the waybar on fieldcom.
+# The clock sits on the right, not the centre, so a MacBook notch can't eat it.
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+VOID=0xff080808; ASH=0xff0e0e0d; GRAVE=0xff262523; IRON=0xff3a3835
+DUST=0xff77736b; BONE=0xffd6d0c3; SIGNAL=0xffe3241b; PHOSPHOR=0xff63d92e
+FONT="DepartureMono Nerd Font"
+
+sketchybar --bar position=top height=30 color=$VOID border_width=1 border_color=$GRAVE \
+                 shadow=off corner_radius=0 margin=0 y_offset=0 padding_left=0 padding_right=6 topmost=off
+
+sketchybar --default updates=when_shown \
+                     icon.font="$FONT:Regular:12.0" label.font="$FONT:Regular:12.0" \
+                     icon.color=$PHOSPHOR label.color=$PHOSPHOR \
+                     padding_left=0 padding_right=0 \
+                     label.padding_left=8 label.padding_right=8 icon.padding_left=0 icon.padding_right=0
+
+# --- left: sigil, spaces, front app
+sketchybar --add item sigil left \
+           --set sigil label="▌RELIQUARY // $(scutil --get LocalHostName | tr a-z A-Z)" \
+                       label.color=$VOID label.font="$FONT:Bold:12.0" \
+                       background.color=$SIGNAL background.height=30 background.corner_radius=0 \
+                       padding_right=6
+
+for sid in 1 2 3 4 5 6 7 8 9; do
+    sketchybar --add space space.$sid left \
+               --set space.$sid space=$sid label="0$sid" label.color=$IRON \
+                     label.padding_left=5 label.padding_right=5 \
+                     background.color=$BONE background.height=30 background.corner_radius=0 background.drawing=off \
+                     script="$PLUGIN_DIR/space.sh"
+done
+
+sketchybar --add item front_app left \
+           --set front_app label.color=$DUST script="$PLUGIN_DIR/front_app.sh" \
+           --subscribe front_app front_app_switched
+
+# --- right (added right to left)
+sketchybar --add item clock right \
+           --set clock update_freq=1 label.color=$BONE label.font="$FONT:Bold:12.0" script="$PLUGIN_DIR/clock.sh" \
+           --add item rec right \
+           --set rec label="● REC" label.color=$SIGNAL label.padding_right=2 \
+           --add item battery right \
+           --set battery update_freq=60 script="$PLUGIN_DIR/battery.sh" \
+           --subscribe battery system_woke power_source_change \
+           --add item volume right \
+           --set volume script="$PLUGIN_DIR/volume.sh" \
+           --subscribe volume volume_change \
+           --add item mem right \
+           --set mem update_freq=10 script="$PLUGIN_DIR/mem.sh" \
+           --add item cpu right \
+           --set cpu update_freq=3 script="$PLUGIN_DIR/cpu.sh"
+
+sketchybar --update

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# RELIQUARY matugen shim, installed as ~/.local/bin/matugen (the real binary
+# is moved to matugen.real). While reliquary is active, every "matugen image"
+# call from ML4W generates the same neutral monochrome scheme instead of
+# pulling colours out of the wallpaper; otherwise it is a passthrough.
+real="$HOME/.local/bin/matugen.real"
+if [ -e "$HOME/.config/reliquary/active" ] && [ "${1:-}" = image ]; then
+    exec "$real" color hex "#d6d0c3" -t scheme-monochrome -m dark
+fi
+exec "$real" "$@"

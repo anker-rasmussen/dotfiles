@@ -2,3 +2,6 @@ home/.config/fastfetch/logo.txt
 
 # Linux fastfetch logo images (third-party art, kept local)
 home/.config/fastfetch-linux/logos/*.png
+
+# per-host ghostty overrides (reliquary macOS installer writes CRT shader + font size)
+home/.config/ghostty/local.conf
