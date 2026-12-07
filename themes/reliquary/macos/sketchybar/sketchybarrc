@@ -3,8 +3,10 @@
 # The clock sits on the right, not the centre, so a MacBook notch can't eat it.
 PLUGIN_DIR="$CONFIG_DIR/plugins"
 VOID=0xff080808; ASH=0xff0e0e0d; GRAVE=0xff262523; IRON=0xff3a3835
-DUST=0xff77736b; BONE=0xffd6d0c3; SIGNAL=0xffe3241b; PHOSPHOR=0xff63d92e
-FONT="DepartureMono Nerd Font"
+DUST=0xff77736b; BONE=0xffd6d0c3; SIGNAL=0xffe3241b; ALERT=0xffe3241b; PHOSPHOR=0xff63d92e
+SIGNAL_FG=0xff080808; FONT="DepartureMono Nerd Font"; SIGIL='▌RELIQUARY'; REC='● REC'; RADIUS=0
+# the active variant (themes/reliquary/variants) overrides the defaults above
+[ -f "$HOME/.config/reliquary/build/sketchybar-colors.sh" ] && . "$HOME/.config/reliquary/build/sketchybar-colors.sh"
 
 sketchybar --bar position=top height=30 color=$VOID border_width=1 border_color=$GRAVE \
                  shadow=off corner_radius=0 margin=0 y_offset=0 padding_left=0 padding_right=6 topmost=off
@@ -17,8 +19,8 @@ sketchybar --default updates=when_shown \
 
 # --- left: sigil, spaces, front app
 sketchybar --add item sigil left \
-           --set sigil label="▌RELIQUARY // $(scutil --get LocalHostName | tr a-z A-Z)" \
-                       label.color=$VOID label.font="$FONT:Bold:12.0" \
+           --set sigil label="$SIGIL // $(scutil --get LocalHostName | tr a-z A-Z)" \
+                       label.color=$SIGNAL_FG label.font="$FONT:Bold:12.0" \
                        background.color=$SIGNAL background.height=30 background.corner_radius=0 \
                        padding_right=6
 
@@ -38,7 +40,7 @@ sketchybar --add item front_app left \
 sketchybar --add item clock right \
            --set clock update_freq=1 label.color=$BONE label.font="$FONT:Bold:12.0" script="$PLUGIN_DIR/clock.sh" \
            --add item rec right \
-           --set rec label="● REC" label.color=$SIGNAL label.padding_right=2 \
+           --set rec label="$REC" label.color=$ALERT drawing=$([ -n "$REC" ] && echo on || echo off) label.padding_right=2 \
            --add item battery right \
            --set battery update_freq=60 script="$PLUGIN_DIR/battery.sh" \
            --subscribe battery system_woke power_source_change \

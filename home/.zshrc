@@ -14,6 +14,7 @@ autoload -Uz compinit && compinit
 bindkey -e
 
 # ---- Starship prompt (installed via Brewfile.common) ----
+[ -f "$HOME/.config/reliquary/build/starship.toml" ] && export STARSHIP_CONFIG="$HOME/.config/reliquary/build/starship.toml"
 command -v starship >/dev/null && eval "$(starship init zsh)"
 
 # ---- fzf keybindings + completion ----

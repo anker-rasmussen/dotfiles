@@ -1,63 +1,94 @@
 # wallhaven.cc ids, fetched and fitted to the screen by bin/reliquary-wallpapers.
 # Art belongs to the artists; only the ids are committed.
-# Lines tagged "work" make up the office-safe subset (reliquary-wallpapers --work).
+# Tags pick which variants use an image (variants/*.sh WALL_TAGS):
+#   rq    reliquary / phosphor / ossuary pool      work  office-safe subset of rq
+#   cute  cute variant                             calm  work variant
 
 # --- signal / dither / ascii
-5ypy88  work
-7jmpy9  work
-mlr3x1  work
-k8l167  work
-og7vpm  work
-9omgp1
-yq2zwl
-8xzqvo  work
-13lyrw  work
+5ypy88  rq work
+7jmpy9  rq work
+mlr3x1  rq work
+k8l167  rq work
+og7vpm  rq work
+9omgp1  rq
+yq2zwl  rq
+8xzqvo  rq work
+13lyrw  rq work
 
 # --- hud / schematic
-49o92w  work
-kxm5v7  work
-yqmx5d  work
-yx76z7  work
-xl8w7l  work
-yx7jdk
+49o92w  rq work
+kxm5v7  rq work
+yqmx5d  rq work
+yx76z7  rq work
+xl8w7l  rq work
+yx7jdk  rq
 
 # --- industrial / megastructure (Nihei-adjacent)
-k92pw7
-qr5dql  work
-lqjmjp
-7pm6m3  work
-vq75j8  work
-mpo7g1
-e87jk8
-qrr21r
+k92pw7  rq
+qr5dql  rq work
+lqjmjp  rq
+7pm6m3  rq work
+vq75j8  rq work
+mpo7g1  rq
+e87jk8  rq
+qrr21r  rq
 
 # --- biomechanical
-0w887x
-g8mppq
-nkk8j7
-nroqeq
-nzopvg
-eol1k8
-4de8v3
-vgj8lp
-p2xdym
-8xzywo
-8x3zmk
-o5oomm
-r7zl3j
+0w887x  rq
+g8mppq  rq
+nkk8j7  rq
+nroqeq  rq
+nzopvg  rq
+eol1k8  rq
+4de8v3  rq
+vgj8lp  rq
+p2xdym  rq
+8xzywo  rq
+8x3zmk  rq
+o5oomm  rq
+r7zl3j  rq
 
 # --- techno-gothic / halo
-qrj31d
-xew6xd
-zpvqyj  work
-zpqz5j
-gwwg5l
-9d152k
-3zqk8y
-ly9q5p
-mlo89k
-d8pk1g
-5y7e99
-g87x8l
-4269mx
-6lkyeq
+qrj31d  rq
+xew6xd  rq
+zpvqyj  rq work
+zpqz5j  rq
+gwwg5l  rq
+9d152k  rq
+3zqk8y  rq
+ly9q5p  rq
+mlo89k  rq
+d8pk1g  rq
+5y7e99  rq
+g87x8l  rq
+4269mx  rq
+6lkyeq  rq
+
+# --- cute: pastel, cosy, soft scenery
+mlzgz9  cute
+w5x3qr  cute
+yqw3pk  cute
+d8w8gj  cute
+gwdpy3  cute
+e833lk  cute
+e833x8  cute
+8gjd9y  cute
+21dyl9  cute
+5ykk18  cute
+w5lpm6  cute
+e8vzmw  cute
+
+# --- calm: abstract, architecture, fog (work variant)
+5yr153  calm
+yqvzek  calm
+vpo7gm  calm
+3qrxw6  calm
+k82ew7  calm
+1qrv33  calm
+9orv6d  calm
+ogw5jm  calm
+rqy5lm  calm
+8g8eg1  calm
+rqwy9j  calm
+7jx5l3  calm
+21ooly  calm

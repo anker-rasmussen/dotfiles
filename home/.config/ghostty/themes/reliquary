@@ -1,4 +1,4 @@
-# reliquary: black field, bone subject, signal red, phosphor green
+# RELIQUARY (rendered from themes/reliquary/tpl/ghostty-theme.tpl)
 background = #080808
 foreground = #d6d0c3
 cursor-color = #e3241b

@@ -1,18 +1,24 @@
 #!/usr/bin/env bash
-# reliquary: switch the Hyprland/ML4W desktop in and out of the reliquary look.
+# reliquary: switch the Hyprland/ML4W desktop between reliquary variants.
 #
 #   reliquary on | off | status
-#   reliquary shader [off|static|live|cycle]
+#   reliquary variant [NAME|next|pick|list]     reliquary phosphor ossuary cute work
+#   reliquary shader [default|off|static|live|cycle]
 #   reliquary wall [next|FILE]
+#   reliquary plates [--force]                  (re)render this variant's wallpapers
 #   reliquary lock | launcher
 set -euo pipefail
 
 STATE="$HOME/.config/reliquary"
-DIR="$HOME/.config/hypr/reliquary"
-WALLS="${RELIQUARY_WALLPAPERS:-$HOME/Pictures/Wallpapers/reliquary}"
+BUILD="$STATE/build"
+DIR="$HOME/.config/hypr/reliquary"            # -> themes/reliquary/linux
+ROOT="$(cd "$DIR/.." && pwd)"                 # themes/reliquary
+WALLROOT="${RELIQUARY_WALLPAPERS:-$HOME/Pictures/Wallpapers/reliquary}"
 ML4W="$HOME/.config/ml4w"
 CACHE="$HOME/.cache/reliquary"
+GHOSTTY_LOCAL="$HOME/.config/ghostty/local.conf"
 mkdir -p "$STATE" "$CACHE"
+export PATH="$ROOT/bin:$PATH"
 
 : "${XDG_RUNTIME_DIR:=/run/user/$(id -u)}"
 if [ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && [ -d "$XDG_RUNTIME_DIR/hypr" ]; then
@@ -22,8 +28,12 @@ fi
 : "${WAYLAND_DISPLAY:=wayland-1}"
 export XDG_RUNTIME_DIR WAYLAND_DISPLAY
 
+variants() { ls "$ROOT/variants" | sed 's/\.sh$//'; }
+current() { cat "$STATE/variant" 2>/dev/null || echo reliquary; }
 active() { [ -e "$STATE/active" ]; }
-note() { notify-send -a reliquary -u low "RELIQUARY" "$1" 2>/dev/null || true; }
+note() { notify-send -a reliquary -u low "$(current | tr a-z A-Z)" "$1" 2>/dev/null || true; }
+vget() { (set -a; . "$ROOT/variants/$(current).sh"; eval "printf %s \"\${$1:-}\"") }
+walls() { echo "$WALLROOT/$(current)"; }
 
 restart_waybar() {
     pkill -x waybar 2>/dev/null || true
@@ -33,7 +43,7 @@ restart_waybar() {
 
 restart_dock() {
     [ -x "$HOME/.config/nwg-dock-hyprland/launch.sh" ] || return 0
-    pgrep -x nwg-dock-hyprla >/dev/null || pgrep -f nwg-dock-hyprland >/dev/null || return 0
+    pgrep -f nwg-dock-hyprland >/dev/null || return 0
     setsid -f "$HOME/.config/nwg-dock-hyprland/launch.sh" >/dev/null 2>&1
 }
 
@@ -47,7 +57,44 @@ set_wall() {
 pick_wall() {
     local cur
     cur="$(readlink "$CACHE/current" 2>/dev/null || true)"
-    find "$WALLS" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.png' \) ! -path "$cur" 2>/dev/null | shuf -n1
+    find "$(walls)" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.png' \) ! -path "$cur" 2>/dev/null | shuf -n1
+}
+
+# render templates for the current variant and point the apps at them
+build() {
+    local v; v="$(current)"
+    rm -rf "$BUILD.new"
+    reliquary-render "$v" "$BUILD.new" "$DIR/tpl" "$ROOT/tpl"
+    sed 's/#define LIVE 0/#define LIVE 1/' "$BUILD.new/shaders/screen.frag" > "$BUILD.new/shaders/screen-live.frag"
+    rm -rf "$BUILD"; mv "$BUILD.new" "$BUILD"
+    # ghostty: managed block in the (gitignored) local.conf
+    touch "$GHOSTTY_LOCAL"
+    sed -i '/^# >>> reliquary/,/^# <<< reliquary/d' "$GHOSTTY_LOCAL"
+    {
+        echo "# >>> reliquary (managed by 'reliquary variant')"
+        echo "theme = $BUILD/ghostty-theme"
+        echo "font-family = $(vget FONT)"
+        echo "# <<< reliquary"
+    } >> "$GHOSTTY_LOCAL"
+    pkill -USR2 -x ghostty 2>/dev/null || true      # ghostty reloads config on SIGUSR2
+}
+
+apply() {
+    hyprctl reload >/dev/null
+    restart_waybar
+    restart_dock
+    swaync-client -rs >/dev/null 2>&1 || true
+}
+
+ensure_walls() {
+    local d; d="$(walls)"
+    if [ -z "$(ls -A "$d" 2>/dev/null)" ]; then
+        # first visit: render in the background, carry on once the first plate lands
+        note "Rendering wallpaper plates for $(current)..."
+        setsid -f nice -n 10 "$ROOT/bin/reliquary-wallpapers" "$(current)" >"$CACHE/plates.log" 2>&1
+        for _ in $(seq 90); do [ -n "$(ls -A "$d" 2>/dev/null)" ] && break; sleep 1; done
+    fi
+    echo "$d" > "$ML4W/settings/wallpaper-folder"
 }
 
 case "${1:-status}" in
@@ -59,22 +106,24 @@ on)
         cp "$ML4W/settings/dock-theme" "$STATE/prev-dock-theme" 2>/dev/null || true
     fi
     touch "$STATE/active"
-    [ -f "$STATE/shader" ] || echo static > "$STATE/shader"
+    [ -f "$STATE/shader" ] || echo default > "$STATE/shader"
+    [ -f "$STATE/variant" ] || echo reliquary > "$STATE/variant"
+    build
     echo "/reliquary;/reliquary" > "$ML4W/settings/waybar-theme.sh"
-    echo "$WALLS" > "$ML4W/settings/wallpaper-folder"
     echo reliquary > "$ML4W/settings/dock-theme"
     "$HOME/.local/bin/matugen" image /dev/null >/dev/null 2>&1 || true
+    ensure_walls
     f="$(readlink "$CACHE/current" 2>/dev/null || true)"
-    [ -n "$f" ] && [ -f "$f" ] || f="$(pick_wall)"
+    case "$f" in "$(walls)"/*) [ -f "$f" ] || f="" ;; *) f="" ;; esac
+    [ -n "$f" ] || f="$(pick_wall)"
     [ -n "$f" ] && set_wall "$f"
-    hyprctl reload >/dev/null
-    restart_waybar
-    restart_dock
-    swaync-client -rs >/dev/null 2>&1 || true
-    note "Session sealed. Reliquary active."
+    apply
+    note "$(vget NOTE_ON)"
     ;;
 off)
     rm -f "$STATE/active"
+    sed -i '/^# >>> reliquary/,/^# <<< reliquary/d' "$GHOSTTY_LOCAL" 2>/dev/null || true
+    pkill -USR2 -x ghostty 2>/dev/null || true
     [ -f "$STATE/prev-waybar-theme" ] && cp "$STATE/prev-waybar-theme" "$ML4W/settings/waybar-theme.sh"
     [ -f "$STATE/prev-wallpaper-folder" ] && cp "$STATE/prev-wallpaper-folder" "$ML4W/settings/wallpaper-folder"
     [ -f "$STATE/prev-dock-theme" ] && cp "$STATE/prev-dock-theme" "$ML4W/settings/dock-theme"
@@ -89,36 +138,53 @@ off)
     swaync-client -rs >/dev/null 2>&1 || true
     echo "reliquary off (ML4W theming restored)"
     ;;
+variant)
+    want="${2:-list}"
+    case "$want" in
+    list) for v in $(variants); do [ "$v" = "$(current)" ] && echo "* $v" || echo "  $v"; done; exit 0 ;;
+    next) all=($(variants)); cur="$(current)"; want="${all[0]}"
+          for i in "${!all[@]}"; do [ "${all[$i]}" = "$cur" ] && want="${all[$(( (i + 1) % ${#all[@]} ))]}"; done ;;
+    pick) want="$(variants | rofi -dmenu -p VARIANT -theme "$BUILD/rofi.rasi" -select "$(current)")" || exit 0 ;;
+    esac
+    [ -f "$ROOT/variants/$want.sh" ] || { echo "unknown variant: $want (have: $(variants | tr '\n' ' '))" >&2; exit 2; }
+    echo "$want" > "$STATE/variant"
+    rm -f "$CACHE/current"
+    exec "$0" on
+    ;;
 shader)
-    cur="$(cat "$STATE/shader" 2>/dev/null || echo static)"
+    cur="$(cat "$STATE/shader" 2>/dev/null || echo default)"
     want="${2:-cycle}"
     if [ "$want" = cycle ]; then
-        case "$cur" in off) want=static ;; static) want=live ;; *) want=off ;; esac
+        case "$cur" in default) want=live ;; live) want=off ;; *) want=default ;; esac
     fi
-    case "$want" in off|static|live) ;; *) echo "shader: off|static|live|cycle" >&2; exit 2 ;; esac
+    case "$want" in default|off|static|live) ;; *) echo "shader: default|off|static|live|cycle" >&2; exit 2 ;; esac
     echo "$want" > "$STATE/shader"
     hyprctl reload >/dev/null
-    note "CRT shader: $want"
+    note "screen shader: $want"
     ;;
 wall)
     arg="${2:-next}"
     if [ "$arg" = next ]; then f="$(pick_wall)"; else f="$(realpath "$arg")"; fi
-    [ -n "$f" ] && [ -f "$f" ] || { echo "no wallpaper found in $WALLS (run reliquary-wallpapers)" >&2; exit 1; }
+    [ -n "$f" ] && [ -f "$f" ] || { echo "no wallpaper found in $(walls) (run: reliquary plates)" >&2; exit 1; }
     set_wall "$f"
+    ;;
+plates)
+    shift
+    nice -n 10 reliquary-wallpapers "$@" "$(current)"
     ;;
 lock)
     pidof hyprlock >/dev/null && exit 0
-    if active; then exec hyprlock -c "$DIR/hyprlock.conf"; fi
+    if active && [ -f "$BUILD/hyprlock.conf" ]; then exec hyprlock -c "$BUILD/hyprlock.conf"; fi
     exec hyprlock -c "$HOME/.config/hypr/hyprlock-custom.conf"
     ;;
 launcher)
-    if active; then exec rofi -show drun -theme "$DIR/rofi.rasi"; fi
+    if active && [ -f "$BUILD/rofi.rasi" ]; then exec rofi -show drun -theme "$BUILD/rofi.rasi"; fi
     exec "$ML4W/scripts/ml4w-launcher"
     ;;
 status)
-    if active; then echo "reliquary: on  (shader $(cat "$STATE/shader" 2>/dev/null || echo static))"; else echo "reliquary: off"; fi
+    if active; then echo "reliquary: on  variant $(current)  shader $(cat "$STATE/shader" 2>/dev/null || echo default)"; else echo "reliquary: off (variant $(current))"; fi
     echo "wallpaper: $(readlink "$CACHE/current" 2>/dev/null || echo none)"
     ;;
 *)
-    sed -n '2,8p' "$0"; exit 2 ;;
+    sed -n '2,10p' "$0"; exit 2 ;;
 esac

@@ -1,23 +1,32 @@
 #!/usr/bin/env bash
 # RELIQUARY // macOS installer.
-#   themes/reliquary/macos/install.sh [--profile=home|work] [--bar]
+#   themes/reliquary/macos/install.sh [--profile=home|work] [--variant=NAME] [--bar] [--quick]
 #
+# variant: reliquary | phosphor | ossuary | cute | work  (themes/reliquary/variants)
+#          default: "work" on the work profile, "reliquary" at home.
 # home: everything below; --bar also adds the SketchyBar HUD and auto-hides
 #       the macOS menu bar (off by default, it changes how the Mac behaves).
-# work: terminal, prompt, fastfetch, window borders, dark appearance and the
-#       office-safe wallpaper subset. No bar, no menu-bar changes.
+# work: terminal, prompt, fastfetch, window borders, appearance, wallpapers.
+#       No bar, no menu-bar changes; dark variants use the office-safe subset.
+# --quick: skip Homebrew (used by "reliquary-mac variant NAME").
 set -euo pipefail
-PROFILE="${DOTFILES_PROFILE:-home}"; BAR=0
+PROFILE="${DOTFILES_PROFILE:-home}"; BAR=0; VARIANT=""; QUICK=0
 for a in "$@"; do
     case "$a" in
         --profile=*) PROFILE="${a#--profile=}" ;;
+        --variant=*) VARIANT="${a#--variant=}" ;;
         --bar) BAR=1 ;;
-        -h|--help) sed -n '2,9p' "$0"; exit 0 ;;
+        --quick) QUICK=1 ;;
+        -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
         *) echo "unknown argument: $a" >&2; exit 2 ;;
     esac
 done
 [ "$(uname -s)" = Darwin ] || { echo "macOS only"; exit 0; }
 [ "$PROFILE" = work ] && BAR=0
+if [ -z "$VARIANT" ]; then
+    VARIANT="$(cat "$HOME/.config/reliquary/variant" 2>/dev/null || true)"
+    [ -n "$VARIANT" ] || { [ "$PROFILE" = work ] && VARIANT=work || VARIANT=reliquary; }
+fi
 
 MAC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 THEME="$(cd "$MAC/.." && pwd)"
@@ -31,8 +40,12 @@ link() {
     mkdir -p "$(dirname "$dst")"; ln -s "$src" "$dst"; echo "  linked  ${dst#$HOME/}"
 }
 
-echo "==> reliquary ($PROFILE${BAR:+, bar=$BAR})"
-if command -v brew >/dev/null 2>&1; then
+[ -f "$THEME/variants/$VARIANT.sh" ] || { echo "unknown variant: $VARIANT" >&2; exit 2; }
+export LC_ALL=en_US.UTF-8
+echo "==> reliquary ($PROFILE, variant $VARIANT, bar=$BAR)"
+if [ "$QUICK" = 1 ]; then
+    :
+elif command -v brew >/dev/null 2>&1; then
     pkgs=(jq imagemagick FelixKratz/formulae/borders)
     [ "$BAR" = 1 ] && pkgs+=(FelixKratz/formulae/sketchybar)
     brew install --quiet "${pkgs[@]}" || true
@@ -41,40 +54,53 @@ else
     echo "  note: no Homebrew; install jq, imagemagick, borders and the Departure Mono Nerd Font yourself"
 fi
 
+echo "==> render variant"
+STATE="$HOME/.config/reliquary"; B="$STATE/build"
+mkdir -p "$STATE"; echo "$VARIANT" > "$STATE/variant"; echo "$PROFILE" > "$STATE/profile"
+rm -rf "$B"; "$THEME/bin/reliquary-render" "$VARIANT" "$B" "$THEME/tpl" "$MAC/tpl"
+shader="$(set -a; . "$THEME/variants/$VARIANT.sh"; echo "$SHADER")"
+font="$(set -a; . "$THEME/variants/$VARIANT.sh"; echo "$FONT")"
+
 echo "==> terminal, prompt, fastfetch"
 link "$REPO/home/.config/ghostty"       "$HOME/.config/ghostty"
 link "$REPO/home/.config/starship.toml" "$HOME/.config/starship.toml"
 link "$REPO/home/.config/fastfetch"     "$HOME/.config/fastfetch"
 "$REPO/home/.config/fastfetch/render.sh"
-cat > "$REPO/home/.config/ghostty/local.conf" <<'EOF'
-# written by themes/reliquary/macos/install.sh (gitignored)
-font-size = 14
-custom-shader = shaders/reliquary-crt.glsl
-macos-titlebar-style = hidden
-macos-option-as-alt = true
-EOF
+{
+    echo "# written by themes/reliquary/macos/install.sh (gitignored)"
+    echo "theme = $B/ghostty-theme"
+    echo "font-family = $font"
+    echo "font-size = 14"
+    [ "$shader" != off ] && echo "custom-shader = shaders/reliquary-crt.glsl"
+    echo "macos-titlebar-style = hidden"
+    echo "macos-option-as-alt = true"
+} > "$REPO/home/.config/ghostty/local.conf"
 
 echo "==> window borders (JankyBorders)"
 mkdir -p "$HOME/.config/borders"
-link "$MAC/bordersrc" "$HOME/.config/borders/bordersrc"
+link "$B/bordersrc" "$HOME/.config/borders/bordersrc"; chmod +x "$B/bordersrc"
 command -v brew >/dev/null 2>&1 && brew services restart borders >/dev/null 2>&1 || true
 
-echo "==> appearance: dark, graphite accent, red highlight"
-osascript -e 'tell application "System Events" to tell appearance preferences to set dark mode to true' || true
-defaults write -g AppleAccentColor -int -1
-defaults write -g AppleHighlightColor -string "0.890196 0.141176 0.105882 Other"
+echo "==> appearance"
+dark=true; [ "$VARIANT" = cute ] && dark=false
+osascript -e "tell application \"System Events\" to tell appearance preferences to set dark mode to $dark" || true
+case "$VARIANT" in
+    cute) defaults write -g AppleAccentColor -int 6 ;;      # pink
+    work) defaults write -g AppleAccentColor -int 4 ;;      # blue
+    *)    defaults write -g AppleAccentColor -int -1 ;;     # graphite
+esac
+acc="$(set -a; . "$THEME/variants/$VARIANT.sh"; echo "$ACCENT")"
+defaults write -g AppleHighlightColor -string "$(awk -v r=$((16#${acc:0:2})) -v g=$((16#${acc:2:2})) -v b=$((16#${acc:4:2})) 'BEGIN{printf "%f %f %f Other", r/255, g/255, b/255}')"
 
 echo "==> wallpapers"
 mkdir -p "$HOME/.local/bin"
 link "$THEME/bin/reliquary-wallpapers" "$HOME/.local/bin/reliquary-wallpapers"
+link "$THEME/bin/reliquary-plate"      "$HOME/.local/bin/reliquary-plate"
 link "$MAC/bin/reliquary-mac"          "$HOME/.local/bin/reliquary-mac"
-if [ "$PROFILE" = work ]; then
-    RELIQUARY_WALLPAPERS="$HOME/Pictures/Wallpapers/reliquary-work" "$THEME/bin/reliquary-wallpapers" --work || true
-    echo work > "$HOME/.config/reliquary-profile"
-else
-    "$THEME/bin/reliquary-wallpapers" || true
-    echo home > "$HOME/.config/reliquary-profile"
-fi
+tags=()
+# work Macs: the dark variants only draw from the office-safe subset
+[ "$PROFILE" = work ] && [ "$(set -a; . "$THEME/variants/$VARIANT.sh"; echo "$WALL_TAGS")" = rq ] && tags=(--tags "rq work")
+"$THEME/bin/reliquary-wallpapers" ${tags[@]+"${tags[@]}"} "$VARIANT" || true
 "$HOME/.local/bin/reliquary-mac" wall next || true
 
 plist="$HOME/Library/LaunchAgents/dev.reliquary.wallpaper.plist"
@@ -92,12 +118,13 @@ EOF
 launchctl bootout "gui/$(id -u)/dev.reliquary.wallpaper" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$plist" 2>/dev/null || true
 
+[ -L "$HOME/.config/sketchybar" ] && sketchybar --reload >/dev/null 2>&1 || true
 if [ "$BAR" = 1 ]; then
     echo "==> SketchyBar HUD"
     link "$MAC/sketchybar" "$HOME/.config/sketchybar"
     defaults write NSGlobalDomain _HIHideMenuBar -bool true
     killall SystemUIServer 2>/dev/null || true
-    brew services restart sketchybar >/dev/null 2>&1 || true
+    brew services restart sketchybar >/dev/null 2>&1 || sketchybar --reload 2>/dev/null || true
     echo "  menu bar now auto-hides; undo: defaults write NSGlobalDomain _HIHideMenuBar -bool false"
 fi
 

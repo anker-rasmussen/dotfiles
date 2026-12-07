@@ -1,0 +1,144 @@
+#!/usr/bin/env bash
+# reliquary-plate IN OUT [WxH] [LABEL]
+# Turns a sourced wallpaper into a "plate" for the active variant: cover-fit,
+# recoloured into the variant palette, dithered at a coarse pixel pitch, then
+# framed with HUD furniture. Everything is read from a sourced variant file:
+#   BG FG MUTED LINE ACCENT ACCENT_FG DATA ALERT
+#   PLATE_MODE   map (gradient-map luminance) | tint (keep hue, pastel wash)
+#   PLATE_STOPS  gradient stops dark -> light      PLATE_LEVELS  dither levels (0 = smooth)
+#   PLATE_PIXEL  pixel pitch                       PLATE_DITHER  o8x8 | o4x4 | h6x6a | none
+#   PLATE_GLITCH 0|1 sliced scanline offsets       PLATE_HUD     full | cute | none
+#   PLATE_TITLE PLATE_CLASS PLATE_FOOT PLATE_WARN PLATE_ARCHIVE   HUD strings
+set -euo pipefail
+export LC_ALL=${LC_ALL:-C.UTF-8}   # ${#str} must count characters, not bytes
+in=$1 out=$2 size=${3:-2880x1920} label=${4:-$(basename "${in%.*}")}
+W=${size%x*} H=${size#*x}
+
+: "${BG:=080808}" "${FG:=d6d0c3}" "${MUTED:=77736b}" "${LINE:=262523}" "${ACCENT:=e3241b}" "${ACCENT_FG:=$BG}"
+: "${DATA:=63d92e}" "${ALERT:=$ACCENT}"
+: "${PLATE_MODE:=map}" "${PLATE_STOPS:=080808 141312 4a4741 a39e93 eee9de}" "${PLATE_LEVELS:=5}" "${PLATE_PIXEL:=3}"
+: "${PLATE_DITHER:=o8x8}" "${PLATE_GLITCH:=0}" "${PLATE_HUD:=full}"
+: "${PLATE_TITLE:=SPECIMEN PLATE}" "${PLATE_CLASS:=UNCLASSIFIED}" "${PLATE_FOOT:=}" "${PLATE_WARN:=}" "${PLATE_ARCHIVE:=}"
+FONT=${PLATE_FONT:-$(fc-match -f '%{file}' 'DepartureMono Nerd Font Mono' 2>/dev/null || true)}
+[ -f "$FONT" ] || FONT=$(fc-match -f '%{file}' monospace)
+
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+px=$PLATE_PIXEL sw=$((W / px)) sh=$((H / px))
+seed=$(printf %s "$label" | cksum | cut -d' ' -f1)
+rnd() { seed=$(( (seed * 1103515245 + 12345) % 2147483648 )); echo $(( seed % $1 )); }
+num=$(printf '%02d' $(( seed % 97 + 1 )))
+ref=$(printf '%04X-%02X' $(( seed % 65536 )) $(( (seed / 7) % 256 )))
+
+# --- clut from the gradient stops ----------------------------------------------
+read -ra stops <<<"$PLATE_STOPS"
+clut=()
+for ((i = 0; i < ${#stops[@]} - 1; i++)); do clut+=(-size 1x64 "gradient:#${stops[i]}-#${stops[i+1]}"); done
+magick "${clut[@]}" -append "$tmp/clut.png"
+
+dither=()
+[ "$PLATE_DITHER" != none ] && [ "$PLATE_LEVELS" -gt 0 ] && dither=(-ordered-dither "${PLATE_DITHER},${PLATE_LEVELS}")
+glitch=()
+if [ "$PLATE_GLITCH" = 1 ]; then
+  for _ in 1 2 3 4; do
+    gh=$(( 2 + $(rnd $((sh / 40))) )) gy=$(rnd $((sh - 60))) dx=$(( $(rnd 80) - 40 ))
+    glitch+=(-region "${sw}x${gh}+0+${gy}" -roll "+${dx}+0" +region)
+  done
+fi
+
+magick "$in" -resize "${sw}x${sh}^" -gravity center -extent "${sw}x${sh}" +repage "$tmp/fit.png"
+case "$PLATE_MODE" in
+map)
+  # dark variants want a black field: invert images that are mostly bright
+  inv=()
+  if [ "${PLATE_DARK:-1}" = 1 ]; then
+    mean=$(magick "$tmp/fit.png" -colorspace gray -format '%[fx:int(mean*100)]' info:)
+    [ "$mean" -gt 55 ] && inv=(-negate)
+  fi
+  magick "$tmp/fit.png" -colorspace gray ${inv[@]+"${inv[@]}"} -auto-level -sigmoidal-contrast 4x42% \
+    ${dither[@]+"${dither[@]}"} ${glitch[@]+"${glitch[@]}"} "$tmp/clut.png" -clut "$tmp/img.png" ;;
+tint)
+  # pastel wash: blend the gradient-mapped image with a softened original, then
+  # posterise each channel with the ordered dither for a pixel-diary texture
+  magick "$tmp/fit.png" -colorspace gray -auto-level "$tmp/clut.png" -clut "$tmp/mapped.png"
+  magick "$tmp/fit.png" -modulate 108,70 -level 0%,96% "$tmp/mapped.png" \
+    -compose blend -define compose:args=55 -composite ${dither[@]+"${dither[@]}"} "$tmp/img.png" ;;
+*) echo "PLATE_MODE: map|tint" >&2; exit 2 ;;
+esac
+magick "$tmp/img.png" -filter point -resize "${W}x${H}!" "$tmp/base.png"
+
+if [ "$PLATE_HUD" = none ]; then magick "$tmp/base.png" -quality 92 "$out"; exit 0; fi
+
+# --- HUD -------------------------------------------------------------------------
+s=$(( (H + 480) / 960 )); [ $s -lt 1 ] && s=1   # integer scale keeps the pixel font crisp
+fs=$(( 11 * s )) fl=$(( 22 * s ))
+m=$(( 48 * s )) top=$(( 60 * s )) bot=$(( 96 * s ))
+x0=$m y0=$top x1=$((W - m)) y1=$((H - bot))
+tx=$((x0 + 14 * s)) ty=$((y0 + 14 * s))
+cw=$(( fl * 64 / 100 ))                            # Departure Mono advance 0.638em
+
+hud_full() {
+  local d=() cl=$(( 28 * s )) c cx cy sx sy y k len rx r
+  for c in "$x0 $y0 1 1" "$x1 $y0 -1 1" "$x0 $y1 1 -1" "$x1 $y1 -1 -1"; do
+    read -r cx cy sx sy <<<"$c"
+    d+=(-draw "line $cx,$cy $((cx + sx * cl)),$cy" -draw "line $cx,$cy $cx,$((cy + sy * cl))")
+  done
+  rx=$((x1 - 6 * s))
+  for ((y = y0 + 48 * s, k = 0; y < y1 - 48 * s; y += 12 * s, k++)); do
+    len=$(( k % 5 == 0 ? 14 * s : 6 * s )); d+=(-draw "line $((rx - len)),$y $rx,$y")
+  done
+  cx=$((W / 2)) cy=$((H / 2)) r=$((16 * s))
+  d+=(-draw "line $((cx - 2 * r)),$cy $((cx - r / 2)),$cy" -draw "line $((cx + r / 2)),$cy $((cx + 2 * r)),$cy"
+      -draw "line $cx,$((cy - 2 * r)) $cx,$((cy - r / 2))" -draw "line $cx,$((cy + r / 2)) $cx,$((cy + 2 * r))")
+  local title="■ $PLATE_TITLE $num" tagw
+  tagw=$(( (${#title} + 2) * cw ))
+  local hw=$((200 * s)) hh=$((12 * s))
+  local i st=$((8 * s)) hz=()
+  for ((i = -hh; i < hw; i += 2 * st)); do hz+=(-draw "polygon $i,$hh $((i + st)),$hh $((i + st + hh)),0 $((i + hh)),0"); done
+  magick -size "${hw}x${hh}" "xc:#$BG" -fill "#$ALERT" "${hz[@]}" "$tmp/haz.png"
+  local bw=$(( 46 * fs * 64 / 100 )) bk="#${BG}d8"
+  magick "$tmp/base.png" \
+    -fill none -stroke "#$FG" -strokewidth $s "${d[@]}" -stroke none \
+    -fill "$bk" -draw "rectangle $((tx - 8 * s)),$((ty + 34 * s)) $((tx + bw)),$((ty + 90 * s))" \
+    -draw "rectangle $((tx - 8 * s)),$((y1 - 70 * s)) $((tx + bw)),$((y1 - 14 * s))" \
+    -draw "rectangle $((x1 - hw - 32 * s)),$((y1 - 56 * s)) $((x1 - 16 * s)),$((y1 - 10 * s))" \
+    -fill "#$ACCENT" -draw "rectangle $tx,$ty $((tx + tagw)),$((ty + 30 * s))" \
+    -font "$FONT" -gravity NorthWest -pointsize $fl -fill "#$ACCENT_FG" \
+    -annotate "+$((tx + cw))+$((ty + 4 * s))" "$title" \
+    -pointsize $fs -fill "#$FG" -annotate "+$tx+$((ty + 42 * s))" "SRC $label    REF $ref" \
+    -fill "#$MUTED" -annotate "+$tx+$((ty + 58 * s))" "CLASS $PLATE_CLASS" \
+    -annotate "+$tx+$((ty + 74 * s))" "LAT $(printf '%02d.%04d' $((seed % 89)) $((seed % 9973)))    EXPOSURE 1/$((30 + seed % 200))" \
+    -fill "#$DATA" -annotate "+$tx+$((y1 - 62 * s))" "SIG 0.$((40 + seed % 59))   ATTN -$((seed % 24))dB   CHAN $((seed % 16))" \
+    -annotate "+$tx+$((y1 - 46 * s))" "$PLATE_FOOT" \
+    -fill "#$MUTED" -annotate "+$tx+$((y1 - 30 * s))" "$PLATE_ARCHIVE  $(date +%Y.%m.%d)" \
+    "$tmp/haz.png" -gravity NorthWest -geometry "+$((x1 - hw - 24 * s))+$((y1 - 30 * s))" -composite \
+    -fill "#$ALERT" -pointsize $fs -annotate "+$((x1 - hw - 24 * s))+$((y1 - 48 * s))" "$PLATE_WARN" \
+    -quality 92 "$out"
+}
+
+hud_cute() {
+  # stickers: a rounded name tag, a heart meter, a little note, sparkles in the corners
+  local title="󰉊 $PLATE_TITLE $num" tagw r=$((10 * s)) d=() c cx cy
+  tagw=$(( (${#title} + 2) * cw ))
+  for c in "$x0 $y0" "$x1 $y0" "$x0 $y1" "$x1 $y1"; do
+    read -r cx cy <<<"$c"
+    d+=(-draw "line $((cx - 9 * s)),$cy $((cx + 9 * s)),$cy" -draw "line $cx,$((cy - 9 * s)) $cx,$((cy + 9 * s))"
+        -draw "line $((cx - 4 * s)),$((cy - 4 * s)) $((cx + 4 * s)),$((cy + 4 * s))" -draw "line $((cx - 4 * s)),$((cy + 4 * s)) $((cx + 4 * s)),$((cy - 4 * s))")
+  done
+  local hp=$(( 2 + seed % 3 )) hearts="" i
+  for ((i = 0; i < 4; i++)); do [ $i -lt $hp ] && hearts+="󰋑 " || hearts+="󰋕 "; done
+  local nw=$(( (${#PLATE_FOOT} + 4) * fs * 64 / 100 ))
+  magick "$tmp/base.png" \
+    -fill none -stroke "#$ACCENT" -strokewidth $((2 * s)) "${d[@]}" -stroke none \
+    -fill "#$BG" -stroke "#$ACCENT" -strokewidth $((2 * s)) \
+    -draw "roundrectangle $tx,$ty $((tx + tagw)),$((ty + 34 * s)) $r,$r" \
+    -draw "roundrectangle $tx,$((y1 - 74 * s)) $((tx + nw)),$((y1 - 8 * s)) $r,$r" -stroke none \
+    -font "$FONT" -gravity NorthWest -pointsize $fl -fill "#$FG" \
+    -annotate "+$((tx + cw))+$((ty + 6 * s))" "$title" \
+    -pointsize $fs -fill "#$FG" -annotate "+$((tx + 4 * s))+$((ty + 48 * s))" "$PLATE_CLASS" \
+    -fill "#$ALERT" -pointsize $fl -annotate "+$((tx + 12 * s))+$((y1 - 66 * s))" "$hearts" \
+    -fill "#$FG" -pointsize $fs -annotate "+$((tx + 12 * s))+$((y1 - 34 * s))" "$PLATE_FOOT" \
+    -fill "#$MUTED" -annotate "+$((tx + 12 * s))+$((y1 - 22 * s))" "$PLATE_ARCHIVE · $(date +%Y.%m.%d)" \
+    -quality 92 "$out"
+}
+
+case "$PLATE_HUD" in full) hud_full ;; cute) hud_cute ;; *) magick "$tmp/base.png" -quality 92 "$out" ;; esac

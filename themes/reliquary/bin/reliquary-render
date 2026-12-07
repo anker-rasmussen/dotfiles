@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# reliquary-render VARIANT OUTDIR TPLDIR...
+# Renders every *.tpl under each TPLDIR into OUTDIR (same relative path, minus
+# .tpl), filling {{KEY}} from the variant file plus a few derived values.
+#   {{KEY}}                    value of KEY (unknown keys are an error)
+#   {{#if KEY}}...{{/if}}      kept when KEY is non-empty and not 0
+#   {{#unless KEY}}...{{/unless}}
+set -euo pipefail
+export LC_ALL=${LC_ALL:-C.UTF-8}
+here="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+variant=$1 out=$2; shift 2
+vfile="$here/../variants/$variant.sh"
+[ -f "$vfile" ] || { echo "unknown variant: $variant" >&2; exit 2; }
+set -a; . "$vfile"; set +a
+export VARIANT="$variant" HOST="$(uname -n | cut -d. -f1)"
+export HOST_UC="$(printf %s "$HOST" | tr a-z A-Z)"
+
+# derived -------------------------------------------------------------------
+if [ "${BAR_MARGIN:-0}" -gt 0 ]; then
+  export BAR_MARGINS="$BAR_MARGIN $((BAR_MARGIN + 6)) 0 $((BAR_MARGIN + 6))"
+else
+  export BAR_MARGINS="0"
+fi
+case "${BAR_EDGE:-accent}" in
+  frame)  export BAR_EDGE_CSS="border: ${BORDER}px solid #$LINE;" ;;
+  line)   export BAR_EDGE_CSS="border-bottom: 1px solid #$LINE;" ;;
+  *)      export BAR_EDGE_CSS="border-bottom: 1px solid #$ACCENT;" ;;
+esac
+case "${WS_STYLE:-box}" in
+  roman)  export WS_ICONS='"1": "I", "2": "II", "3": "III", "4": "IV", "5": "V", "6": "VI", "7": "VII", "8": "VIII", "9": "IX", "10": "X", "default": "·"' ;;
+  hearts) export WS_ICONS='"active": "󰋑", "default": "󰋕", "empty": "󰋕"' ;;
+  *)      export WS_ICONS='"1": "01", "2": "02", "3": "03", "4": "04", "5": "05", "6": "06", "7": "07", "8": "08", "9": "09", "10": "10", "default": "··"' ;;
+esac
+read -ra a <<<"$ANSI"
+for i in "${!a[@]}"; do export "C$i=${a[$i]}"; done
+export RADIUS_HALF=$(( RADIUS / 2 ))
+
+mkdir -p "$out"
+for dir in "$@"; do
+  (cd "$dir" && find . -name '*.tpl' -type f) | while read -r rel; do
+    dst="$out/${rel%.tpl}"; mkdir -p "$(dirname "$dst")"
+    perl -0pe '
+      1 while s/\{\{#if (\w+)\}\}(.*?)\{\{\/if\}\}/(defined $ENV{$1} && $ENV{$1} ne "" && $ENV{$1} ne "0") ? $2 : ""/se;
+      1 while s/\{\{#unless (\w+)\}\}(.*?)\{\{\/unless\}\}/(defined $ENV{$1} && $ENV{$1} ne "" && $ENV{$1} ne "0") ? "" : $2/se;
+      s/\{\{(\w+)\}\}/exists $ENV{$1} ? $ENV{$1} : die "reliquary-render: $ARGV: unknown key $1\n"/ge;
+    ' "$dir/$rel" > "$dst"
+  done
+done
+echo "$variant" > "$out/.variant"

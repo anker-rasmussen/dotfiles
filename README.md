@@ -56,7 +56,7 @@ Common across both: GNU userland (bash/coreutils/findutils/gnu-sed), modern CLI 
 | `macos/defaults.sh` | Tasteful macOS system defaults (run once) |
 | `macos/wallpaper.sh` | Sets desktop wallpaper from `wallpapers/` |
 | `wallpapers/` | Drop images here; first file alphabetically wins |
-| `themes/reliquary/` | Desktop theme: Hyprland/ML4W layer (fieldcom), macOS installer, wallpapers, see its README |
+| `themes/reliquary/` | Desktop theme family (reliquary, phosphor, ossuary, cute, work): Hyprland/ML4W layer (fieldcom), macOS installer, wallpaper plates; see its README |
 | `scripts/ssh-bootstrap.sh` | Pushes your SSH key to every host in `~/.ssh/config` |
 
 Excluded by design:

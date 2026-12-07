@@ -1,9 +1,10 @@
 "$schema" = 'https://starship.rs/config-schema.json'
-# reliquary prompt. The previous kaomoji prompt is in themes/kaomoji/.
+# RELIQUARY prompt (rendered from themes/reliquary/tpl/starship.toml.tpl).
+# The previous kaomoji prompt is in themes/kaomoji/.
 
 add_newline = true
 format = """
-[▌](#e3241b)[$username](bold #d6d0c3)[@](#3a3835)$hostname[ :: ](#3a3835)$directory$git_branch$git_status$git_state$python$nodejs$rust$cmd_duration$jobs
+[▌](#e3241b)[$username](bold #d6d0c3)[@](#262523)$hostname[ :: ](#262523)$directory$git_branch$git_status$git_state$python$nodejs$rust$cmd_duration$jobs
 $character"""
 
 [username]
@@ -29,7 +30,7 @@ format = "[$path]($style)[$read_only]($read_only_style) "
 
 [git_branch]
 symbol = ""
-format = "[// ](#3a3835)[$symbol$branch]($style) "
+format = "[// ](#262523)[$symbol$branch]($style) "
 style = "#63d92e"
 
 [git_status]

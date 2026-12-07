@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# RELIQUARY // Hyprland + ML4W installer (fieldcom).
+# RELIQUARY // Hyprland + ML4W installer (fieldcom). Variants: reliquary variant list.
 # Links the theme into ~/.config, installs the font, pins matugen, then runs
 # "reliquary on". Re-runnable. Everything it replaces is copied to
 # ~/.local/share/rice-backup-reliquary-<date>/ first.
@@ -35,23 +35,26 @@ link "$REPO/home/.config/fastfetch"           "$HOME/.config/fastfetch"
 mkdir -p "$HOME/.local/bin"
 link "$LIN/bin/reliquary"                     "$HOME/.local/bin/reliquary"
 link "$THEME/bin/reliquary-wallpapers"        "$HOME/.local/bin/reliquary-wallpapers"
+link "$THEME/bin/reliquary-plate"             "$HOME/.local/bin/reliquary-plate"
+B="$HOME/.config/reliquary/build"              # rendered by "reliquary on" for the active variant
 
 # waybar: real dir so ML4W's module toggles sed the stub, not the repo
 wb="$HOME/.config/waybar/themes/reliquary"
 mkdir -p "$wb"
 [ -f "$wb/config" ] || echo '{}' > "$wb/config"
-link "$LIN/waybar/config-custom" "$wb/config-custom"
-link "$LIN/waybar/style.css"     "$wb/style.css"
+link "$B/waybar/config-custom"   "$wb/config-custom"
+link "$B/waybar/style.css"       "$wb/style.css"
 link "$LIN/waybar/config.sh"     "$wb/config.sh"
 
 # dock theme
-[ -d "$HOME/.config/nwg-dock-hyprland/themes" ] && link "$LIN/dock" "$HOME/.config/nwg-dock-hyprland/themes/reliquary"
+[ -d "$HOME/.config/nwg-dock-hyprland/themes" ] && link "$B/dock" "$HOME/.config/nwg-dock-hyprland/themes/reliquary"
 
 # swaync: append our overrides after ML4W's theme import
 sw="$HOME/.config/swaync/style.css"
-if [ -f "$sw" ] && ! grep -q reliquary "$sw"; then
+if [ -f "$sw" ] && ! grep -q 'reliquary/build/swaync.css' "$sw"; then
     backup "$sw"
-    printf '\n@import url("file://%s/.config/hypr/reliquary/swaync.css");\n' "$HOME" >> "$sw"
+    sed -i '/reliquary\/swaync.css/d' "$sw"
+    printf '\n@import url("file://%s/.config/reliquary/build/swaync.css");\n' "$HOME" >> "$sw"
 fi
 
 # hypr: load the layer last; route idle lock through reliquary
@@ -75,9 +78,14 @@ if [ -f "$src" ] && ! grep -q reliquary "$dst" 2>/dev/null; then
 import re, sys
 p = sys.argv[1]; s = open(p).read()
 pat = re.compile(r'^(eval "\$\(oh-my-posh init bash[^\n]*)$', re.M)
-s = pat.sub(lambda m: 'if [ -e "$HOME/.config/reliquary/active" ] && command -v starship >/dev/null; then  # reliquary\n    eval "$(starship init bash)"\nelse\n    ' + m.group(1) + '\nfi', s, count=1)
+s = pat.sub(lambda m: 'if [ -e "$HOME/.config/reliquary/active" ] && command -v starship >/dev/null; then  # reliquary\n    export STARSHIP_CONFIG="$HOME/.config/reliquary/build/starship.toml"\n    eval "$(starship init bash)"\nelse\n    ' + m.group(1) + '\nfi', s, count=1)
 open(p, "w").write(s)
 PY
+fi
+
+# older installs: make the starship branch use the rendered per-variant config
+if grep -q '# reliquary' "$dst" 2>/dev/null && ! grep -q STARSHIP_CONFIG "$dst"; then
+    sed -i '/# reliquary$/a\    export STARSHIP_CONFIG="$HOME/.config/reliquary/build/starship.toml"' "$dst"
 fi
 
 # matugen shim
@@ -87,7 +95,10 @@ fi
 link "$LIN/bin/matugen" "$HOME/.local/bin/matugen"
 
 echo "==> wallpapers"
-"$THEME/bin/reliquary-wallpapers" || echo "  (wallpaper fetch failed; re-run reliquary-wallpapers later)"
+# older installs kept fitted originals at the top level; they become plate sources
+W="$HOME/Pictures/Wallpapers/reliquary"; mkdir -p "$W/src"
+find "$W" -maxdepth 1 -type f -name 'wh-*' -exec mv -n {} "$W/src/" \;
+# plates for the active variant are rendered by "reliquary on" (and on each variant switch)
 
 echo "==> wallpaper rotation timer"
 mkdir -p "$HOME/.config/systemd/user"

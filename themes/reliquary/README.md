@@ -1,45 +1,51 @@
 # reliquary
 
-Cybernetic occultism. It should feel like a classified research terminal showing a picture of an artificial deity: a black field, bone-white subjects, sparse **signal red** and **phosphor green**, and a CRT grain over everything.
+A desktop theme family. The flagship variant is cybernetic occultism: a classified research terminal showing a picture of an artificial deity. Everything is generated from one variant file, so the same machinery also produces a green CRT, a gilded techno-gothic look, a pastel diary and a calm work setup.
 
-| role | hex |
-|---|---|
-| void (bg) | `#080808` |
-| ash / soot / grave | `#0e0e0d` `#171615` `#262523` |
-| dust (muted) | `#77736b` |
-| bone (fg) | `#d6d0c3` |
-| signal (red) | `#e3241b` |
-| phosphor (green) | `#63d92e` |
-| flesh / halo / steel | `#d29a8f` `#c8b37a` `#8794a0` |
+| variant | look | wallpapers |
+|---|---|---|
+| `reliquary` | black field, bone white, signal red `#e3241b`, phosphor green `#63d92e`, CRT grain | biomech / megastructure / HUD, bone-on-black dithered "specimen plates" |
+| `phosphor` | P1 green terminal; the screen shader turns the whole screen monochrome green | same pool, green 4x4 dither |
+| `ossuary` | candle-black, bone, gold `#d4a841`, crimson; vignette, no scanlines | same pool, gold halftone "relic" plates |
+| `cute` | light pastel pinks and lilac, rounded, bouncy animation, hearts for workspaces | soft scenery, pastel-washed pixel "diary pages" |
+| `work` | calm graphite with a steel-blue accent, no shader, no lore | abstract / architecture, smooth graphite duotone, no HUD |
 
-Font: **Departure Mono Nerd Font** (installed by the theme installers).
+Font: **Departure Mono Nerd Font** (work uses JetBrains Mono).
 
-## Shared (every machine, via the top-level install.sh)
-- `home/.config/ghostty/`: `themes/reliquary` palette; `shaders/reliquary-crt.glsl` (used on macOS only, since Hyprland shades the whole screen)
-- `home/.config/starship.toml`: the prompt (the old kaomoji prompt is in `themes/kaomoji/`)
-- `home/.config/fastfetch/`: the "subject file" readout with a halo sigil logo
-- `wallpapers.txt` + `bin/reliquary-wallpapers [--work]`: wallhaven ids fetched and cover-fitted to the screen. Only the ids are committed; the art stays with the artists. Ids tagged `work` form the office-safe subset.
+## How it fits together
+- `variants/<name>.sh`: palette, 16 ANSI colours, shape (radius, border, gaps), motion, shader knobs, every user-facing string, wallpaper tags and plate settings. Add a variant by copying one.
+- `bin/reliquary-render VARIANT OUT TPLDIR...`: fills `{{KEY}}` templates (`{{#if KEY}}…{{/if}}` for optional parts).
+  - `tpl/`: shared (Ghostty theme, starship prompt)
+  - `linux/tpl/`: waybar, rofi, swaync, nwg-dock, hyprlock, screen shader, Hyprland vars
+  - `macos/tpl/`: JankyBorders, SketchyBar colours
+- `wallpapers.txt`: wallhaven ids with tags (`rq`, `work` = office-safe subset of rq, `cute`, `calm`). Only ids are committed; the art stays with the artists.
+- `bin/reliquary-wallpapers [--tags "..."] [--force] VARIANT [WxH]`: fetches originals once into `~/Pictures/Wallpapers/reliquary/src/` and renders plates into `…/reliquary/<variant>/`.
+- `bin/reliquary-plate IN OUT [WxH] [LABEL]`: the plate itself: cover-fit, gradient map (`map`) or pastel wash (`tint`), ordered dither at a coarse pixel pitch, then HUD furniture (`full`, `cute` or `none`).
+- `home/.config/starship.toml` and `home/.config/ghostty/themes/reliquary` are the reliquary render, kept in the repo for machines without the theme.
 
 ## Linux: Hyprland + ML4W (fieldcom)
 ```bash
-themes/reliquary/linux/install.sh      # links, font, wallpapers, then "reliquary on"
-reliquary on | off | status            # off hands colours back to ML4W/matugen
-reliquary shader off|static|live|cycle # SUPER+SHIFT+G cycles; live redraws every frame (battery)
-reliquary wall next                    # also rotates every 30 min (reliquary-wallpaper.timer)
+themes/reliquary/linux/install.sh          # links, font, matugen shim, then "reliquary on"
+reliquary variant [NAME|next|pick|list]     # SUPER+SHIFT+V picks; middle-click the bar sigil cycles
+reliquary on | off | status                 # off hands colours back to ML4W/matugen
+reliquary shader default|off|static|live|cycle   # SUPER+SHIFT+G; live redraws every frame (battery)
+reliquary wall next                         # SUPER+SHIFT+W; also every 30 min (reliquary-wallpaper.timer)
+reliquary plates [--force]                  # (re)render this variant's plates
 ```
-- `linux/init.lua`: required last from `~/.config/hypr/custom.lua`; does nothing unless `~/.config/reliquary/active` exists. Square 1px borders (red when focused), no blur or shadow, dims inactive windows, hard-edged animations, `decoration:screen_shader`.
-- `linux/shaders/`: `crt.frag` (static grain, scanlines, edge chroma split, vignette) and `crt-live.frag` (adds moving grain, a roll bar and occasional signal tears)
-- `linux/waybar/`: HUD bar. ML4W's launch.sh loads `config-custom`; its module toggles only edit the stub `config`
-- `linux/rofi.rasi`, `linux/swaync.css`, `linux/dock/`, `linux/hyprlock.conf`: launcher, notifications, dock, lock screen. The lock screen shows `~/.config/reliquary/specimen.png` (a local image, not committed)
-- `linux/bin/matugen`: shim that keeps ML4W's wallpaper hooks producing one neutral monochrome scheme while reliquary is active
-- The bash prompt switches to starship while active (ML4W override in `~/.config/bashrc/custom/20-customization`)
+- Rendered config lives in `~/.config/reliquary/build/`; waybar's and the dock's theme dirs, swaync's import, the starship config and a managed block in `~/.config/ghostty/local.conf` all point there.
+- First switch to a variant renders its plates in the background; the desktop changes as soon as the first one lands.
+- `linux/init.lua` is required last from `~/.config/hypr/custom.lua` and is inert unless `~/.config/reliquary/active` exists.
+- `linux/bin/matugen`: shim that stops ML4W's wallpaper hooks from re-deriving colours while reliquary is active.
+- The reliquary and ossuary lock screens show `~/.config/reliquary/specimen.png` (a local image, not committed).
 
 ## macOS
 ```bash
-themes/reliquary/macos/install.sh --profile=home [--bar]
-themes/reliquary/macos/install.sh --profile=work
+themes/reliquary/macos/install.sh --profile=home [--variant=NAME] [--bar]
+themes/reliquary/macos/install.sh --profile=work                 # defaults to the work variant
+reliquary-mac variant NAME | list                                # re-render, keep the profile
+reliquary-mac wall next                                          # also every 30 min (LaunchAgent)
 ```
 The top-level `install.sh` runs this on Darwin (`RELIQUARY_BAR=1` for the bar, `SKIP_RELIQUARY=1` to skip it).
-- both profiles: Ghostty theme + CRT shader (`ghostty/local.conf`, gitignored), starship, fastfetch, JankyBorders red hairline, dark mode with a graphite accent and red highlight, wallpaper rotation every 30 min (LaunchAgent `dev.reliquary.wallpaper`)
-- work: office-safe wallpaper subset only; no bar and no menu-bar changes
-- home + `--bar`: SketchyBar HUD matching the waybar, and the macOS menu bar set to auto-hide
+- Ghostty theme + CRT shader (variants with a shader), starship, JankyBorders in the accent colour, appearance (cute goes light), wallpaper plates.
+- work profile: no bar and no menu-bar changes; the dark variants only use the office-safe wallpaper subset.
+- home + `--bar`: SketchyBar HUD in the variant's colours; the macOS menu bar auto-hides.
