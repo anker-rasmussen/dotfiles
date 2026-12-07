@@ -12,7 +12,7 @@ set -euo pipefail
 STATE="$HOME/.config/reliquary"
 BUILD="$STATE/build"
 DIR="$HOME/.config/hypr/reliquary"            # -> themes/reliquary/linux
-ROOT="$(cd "$DIR/.." && pwd)"                 # themes/reliquary
+ROOT="$(cd -P "$DIR/.." && pwd)"                 # themes/reliquary
 WALLROOT="${RELIQUARY_WALLPAPERS:-$HOME/Pictures/Wallpapers/reliquary}"
 ML4W="$HOME/.config/ml4w"
 CACHE="$HOME/.cache/reliquary"
