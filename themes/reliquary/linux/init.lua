@@ -33,8 +33,6 @@ elseif mode == "live" then shader = BUILD .. "/shaders/screen-live.frag" end
 
 hl.config({
     general = {
-        gaps_in = v.gaps_in,
-        gaps_out = v.gaps_out,
         border_size = v.border,
         col = {
             active_border   = "rgba(" .. v.accent .. "ff)",

@@ -13,8 +13,8 @@ A desktop theme family. The flagship variant is cybernetic occultism: a classifi
 Font: **Departure Mono Nerd Font** (work uses JetBrains Mono).
 
 ## How it fits together
-- `variants/<name>.sh`: palette, 16 ANSI colours, shape (radius, border, gaps), motion, shader knobs, every user-facing string, wallpaper tags and plate settings. Add a variant by copying one.
-  Rule: the screen shader is texture only (scanlines, grain, vignette, glow). Keep `SH_MONO=0` and `SH_TINT='1.0,1.0,1.0'`: colour belongs in the palette (bar, borders, launcher, terminal ANSI, wallpaper), never as a cast over app content like Firefox.
+- `variants/<name>.sh`: palette, 16 ANSI colours, shape (radius, border), motion, shader knobs, every user-facing string, wallpaper tags and plate settings. Add a variant by copying one.
+  Rules: window gaps are not themed (your Hyprland config owns them). The screen shader is texture only (scanlines, grain, vignette, glow). Keep `SH_MONO=0` and `SH_TINT='1.0,1.0,1.0'`: colour belongs in the palette (bar, borders, launcher, terminal ANSI, wallpaper), never as a cast over app content like Firefox.
 - `bin/reliquary-render VARIANT OUT TPLDIR...`: fills `{{KEY}}` templates (`{{#if KEY}}…{{/if}}` for optional parts).
   - `tpl/`: shared (Ghostty theme, starship prompt)
   - `linux/tpl/`: waybar, rofi, swaync, nwg-dock, hyprlock, screen shader, Hyprland vars
