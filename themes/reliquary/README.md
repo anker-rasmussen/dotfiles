@@ -5,7 +5,7 @@ A desktop theme family. The flagship variant is cybernetic occultism: a classifi
 | variant | look | wallpapers |
 |---|---|---|
 | `reliquary` | black field, bone white, signal red `#e3241b`, phosphor green `#63d92e`, CRT grain | biomech / megastructure / HUD, bone-on-black dithered "specimen plates" |
-| `phosphor` | P1 green terminal; the screen shader turns the whole screen monochrome green | same pool, green 4x4 dither |
+| `phosphor` | P1 green terminal palette; the shader adds scanlines and glow without tinting the screen | same pool, green 4x4 dither |
 | `ossuary` | candle-black, bone, gold `#d4a841`, crimson; vignette, no scanlines | same pool, gold halftone "relic" plates |
 | `cute` | light pastel pinks and lilac, rounded, bouncy animation, hearts for workspaces | soft scenery, pastel-washed pixel "diary pages" |
 | `work` | calm graphite with a steel-blue accent, no shader, no lore | abstract / architecture, smooth graphite duotone, no HUD |
@@ -14,6 +14,7 @@ Font: **Departure Mono Nerd Font** (work uses JetBrains Mono).
 
 ## How it fits together
 - `variants/<name>.sh`: palette, 16 ANSI colours, shape (radius, border, gaps), motion, shader knobs, every user-facing string, wallpaper tags and plate settings. Add a variant by copying one.
+  Rule: the screen shader is texture only (scanlines, grain, vignette, glow). Keep `SH_MONO=0` and `SH_TINT='1.0,1.0,1.0'`: colour belongs in the palette (bar, borders, launcher, terminal ANSI, wallpaper), never as a cast over app content like Firefox.
 - `bin/reliquary-render VARIANT OUT TPLDIR...`: fills `{{KEY}}` templates (`{{#if KEY}}…{{/if}}` for optional parts).
   - `tpl/`: shared (Ghostty theme, starship prompt)
   - `linux/tpl/`: waybar, rofi, swaync, nwg-dock, hyprlock, screen shader, Hyprland vars

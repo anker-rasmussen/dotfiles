@@ -1,4 +1,4 @@
-# phosphor: a P1 green-phosphor terminal. The shader turns the whole screen green.
+# phosphor: a P1 green-phosphor terminal. Green palette; the shader adds CRT texture but leaves app colours alone.
 LABEL='PHOSPHOR'
 BG=030803 BG2=061008 BG3=0a180d LINE=133a1a MUTED=2f8a40 FG=7dff96 HI=d2ffdb
 ACCENT=4dff76 ACCENT_FG=030803 DATA=b4ffc0 ALERT=ffb000 WARN=ffb000
@@ -6,7 +6,7 @@ ANSI='061008 ffb000 4dff76 c6ff6b 39c26a 8affc1 5dffb0 7dff96 1b4a24 ffc94d 9dff
 FONT='DepartureMono Nerd Font' FONT_SIZE=12
 RADIUS=0 BORDER=1 GAPS_IN=4 GAPS_OUT=8 BAR_H=28 BAR_MARGIN=0 DIM=0.2
 BAR_EDGE=accent ANIM=hard ICONS=0 LOCK_SPECIMEN=0
-SHADER=static SH_SCAN=0.16 SH_GRAIN=0.05 SH_VIGN=0.6 SH_CHROMA=0.0 SH_MONO=1 SH_TINT='0.30,1.0,0.45' SH_GLOW=0.35
+SHADER=static SH_SCAN=0.16 SH_GRAIN=0.05 SH_VIGN=0.6 SH_CHROMA=0.0 SH_MONO=0 SH_TINT='1.0,1.0,1.0' SH_GLOW=0.35
 SIGIL='▌PHOSPHOR'
 PROMPT_LEAD='█' PROMPT_OK='└─>' PROMPT_ERR='└─?' PROMPT_VI='└─<'
 REC='█ LINK'
