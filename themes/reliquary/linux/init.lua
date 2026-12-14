@@ -20,6 +20,9 @@ local function read(path)
     return v and v:match("^%s*(.-)%s*$") or ""
 end
 
+-- SUPER+SHIFT+V stays bound while off, so "default" can switch back in
+hl.bind("SUPER + SHIFT + V", hl.dsp.exec_cmd(DIR .. "/bin/reliquary variant pick"), { description = "Pick reliquary variant" })
+
 if read(STATE .. "/active") == nil then return end
 local ok, v = pcall(dofile, BUILD .. "/vars.lua")
 if not ok or type(v) ~= "table" then return end
@@ -81,7 +84,5 @@ hl.bind(mainMod .. " + CTRL + RETURN", hl.dsp.exec_cmd(rq .. " launcher"), { des
 hl.unbind(mainMod .. " + CTRL + L")
 hl.bind(mainMod .. " + CTRL + L", hl.dsp.exec_cmd(rq .. " lock"), { description = "Lock (reliquary)" })
 hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd(rq .. " shader cycle"), { description = "Cycle screen shader" })
-pcall(hl.unbind, mainMod .. " + SHIFT + V")
 pcall(hl.unbind, mainMod .. " + SHIFT + W")
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(rq .. " variant pick"), { description = "Pick reliquary variant" })
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(rq .. " wall next"), { description = "Next wallpaper plate" })

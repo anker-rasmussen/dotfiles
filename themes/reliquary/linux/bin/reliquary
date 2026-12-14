@@ -2,7 +2,7 @@
 # reliquary: switch the Hyprland/ML4W desktop between reliquary variants.
 #
 #   reliquary on | off | status
-#   reliquary variant [NAME|next|pick|list]     reliquary phosphor ossuary cute work
+#   reliquary variant [NAME|default|next|pick|list]   default = reliquary off (your ML4W setup)
 #   reliquary shader [default|off|static|live|cycle]
 #   reliquary wall [next|FILE]
 #   reliquary plates [--force]                  (re)render this variant's wallpapers
@@ -144,8 +144,10 @@ variant)
     list) for v in $(variants); do [ "$v" = "$(current)" ] && echo "* $v" || echo "  $v"; done; exit 0 ;;
     next) all=($(variants)); cur="$(current)"; want="${all[0]}"
           for i in "${!all[@]}"; do [ "${all[$i]}" = "$cur" ] && want="${all[$(( (i + 1) % ${#all[@]} ))]}"; done ;;
-    pick) want="$(variants | rofi -dmenu -p VARIANT -theme "$BUILD/rofi.rasi" -select "$(current)")" || exit 0 ;;
+    pick) sel="$(current)"; active || sel=default
+          want="$( { echo default; variants; } | rofi -dmenu -p VARIANT -theme "$BUILD/rofi.rasi" -select "$sel")" || exit 0 ;;
     esac
+    [ "$want" = default ] && exec "$0" off
     [ -f "$ROOT/variants/$want.sh" ] || { echo "unknown variant: $want (have: $(variants | tr '\n' ' '))" >&2; exit 2; }
     echo "$want" > "$STATE/variant"
     rm -f "$CACHE/current"
