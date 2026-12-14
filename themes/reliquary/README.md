@@ -9,6 +9,11 @@ A desktop theme family. The flagship variant is cybernetic occultism: a classifi
 | `ossuary` | candle-black, bone, gold `#d4a841`, crimson; vignette, no scanlines | same pool, gold halftone "relic" plates |
 | `cute` | light pastel pinks and lilac, rounded, bouncy animation, hearts for workspaces | soft scenery, pastel-washed pixel "diary pages" |
 | `work` | calm graphite with a steel-blue accent, no shader, no lore | abstract / architecture, smooth graphite duotone, no HUD |
+| `nocturne` | midnight ink, moonlight silver, roman workspaces, soft vignette | rq pool, navy-to-silver halftone "night book" plates |
+| `vellum` | light manuscript: warm paper, iron-gall ink, oxblood rubric (goes light) | calm pool, ink-on-paper dither, no HUD |
+| `blueprint` | cyanotype drafting sheet: Prussian blue, white linework, safety orange | work pool, blue 4x4 dither, drawing-sheet HUD |
+| `orchid` | dark plum and dusty rose, rounded; cute's grown-up sibling | calm pool, plum halftone, no HUD |
+| `foundry` | charcoal, cold steel, molten oxide orange, hard motion | rq pool, molten 4x4 dither with glitch, foundry-log HUD |
 
 Font: **Departure Mono Nerd Font** (work uses JetBrains Mono).
 
@@ -47,6 +52,6 @@ reliquary-mac variant NAME | list                                # re-render, ke
 reliquary-mac wall next                                          # also every 30 min (LaunchAgent)
 ```
 The top-level `install.sh` runs this on Darwin (`RELIQUARY_BAR=1` for the bar, `SKIP_RELIQUARY=1` to skip it).
-- Ghostty theme + CRT shader (variants with a shader), starship, JankyBorders in the accent colour, appearance (cute goes light), wallpaper plates.
+- Ghostty theme + CRT shader (variants with a shader), starship, JankyBorders in the accent colour, appearance (cute and vellum go light), wallpaper plates.
 - work profile: no bar and no menu-bar changes; the dark variants only use the office-safe wallpaper subset.
 - home + `--bar`: SketchyBar HUD in the variant's colours; the macOS menu bar auto-hides.

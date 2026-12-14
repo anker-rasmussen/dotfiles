@@ -2,7 +2,7 @@
 # RELIQUARY // macOS installer.
 #   themes/reliquary/macos/install.sh [--profile=home|work] [--variant=NAME] [--bar] [--quick]
 #
-# variant: reliquary | phosphor | ossuary | cute | work  (themes/reliquary/variants)
+# variant: any file in themes/reliquary/variants
 #          default: "work" on the work profile, "reliquary" at home.
 # home: everything below; --bar also adds the SketchyBar HUD and auto-hides
 #       the macOS menu bar (off by default, it changes how the Mac behaves).
@@ -82,7 +82,7 @@ link "$B/bordersrc" "$HOME/.config/borders/bordersrc"; chmod +x "$B/bordersrc"
 command -v brew >/dev/null 2>&1 && brew services restart borders >/dev/null 2>&1 || true
 
 echo "==> appearance"
-dark=true; [ "$VARIANT" = cute ] && dark=false
+dark=true; case "$VARIANT" in cute|vellum) dark=false ;; esac
 osascript -e "tell application \"System Events\" to tell appearance preferences to set dark mode to $dark" || true
 case "$VARIANT" in
     cute) defaults write -g AppleAccentColor -int 6 ;;      # pink
