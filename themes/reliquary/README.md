@@ -21,7 +21,7 @@ Font: **Departure Mono Nerd Font** (work uses JetBrains Mono).
 - `variants/<name>.sh`: palette, 16 ANSI colours, shape (radius, border), motion, shader knobs, every user-facing string, wallpaper tags and plate settings. Add a variant by copying one.
   Rules: window gaps are not themed (your Hyprland config owns them). The screen shader is texture only (scanlines, grain, vignette, glow). Keep `SH_MONO=0` and `SH_TINT='1.0,1.0,1.0'`: colour belongs in the palette (bar, borders, launcher, terminal ANSI, wallpaper), never as a cast over app content like Firefox.
 - `bin/reliquary-render VARIANT OUT TPLDIR...`: fills `{{KEY}}` templates (`{{#if KEY}}…{{/if}}` for optional parts).
-  - `tpl/`: shared (Ghostty theme, starship prompt)
+  - `tpl/`: shared (Ghostty theme, starship prompt, btop theme)
   - `linux/tpl/`: waybar, rofi, swaync, nwg-dock, hyprlock, screen shader, Hyprland vars
   - `macos/tpl/`: JankyBorders, SketchyBar colours
 - `wallpapers.txt`: wallhaven ids with tags (`rq`, `work` = office-safe subset of rq, `cute`, `calm`). Only ids are committed; the art stays with the artists.
@@ -38,7 +38,7 @@ reliquary shader default|off|static|live|cycle   # SUPER+SHIFT+G; live redraws e
 reliquary wall next                         # SUPER+SHIFT+W; also every 30 min (reliquary-wallpaper.timer)
 reliquary plates [--force]                  # (re)render this variant's plates
 ```
-- Rendered config lives in `~/.config/reliquary/build/`; waybar's and the dock's theme dirs, swaync's import, the starship config and a managed block in `~/.config/ghostty/local.conf` all point there.
+- Rendered config lives in `~/.config/reliquary/build/`; waybar's and the dock's theme dirs, swaync's import, the starship config and a managed block in `~/.config/ghostty/local.conf` all point there. btop gets `~/.config/btop/themes/reliquary.theme` and `color_theme = "reliquary"` (the previous value is restored on `off`; open btop windows reload live).
 - First switch to a variant renders its plates in the background; the desktop changes as soon as the first one lands.
 - `linux/init.lua` is required last from `~/.config/hypr/custom.lua` and is inert unless `~/.config/reliquary/active` exists.
 - `linux/bin/matugen`: shim that stops ML4W's wallpaper hooks from re-deriving colours while reliquary is active.

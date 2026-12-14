@@ -17,6 +17,7 @@ WALLROOT="${RELIQUARY_WALLPAPERS:-$HOME/Pictures/Wallpapers/reliquary}"
 ML4W="$HOME/.config/ml4w"
 CACHE="$HOME/.cache/reliquary"
 GHOSTTY_LOCAL="$HOME/.config/ghostty/local.conf"
+BTOP_CONF="$HOME/.config/btop/btop.conf"
 mkdir -p "$STATE" "$CACHE"
 export PATH="$ROOT/bin:$PATH"
 
@@ -77,6 +78,14 @@ build() {
         echo "# <<< reliquary"
     } >> "$GHOSTTY_LOCAL"
     pkill -USR2 -x ghostty 2>/dev/null || true      # ghostty reloads config on SIGUSR2
+    # btop: install the variant's theme and select it
+    if [ -f "$BTOP_CONF" ]; then
+        mkdir -p "$HOME/.config/btop/themes"
+        [ -f "$STATE/prev-btop-theme" ] || grep -m1 '^color_theme = ' "$BTOP_CONF" | grep -v '"reliquary"' > "$STATE/prev-btop-theme" || true
+        cp "$BUILD/btop.theme" "$HOME/.config/btop/themes/reliquary.theme"
+        sed -i 's/^color_theme = .*/color_theme = "reliquary"/' "$BTOP_CONF"
+        pkill -USR2 -x btop 2>/dev/null || true     # btop reloads config on SIGUSR2
+    fi
 }
 
 apply() {
@@ -127,6 +136,10 @@ off)
     [ -f "$STATE/prev-waybar-theme" ] && cp "$STATE/prev-waybar-theme" "$ML4W/settings/waybar-theme.sh"
     [ -f "$STATE/prev-wallpaper-folder" ] && cp "$STATE/prev-wallpaper-folder" "$ML4W/settings/wallpaper-folder"
     [ -f "$STATE/prev-dock-theme" ] && cp "$STATE/prev-dock-theme" "$ML4W/settings/dock-theme"
+    if [ -s "$STATE/prev-btop-theme" ] && [ -f "$BTOP_CONF" ]; then
+        sed -i "s/^color_theme = .*/$(cat "$STATE/prev-btop-theme")/" "$BTOP_CONF"
+        pkill -USR2 -x btop 2>/dev/null || true
+    fi
     restart_dock
     prev="$(cat "$STATE/prev-wallpaper" 2>/dev/null || true)"
     hyprctl reload >/dev/null
