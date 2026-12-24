@@ -3,6 +3,7 @@
 # Tags pick which variants use an image (variants/*.sh WALL_TAGS):
 #   rq    reliquary / phosphor / ossuary pool      work  office-safe subset of rq
 #   cute  cute variant                             calm  work variant
+#   jet   afterburner: jets at dusk, synthwave suns
 
 # --- signal / dither / ascii
 5ypy88  rq work
@@ -92,3 +93,33 @@ rqy5lm  calm
 rqwy9j  calm
 7jx5l3  calm
 21ooly  calm
+
+# --- jet: SR-71 / F-14 / F/A-18 / F-35 at dusk, ace-combat skies, synthwave suns
+0jm23w  jet
+lqmgl2  jet
+nm2vyy  jet
+5y6j93  jet
+1qolz3  jet
+3llxq9  jet
+4v6j8l  jet
+4yzlwd  jet
+0w2gjr  jet
+ne6jok  jet
+0wel76  jet
+x1zzj3  jet
+lyw2jq  jet
+e8r92k  jet
+kw38m7  jet
+eok76w  jet
+9m5eq1  jet
+weeq76  jet
+ymlrdl  jet
+0wr6xx  jet
+kwkkdm  jet
+lmomvq  jet
+4xwrk3  jet
+ner5vr  jet
+nmzrem  jet
+4gomeq  jet
+qde9jl  jet
+8o8q8j  jet

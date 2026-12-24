@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Install the Nerd Font a variant asks for, once.
+#   reliquary-font VARIANT
+# A variant names its font with FONT (the family) and, if it is not one the
+# installers already provide, FONT_NF: the zip name on the Nerd Fonts release
+# page (e.g. ShareTechMono). Without FONT_NF this does nothing.
+set -euo pipefail
+src="${BASH_SOURCE[0]}"
+while [ -L "$src" ]; do d="$(cd "$(dirname "$src")" && pwd)"; src="$(readlink "$src")"; case "$src" in /*) ;; *) src="$d/$src";; esac; done
+root="$(cd "$(dirname "$src")/.." && pwd)"
+
+vfile="$root/variants/${1:?usage: reliquary-font VARIANT}.sh"
+[ -f "$vfile" ] || { echo "unknown variant: $1" >&2; exit 2; }
+FONT_NF="$(set -a; . "$vfile"; echo "${FONT_NF:-}")"
+[ -n "$FONT_NF" ] || exit 0
+
+if [ "$(uname -s)" = Darwin ]; then dir="$HOME/Library/Fonts/$FONT_NF"
+else dir="${XDG_DATA_HOME:-$HOME/.local/share}/fonts/$FONT_NF"; fi
+compgen -G "$dir/*.ttf" >/dev/null && exit 0
+
+echo "==> font: $FONT_NF Nerd Font"
+tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+curl -fsSL -o "$tmp/f.zip" "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/$FONT_NF.zip"
+mkdir -p "$dir"; unzip -oq "$tmp/f.zip" '*.ttf' -d "$dir"
+command -v fc-cache >/dev/null 2>&1 && fc-cache -f "$dir" >/dev/null || true

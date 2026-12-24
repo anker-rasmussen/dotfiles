@@ -54,6 +54,8 @@ else
     echo "  note: no Homebrew; install jq, imagemagick, borders and the Departure Mono Nerd Font yourself"
 fi
 
+"$THEME/bin/reliquary-font" "$VARIANT" || true
+
 echo "==> render variant"
 STATE="$HOME/.config/reliquary"; B="$STATE/build"
 mkdir -p "$STATE"; echo "$VARIANT" > "$STATE/variant"; echo "$PROFILE" > "$STATE/profile"

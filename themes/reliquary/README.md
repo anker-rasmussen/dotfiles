@@ -14,8 +14,9 @@ A desktop theme family. The flagship variant is cybernetic occultism: a classifi
 | `blueprint` | cyanotype drafting sheet: Prussian blue, white linework, safety orange | work pool, blue 4x4 dither, drawing-sheet HUD |
 | `orchid` | dark plum and dusty rose, rounded; cute's grown-up sibling | calm pool, plum halftone, no HUD |
 | `foundry` | charcoal, cold steel, molten oxide orange, hard motion | rq pool, molten 4x4 dither with glitch, foundry-log HUD |
+| `afterburner` | synthwave dusk: violet-black, sunset orange, magenta, outrun cyan; phonetic-callsign workspaces, Share Tech Mono | jet pool (SR-71, F-14, F/A-18, F-35 silhouettes, synthwave suns), sunset gradient-map plates, gun-camera HUD |
 
-Font: **Departure Mono Nerd Font** (work uses JetBrains Mono).
+Font: **Departure Mono Nerd Font** (work uses JetBrains Mono). A variant can bring its own Nerd Font with `FONT_NF=<release zip name>`; `bin/reliquary-font` fetches it the first time the variant is switched on (Linux and macOS).
 
 ## How it fits together
 - `variants/<name>.sh`: palette, 16 ANSI colours, shape (radius, border), motion, shader knobs, every user-facing string, wallpaper tags and plate settings. Add a variant by copying one.
@@ -24,7 +25,7 @@ Font: **Departure Mono Nerd Font** (work uses JetBrains Mono).
   - `tpl/`: shared (Ghostty theme, starship prompt, btop theme)
   - `linux/tpl/`: waybar, rofi, swaync, nwg-dock, hyprlock, screen shader, Hyprland vars
   - `macos/tpl/`: JankyBorders, SketchyBar colours
-- `wallpapers.txt`: wallhaven ids with tags (`rq`, `work` = office-safe subset of rq, `cute`, `calm`). Only ids are committed; the art stays with the artists.
+- `wallpapers.txt`: wallhaven ids with tags (`rq`, `work` = office-safe subset of rq, `cute`, `calm`, `jet`). Only ids are committed; the art stays with the artists.
 - `bin/reliquary-wallpapers [--tags "..."] [--force] VARIANT [WxH]`: fetches originals once into `~/Pictures/Wallpapers/reliquary/src/` and renders plates into `…/reliquary/<variant>/`.
 - `bin/reliquary-plate IN OUT [WxH] [LABEL]`: the plate itself: cover-fit, gradient map (`map`) or pastel wash (`tint`), ordered dither at a coarse pixel pitch, then HUD furniture (`full`, `cute` or `none`).
 - `home/.config/starship.toml` and `home/.config/ghostty/themes/reliquary` are the reliquary render, kept in the repo for machines without the theme.

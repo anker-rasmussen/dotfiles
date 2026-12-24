@@ -117,6 +117,7 @@ on)
     touch "$STATE/active"
     [ -f "$STATE/shader" ] || echo default > "$STATE/shader"
     [ -f "$STATE/variant" ] || echo reliquary > "$STATE/variant"
+    "$ROOT/bin/reliquary-font" "$(current)" || true
     build
     echo "/reliquary;/reliquary" > "$ML4W/settings/waybar-theme.sh"
     echo reliquary > "$ML4W/settings/dock-theme"
