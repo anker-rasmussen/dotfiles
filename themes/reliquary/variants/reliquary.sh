@@ -1,8 +1,8 @@
 # reliquary: classified research terminal displaying an artificial deity.
 LABEL='RELIQUARY'
-BG=080808 BG2=0e0e0d BG3=171615 LINE=262523 MUTED=77736b FG=d6d0c3 HI=eee9de
+BG=080808 BG2=0e0e0d BG3=171615 LINE=262523 MUTED=7d7970 FG=d6d0c3 HI=eee9de
 ACCENT=e3241b ACCENT_FG=080808 DATA=63d92e ALERT=e3241b WARN=c8b37a
-ANSI='0e0e0d e3241b 63d92e c8b37a 8794a0 d29a8f 8fb3a3 d6d0c3 3a3835 ff4a3d 8cf25a e2d3a1 aab6c0 e8b9b0 b2d2c4 eee9de'
+ANSI='0e0e0d e92c21 63d92e c8b37a 8794a0 d29a8f 8fb3a3 d6d0c3 63605d ff4a3d 8cf25a e2d3a1 aab6c0 e8b9b0 b2d2c4 eee9de'
 FONT='DepartureMono Nerd Font' FONT_SIZE=12
 RADIUS=0 BORDER=1 BAR_H=28 BAR_MARGIN=0 DIM=0.14
 BAR_EDGE=accent ANIM=hard ICONS=0 LOCK_SPECIMEN=1

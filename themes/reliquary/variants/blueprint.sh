@@ -2,7 +2,7 @@
 LABEL='BLUEPRINT'
 BG=0b2545 BG2=0e2c52 BG3=13365f LINE=24507f MUTED=7fa3c7 FG=e6f0fa HI=ffffff
 ACCENT=8fd3ff ACCENT_FG=0b2545 DATA=bfe3ff ALERT=ff7a59 WARN=ffd166
-ANSI='0e2c52 ff7a59 8fe3b0 ffd166 8fd3ff c7a8ff 7fe0e0 e6f0fa 2f5d8f ff9b80 b0f0c8 ffe08f b0e0ff dcc8ff a8f0f0 ffffff'
+ANSI='0e2c52 ff7a59 8fe3b0 ffd166 8fd3ff c7a8ff 7fe0e0 e6f0fa 4675a8 ff9b80 b0f0c8 ffe08f b0e0ff dcc8ff a8f0f0 ffffff'
 FONT='JetBrainsMono Nerd Font' FONT_SIZE=12
 RADIUS=0 BORDER=1 BAR_H=28 BAR_MARGIN=0 DIM=0.1
 BAR_EDGE=frame ANIM=calm ICONS=0 LOCK_SPECIMEN=0

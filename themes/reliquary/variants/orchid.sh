@@ -1,8 +1,8 @@
 # orchid: dark plum and dusty rose. Soft like cute, but grown up and after dark.
 LABEL='ORCHID'
-BG=120d12 BG2=181118 BG3=211821 LINE=352735 MUTED=8a7088 FG=e3d3df HI=f7edf4
+BG=120d12 BG2=181118 BG3=211821 LINE=352735 MUTED=8e748c FG=e3d3df HI=f7edf4
 ACCENT=d98fb0 ACCENT_FG=120d12 DATA=b9a3d9 ALERT=e0607a WARN=e0b37a
-ANSI='181118 e0607a 9cc4a0 e0b37a 9aa3e0 d98fb0 8fc4c4 e3d3df 4a3a4a ec8299 b4d8b8 eccb98 b4bcec e8aac8 a8d8d8 f7edf4'
+ANSI='181118 e0607a 9cc4a0 e0b37a 9aa3e0 d98fb0 8fc4c4 e3d3df 6f5e6f ec8299 b4d8b8 eccb98 b4bcec e8aac8 a8d8d8 f7edf4'
 FONT='CaskaydiaCove Nerd Font' FONT_SIZE=12
 RADIUS=8 BORDER=2 BAR_H=28 BAR_MARGIN=0 DIM=0.1
 BAR_EDGE=line ANIM=calm ICONS=1 LOCK_SPECIMEN=0

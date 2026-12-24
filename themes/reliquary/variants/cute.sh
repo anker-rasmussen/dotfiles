@@ -1,8 +1,8 @@
 # cute: a pastel pixel diary. Light, soft, rounded, still crafted.
 LABEL='CUTE'
-BG=fff6f9 BG2=ffeef4 BG3=fde2ec LINE=f4c9da MUTED=b994a9 FG=5b4060 HI=3a2540
+BG=fff6f9 BG2=ffeef4 BG3=fde2ec LINE=f4c9da MUTED=89677b FG=5b4060 HI=3a2540
 ACCENT=ff8fb8 ACCENT_FG=3a2540 DATA=9a7fe0 ALERT=ff4f86 WARN=f2b45a
-ANSI='5b4060 ff5f8f 6cc59b e6a23c 7d8fe0 b77fe0 5fb8c9 fff6f9 b994a9 ff8fb8 8edbb5 f6c36b a3b1f5 d4a8f7 8fd6e3 ffffff'
+ANSI='5b4060 d03068 20805a 9a660e 5c6cb9 9059b7 177c8d fff6f9 a58196 b54d77 317e5d 946911 626dac 895fa9 337a87 ffffff'
 FONT='DepartureMono Nerd Font' FONT_SIZE=12
 RADIUS=12 BORDER=2 BAR_H=30 BAR_MARGIN=8 DIM=0.04
 BAR_EDGE=frame ANIM=bouncy ICONS=1 LOCK_SPECIMEN=0

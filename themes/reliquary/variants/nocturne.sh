@@ -1,8 +1,8 @@
 # nocturne: midnight ink and moonlight silver. Quiet, cold, a little romantic.
 LABEL='NOCTURNE'
-BG=0a0d14 BG2=0f131c BG3=161b27 LINE=252c3b MUTED=6b7488 FG=c9cfdb HI=eef1f7
+BG=0a0d14 BG2=0f131c BG3=161b27 LINE=252c3b MUTED=727c90 FG=c9cfdb HI=eef1f7
 ACCENT=a9b8d9 ACCENT_FG=0a0d14 DATA=8fb0c9 ALERT=d9667a WARN=d9b77a
-ANSI='0f131c d9667a 8fb59a d9b77a 7f9cd1 a993c9 7fb3c2 c9cfdb 343c4f e8899a a8ccb2 e8cc96 9db6e3 c2aede 9cc9d6 eef1f7'
+ANSI='0f131c d9667a 8fb59a d9b77a 7f9cd1 a993c9 7fb3c2 c9cfdb 5a6377 e8899a a8ccb2 e8cc96 9db6e3 c2aede 9cc9d6 eef1f7'
 FONT='JetBrainsMono Nerd Font' FONT_SIZE=12
 RADIUS=4 BORDER=1 BAR_H=28 BAR_MARGIN=0 DIM=0.12
 BAR_EDGE=line ANIM=calm ICONS=1 LOCK_SPECIMEN=0

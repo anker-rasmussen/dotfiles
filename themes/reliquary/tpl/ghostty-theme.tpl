@@ -1,6 +1,8 @@
 # {{LABEL}} (rendered from themes/reliquary/tpl/ghostty-theme.tpl)
 background = #{{BG}}
 foreground = #{{FG}}
+# lift text that apps hard-code (Claude Code, bat, delta...) off the background
+minimum-contrast = 3
 cursor-color = #{{ACCENT}}
 cursor-text = #{{ACCENT_FG}}
 selection-background = #{{ACCENT}}

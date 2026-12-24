@@ -1,8 +1,8 @@
 # foundry: industrial. Charcoal, cold steel, molten oxide orange.
 LABEL='FOUNDRY'
-BG=0d0d0c BG2=141413 BG3=1d1c1a LINE=2f2d29 MUTED=7d776d FG=d9d4ca HI=f2eee6
+BG=0d0d0c BG2=141413 BG3=1d1c1a LINE=2f2d29 MUTED=817b70 FG=d9d4ca HI=f2eee6
 ACCENT=e8752a ACCENT_FG=0d0d0c DATA=9fb2bf ALERT=e8402a WARN=e8b02a
-ANSI='141413 e8402a 8fa86a e8b02a 6f8fa8 a8808f 7fa8a0 d9d4ca 3d3b37 f2654f a8c084 f2c652 8fadc4 c49aa8 9cc4bc f2eee6'
+ANSI='141413 e8402a 8fa86a e8b02a 6f8fa8 a8808f 7fa8a0 d9d4ca 65625e f2654f a8c084 f2c652 8fadc4 c49aa8 9cc4bc f2eee6'
 FONT='0xProto Nerd Font' FONT_SIZE=12
 RADIUS=0 BORDER=2 BAR_H=28 BAR_MARGIN=0 DIM=0.16
 BAR_EDGE=accent ANIM=hard ICONS=0 LOCK_SPECIMEN=0

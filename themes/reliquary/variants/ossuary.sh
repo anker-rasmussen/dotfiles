@@ -1,8 +1,8 @@
 # ossuary: techno-gothic. Gilded halos, bone, candle-black, a little crimson.
 LABEL='OSSUARY'
-BG=0a0908 BG2=110f0c BG3=1a1712 LINE=2e281d MUTED=7d7262 FG=e6dcc6 HI=fff6e0
+BG=0a0908 BG2=110f0c BG3=1a1712 LINE=2e281d MUTED=847868 FG=e6dcc6 HI=fff6e0
 ACCENT=d4a841 ACCENT_FG=0a0908 DATA=c9b48a ALERT=b3262a WARN=d4a841
-ANSI='110f0c b3262a 9a9a5a d4a841 7f8a99 a8746e 8e9f8f e6dcc6 3a3326 d8453f bcbc7a f0cc6a a3adbb c9958e b0c2b0 fff6e0'
+ANSI='110f0c d54946 9a9a5a d4a841 7f8a99 a8746e 8e9f8f e6dcc6 686052 d9453f bcbc7a f0cc6a a3adbb c9958e b0c2b0 fff6e0'
 FONT='DepartureMono Nerd Font' FONT_SIZE=12
 RADIUS=0 BORDER=1 BAR_H=28 BAR_MARGIN=0 DIM=0.18
 BAR_EDGE=accent ANIM=slow ICONS=0 LOCK_SPECIMEN=1

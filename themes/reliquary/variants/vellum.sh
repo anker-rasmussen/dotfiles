@@ -1,8 +1,8 @@
 # vellum: a light manuscript. Warm paper, iron-gall ink, an oxblood rubric.
 LABEL='VELLUM'
-BG=f3ede1 BG2=ebe3d3 BG3=e0d6c2 LINE=cfc2a8 MUTED=8a7d68 FG=2b241c HI=120e0a
+BG=f3ede1 BG2=ebe3d3 BG3=e0d6c2 LINE=cfc2a8 MUTED=756954 FG=2b241c HI=120e0a
 ACCENT=8c2f2a ACCENT_FG=f3ede1 DATA=3f5a6e ALERT=a3271f WARN=9a6a1c
-ANSI='2b241c a3271f 4f6b3a 9a6a1c 3f5a6e 7a3f62 3d6e6a d9cfbc 6b5f4e c2463d 66874c b8862e 557693 975580 4f8a85 f3ede1'
+ANSI='2b241c a3271f 4f6b3a 90610d 3f5a6e 7a3f62 3d6e6a d9cfbc 6b5f4e bb4038 537339 8e620c 4d6e8a 965580 397470 f3ede1'
 FONT='BlexMono Nerd Font' FONT_SIZE=12
 RADIUS=2 BORDER=1 BAR_H=28 BAR_MARGIN=0 DIM=0.04
 BAR_EDGE=line ANIM=calm ICONS=0 LOCK_SPECIMEN=0

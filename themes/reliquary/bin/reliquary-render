@@ -12,6 +12,7 @@ variant=$1 out=$2; shift 2
 vfile="$here/../variants/$variant.sh"
 [ -f "$vfile" ] || { echo "unknown variant: $variant" >&2; exit 2; }
 set -a; . "$vfile"; set +a
+command -v python3 >/dev/null 2>&1 && { "$here/reliquary-contrast" "$variant" || true; }   # warns on illegible terminal colours
 export VARIANT="$variant" HOST="$(uname -n | cut -d. -f1)"
 export HOST_UC="$(printf %s "$HOST" | tr a-z A-Z)"
 

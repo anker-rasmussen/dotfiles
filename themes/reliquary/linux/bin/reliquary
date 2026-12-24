@@ -48,6 +48,21 @@ restart_dock() {
     setsid -f "$HOME/.config/nwg-dock-hyprland/launch.sh" >/dev/null 2>&1
 }
 
+# Claude Code's "-ansi" themes draw in the terminal palette but assume a dark or
+# light background; follow the variant so light variants don't get white text.
+# Leaves any other Claude Code theme alone.
+claude_theme() {
+    local f="$HOME/.claude/settings.json" want="$1" bg
+    [ -f "$f" ] && command -v jq >/dev/null || return 0
+    case "$(jq -r '.theme // ""' "$f")" in dark-ansi|light-ansi) ;; *) return 0 ;; esac
+    if [ "$want" = auto ]; then
+        bg="$(vget BG)"
+        want=$(awk -v h="$bg" 'BEGIN { r=strtonum("0x" substr(h,1,2)); g=strtonum("0x" substr(h,3,2)); b=strtonum("0x" substr(h,5,2));
+                                      print (0.2126*r + 0.7152*g + 0.0722*b > 128) ? "light" : "dark" }')
+    fi
+    local new; new="$(jq --arg t "$want-ansi" '.theme = $t' "$f")" && printf '%s\n' "$new" > "$f"
+}
+
 set_wall() {
     local f="$1"
     ln -sfn "$f" "$CACHE/current"
@@ -128,6 +143,7 @@ on)
     [ -n "$f" ] || f="$(pick_wall)"
     [ -n "$f" ] && set_wall "$f"
     apply
+    claude_theme auto
     note "$(vget NOTE_ON)"
     ;;
 off)
@@ -142,6 +158,7 @@ off)
         pkill -USR2 -x btop 2>/dev/null || true
     fi
     restart_dock
+    claude_theme dark
     prev="$(cat "$STATE/prev-wallpaper" 2>/dev/null || true)"
     hyprctl reload >/dev/null
     if [ -n "$prev" ] && [ -f "$prev" ]; then

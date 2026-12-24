@@ -3,7 +3,7 @@
 LABEL='AFTERBURNER'
 BG=0c0716 BG2=140c22 BG3=1e1230 LINE=3a2352 MUTED=8a7aa3 FG=f2e6f0 HI=ffffff
 ACCENT=ff6a2b ACCENT_FG=0c0716 DATA=2de2e6 ALERT=ff2e63 WARN=ffc24b
-ANSI='140c22 ff2e63 7dff6a ffc24b 4d7cff ff3df0 2de2e6 f2e6f0 4a3566 ff6b8f a8ff9a ffd98a 85a5ff ff85f5 8af2f4 ffffff'
+ANSI='140c22 ff2e63 7dff6a ffc24b 4d7cff ff3df0 2de2e6 f2e6f0 6d578b ff6b8f a8ff9a ffd98a 85a5ff ff85f5 8af2f4 ffffff'
 FONT='ShureTechMono Nerd Font' FONT_NF=ShareTechMono FONT_SIZE=13
 RADIUS=0 BORDER=2 BAR_H=28 BAR_MARGIN=0 DIM=0.14
 BAR_EDGE=accent ANIM=hard ICONS=0 LOCK_SPECIMEN=0

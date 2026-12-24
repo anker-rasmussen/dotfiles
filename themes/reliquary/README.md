@@ -21,6 +21,7 @@ Font: **Departure Mono Nerd Font** (work uses JetBrains Mono). A variant can bri
 ## How it fits together
 - `variants/<name>.sh`: palette, 16 ANSI colours, shape (radius, border), motion, shader knobs, every user-facing string, wallpaper tags and plate settings. Add a variant by copying one.
   Rules: window gaps are not themed (your Hyprland config owns them). The screen shader is texture only (scanlines, grain, vignette, glow). Keep `SH_MONO=0` and `SH_TINT='1.0,1.0,1.0'`: colour belongs in the palette (bar, borders, launcher, terminal ANSI, wallpaper), never as a cast over app content like Firefox.
+  Terminal colours must be legible: `bin/reliquary-contrast [VARIANT]` checks WCAG contrast against `BG` (4.5:1 for text colours, `FG` and `MUTED`; 3:1 for colour 8) and the renderer warns when a variant fails. Ghostty also gets `minimum-contrast = 3` for colours apps hard-code, and Claude Code's `dark-ansi`/`light-ansi` theme follows the variant.
 - `bin/reliquary-render VARIANT OUT TPLDIR...`: fills `{{KEY}}` templates (`{{#if KEY}}…{{/if}}` for optional parts).
   - `tpl/`: shared (Ghostty theme, starship prompt, btop theme)
   - `linux/tpl/`: waybar, rofi, swaync, nwg-dock, hyprlock, screen shader, Hyprland vars
