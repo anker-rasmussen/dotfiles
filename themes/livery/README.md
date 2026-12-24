@@ -15,6 +15,7 @@ A desktop theme family. The flagship variant, `reliquary`, is cybernetic occulti
 | `orchid` | dark plum and dusty rose, rounded; cute's grown-up sibling | calm pool, plum halftone, no HUD |
 | `foundry` | charcoal, cold steel, molten oxide orange, hard motion | rq pool, molten 4x4 dither with glitch, foundry-log HUD |
 | `afterburner` | synthwave dusk: violet-black, sunset orange, magenta, outrun cyan; phonetic-callsign workspaces, Share Tech Mono | jet pool (SR-71, F-14, F/A-18, F-35 silhouettes, synthwave suns), sunset gradient-map plates, gun-camera HUD |
+| `starfarer` | deep-space cockpit: void black, HUD amber, holographic cyan; Greek-letter workspaces (α β γ…), Space Mono | void pool (starships, stations, nebulae, cockpit views), teal-to-amber gradient-map plates, stellar-survey HUD |
 
 Font: **Departure Mono Nerd Font** (work uses JetBrains Mono). A variant can bring its own Nerd Font with `FONT_NF=<release zip name>`; `bin/livery-font` fetches it the first time the variant is switched on (Linux and macOS).
 
@@ -26,7 +27,7 @@ Font: **Departure Mono Nerd Font** (work uses JetBrains Mono). A variant can bri
   - `tpl/`: shared (Ghostty theme, starship prompt, btop theme)
   - `linux/tpl/`: waybar, rofi, swaync, nwg-dock, hyprlock, screen shader, Hyprland vars
   - `macos/tpl/`: JankyBorders, SketchyBar colours
-- `wallpapers.txt`: wallhaven ids with tags (`rq`, `work` = office-safe subset of rq, `cute`, `calm`, `jet`). Only ids are committed; the art stays with the artists.
+- `wallpapers.txt`: wallhaven ids with tags (`rq`, `work` = office-safe subset of rq, `cute`, `calm`, `jet`, `void`). Only ids are committed; the art stays with the artists.
 - `bin/livery-wallpapers [--tags "..."] [--force] VARIANT [WxH]`: fetches originals once into `~/Pictures/Wallpapers/livery/src/` and renders plates into `…/livery/<variant>/`.
 - `bin/livery-plate IN OUT [WxH] [LABEL]`: the plate itself: cover-fit, gradient map (`map`) or pastel wash (`tint`), ordered dither at a coarse pixel pitch, then HUD furniture (`full`, `cute` or `none`).
 - `home/.config/starship.toml` and `home/.config/ghostty/themes/reliquary` are the reliquary variant render, kept in the repo for machines without the theme.

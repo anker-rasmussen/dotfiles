@@ -4,6 +4,7 @@
 #   rq    reliquary / phosphor / ossuary pool      work  office-safe subset of rq
 #   cute  cute variant                             calm  work variant
 #   jet   afterburner: jets at dusk, synthwave suns
+#   void  starfarer: ships, stations, nebulae, cockpits
 
 # --- signal / dither / ascii
 5ypy88  rq work
@@ -123,3 +124,35 @@ nmzrem  jet
 4gomeq  jet
 qde9jl  jet
 8o8q8j  jet
+
+# --- void: starships, stations and megastructures, nebulae, cockpit views
+z8odwg  void
+kwx677  void
+neq7jl  void
+nz3kmy  void
+01x7g1  void
+oxgypp  void
+wyw2y6  void
+j5ko1m  void
+5wv8v8  void
+jx6zgm  void
+dgjqjo  void
+6d9rxq  void
+wygrgx  void
+oxzk8m  void
+k7olxm  void
+jeljy5  void
+mdzdok  void
+01gee9  void
+7jeozo  void
+e76pew  void
+q6512r  void
+eyp3ro  void
+j3g7yy  void
+4vev8n  void
+9mel2k  void
+28mpg6  void
+28dqwx  void
+4vroqp  void
+dgwg5l  void
+0p7qep  void
