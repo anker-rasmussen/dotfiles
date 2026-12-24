@@ -1,0 +1,14 @@
+/* a running head: chapter left, title centred, folio right, one hairline under */
+window#waybar { border: none; border-bottom: 1px solid #{{LINE}}; }
+#custom-sigil { background: transparent; color: #{{ACCENT}}; font-weight: normal; padding: 0 12px; margin: 0; }
+#window { border: none; font-style: italic; color: #{{FG}}; padding: 0 22px; }
+#workspaces button { color: #{{LINE}}; padding: 0 7px; margin: 0; }
+#workspaces button:not(.empty) { color: #{{MUTED}}; }
+#workspaces button.active { background: transparent; color: #{{ACCENT}}; }
+#network, #pulseaudio, #battery { border: none; font-style: italic; color: #{{MUTED}}; margin: 0; padding: 0 8px; }
+#battery.warning:not(.charging) { color: #{{ALERT}}; }
+#clock { font-weight: normal; padding: 0 22px 0 14px; }
+#custom-notify { background: transparent; font-style: italic; color: #{{MUTED}}; }
+#workspaces button.empty { color: alpha(#{{MUTED}}, 0.6); }
+/* tray icons are drawn white: give them ink to sit on */
+#tray { background: #{{FG}}; border-radius: 9px; margin: 6px 8px; padding: 0 9px; }

@@ -1,0 +1,2 @@
+# the heat number, stamped huge into the plate
+magick "$tmp/base.png" -font "$FONT" -gravity SouthWest -pointsize $((250 * s)) -fill "#${HI}d8" -annotate "+$((40 * s))+$((10 * s))" "$num" -quality 92 "$out"

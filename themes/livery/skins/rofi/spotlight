@@ -1,0 +1,9 @@
+/* one field and the answers */
+window { width: 600px; border: 1px; border-color: @line; location: north; anchor: north; y-offset: 22%; }
+mainbox { children: [ inputbar, listview ]; }
+inputbar { padding: 16px 18px; border: 0 0 1px 0; children: [ entry ]; }
+entry { font: "{{UI_FONT}} 16"; }
+listview { lines: 7; fixed-height: false; padding: 8px; }
+element { padding: 8px 12px; margin: 0; }
+element normal.normal, element alternate.normal { text-color: @muted; }
+element selected.normal { background-color: @bg3; text-color: #{{HI}}; }

@@ -1,0 +1,15 @@
+/* rolled plate: thick, bold, a hazard edge underneath */
+window#waybar {
+    border: none;
+    background-color: #{{BG}};
+    background-image: repeating-linear-gradient(135deg, #{{ACCENT}} 0px, #{{ACCENT}} 7px, #{{BG}} 7px, #{{BG}} 14px);
+}
+window#waybar > box { background: #{{BG}}; margin-bottom: 4px; }
+#custom-sigil { padding: 0 18px; margin: 0 6px 0 0; }
+#workspaces button { font-weight: bold; margin: 0; padding: 0 11px; color: #{{MUTED}}; }
+#workspaces button.active { background: #{{ACCENT}}; color: #{{ACCENT_FG}}; }
+#window { border: none; }
+#clock { font-size: 15px; padding: 0 18px; }
+#temperature, #cpu, #memory, #battery { border: none; font-weight: bold; color: #{{FG}}; margin: 0; }
+#custom-notify { background: transparent; color: #{{ACCENT}}; font-weight: bold; }
+#workspaces button.empty { color: alpha(#{{MUTED}}, 0.6); }

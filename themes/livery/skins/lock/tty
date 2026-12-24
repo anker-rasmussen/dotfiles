@@ -1,0 +1,44 @@
+# a login prompt, nothing else
+label {
+    monitor =
+    text = {{LOCK_HEAD}}
+    color = rgba({{FG}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 18
+    position = 60, -60
+    halign = left
+    valign = top
+}
+label {
+    monitor =
+    text = cmd[update:1000] date +"%H:%M:%S  %d-%b-%y"
+    color = rgba({{MUTED}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 18
+    position = 60, -92
+    halign = left
+    valign = top
+}
+input-field {
+    monitor =
+    size = 130, 52
+    outline_thickness = 0
+    rounding = 0
+    outer_color = rgba({{BG}}00)
+    inner_color = rgba({{BG}}00)
+    font_color = rgba({{FG}}ff)
+    font_family = {{UI_FONT}}
+    check_color = rgba({{DATA}}ff)
+    fail_color = rgba({{ALERT}}ff)
+    capslock_color = rgba({{WARN}}ff)
+    dots_size = 0.22
+    dots_spacing = 0.35
+    dots_center = false
+    fade_on_empty = false
+    placeholder_text = <span foreground="##{{MUTED}}">{{LOCK_HINT}}</span>
+    fail_text = <span foreground="##{{ALERT}}">{{LOCK_FAIL}}</span>
+    shadow_passes = 0
+    position = 52, -124
+    halign = left
+    valign = top
+}

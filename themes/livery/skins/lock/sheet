@@ -1,0 +1,77 @@
+# the title block, bottom right, where it always is
+shape {
+    monitor =
+    size = 520, 260
+    color = rgba({{BG}}f0)
+    rounding = 0
+    border_size = 2
+    border_color = rgba({{FG}}ff)
+    position = -60, 60
+    halign = right
+    valign = bottom
+}
+label {
+    monitor =
+    text = cmd[update:1000] date +"%H:%M"
+    color = rgba({{HI}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 72
+    position = -330, 185
+    halign = right
+    valign = bottom
+}
+label {
+    monitor =
+    text = cmd[update:60000] date +"{{LOCK_DATE}}"
+    color = rgba({{FG}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 13
+    position = -90, 215
+    halign = right
+    valign = bottom
+}
+label {
+    monitor =
+    text = {{LOCK_HEAD}}
+    color = rgba({{ACCENT}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 14
+    position = -90, 270
+    halign = right
+    valign = bottom
+}
+input-field {
+    monitor =
+    size = 460, 40
+    outline_thickness = 1
+    rounding = 0
+    outer_color = rgba({{FG}}ff)
+    inner_color = rgba({{BG2}}ff)
+    font_color = rgba({{FG}}ff)
+    font_family = {{UI_FONT}}
+    check_color = rgba({{DATA}}ff)
+    fail_color = rgba({{ALERT}}ff)
+    capslock_color = rgba({{WARN}}ff)
+    dots_size = 0.22
+    dots_spacing = 0.35
+    dots_center = false
+    fade_on_empty = false
+    placeholder_text = <span foreground="##{{MUTED}}">{{LOCK_HINT}}</span>
+    fail_text = <span foreground="##{{ALERT}}">{{LOCK_FAIL}}</span>
+    shadow_passes = 0
+    position = -90, 120
+    halign = right
+    valign = bottom
+}
+{{#if LOCK_CAPTION}}
+label {
+    monitor =
+    text = {{LOCK_CAPTION}}
+    color = rgba({{MUTED}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 10
+    position = -90, 82
+    halign = right
+    valign = bottom
+}
+{{/if}}

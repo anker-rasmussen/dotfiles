@@ -1,0 +1,17 @@
+# a drawing sheet: grid, zone-lettered border, title block bottom right
+a=$((26 * s)) b=$((50 * s)) bar=$((34 * s)); H0=$H; H=$((H - bar))
+magick "$tmp/base.png" -gravity center -crop "$((W - 2 * b))x$((H - 2 * b))+0+0" +repage -background "#$BG" -extent "${W}x${H}" "$tmp/in.png"
+g=() z=() step=$((60 * s)) fz=$((13 * s))
+for ((x = b; x < W - b; x += step)); do g+=(-draw "line $x,$b $x,$((H - b))"); done
+for ((y = b; y < H - b; y += step)); do g+=(-draw "line $b,$y $((W - b)),$y"); done
+for ((i = 0; i < 8; i++)); do x=$((b + (W - 2 * b) * i / 8)); xm=$((x + (W - 2 * b) / 16))
+  z+=(-draw "line $x,$a $x,$b" -draw "line $x,$((H - b)) $x,$((H - a))" -stroke none -fill "#$FG" -annotate "+$xm+$((a + 17 * s))" "$((i + 1))" -annotate "+$xm+$((H - a - 7 * s))" "$((i + 1))" -fill none -stroke "#$FG"); done
+i=0; for l in A B C D E; do y=$((b + (H - 2 * b) * i / 5)); ym=$((y + (H - 2 * b) / 10))
+  z+=(-draw "line $a,$y $b,$y" -draw "line $((W - b)),$y $((W - a)),$y" -stroke none -fill "#$FG" -annotate "+$((a + 8 * s))+$ym" $l -annotate "+$((W - a - 16 * s))+$ym" $l -fill none -stroke "#$FG"); i=$((i + 1)); done
+tw=$((330 * s)) th=$((96 * s)) x=$((W - b - tw)) y=$((H - b - th))
+magick "$tmp/in.png" -fill none -stroke "#${FG}18" -strokewidth $s "${g[@]}" -stroke "#$FG" -strokewidth $s \
+  -draw "rectangle $a,$a $((W - a)),$((H - a))" -strokewidth $((2 * s)) -draw "rectangle $b,$b $((W - b)),$((H - b))" -strokewidth $s \
+  -font "$FONT" -pointsize $fz "${z[@]}" -fill "#$BG" -draw "rectangle $x,$y $((W - b)),$((H - b))" \
+  -draw "line $x,$((y + 58 * s)) $((W - b)),$((y + 58 * s))" -draw "line $((x + 210 * s)),$((y + 58 * s)) $((x + 210 * s)),$((H - b))" \
+  -stroke none -fill "#$FG" -pointsize $((26 * s)) -annotate "+$((x + 14 * s))+$((y + 39 * s))" "$PLATE_TITLE" \
+  -pointsize $fz -annotate "+$((x + 14 * s))+$((y + 82 * s))" "$PLATE_FOOT" -annotate "+$((x + 224 * s))+$((y + 82 * s))" "SHEET $num" -gravity South -background "#$BG" -extent "${W}x${H0}" -quality 93 "$out"

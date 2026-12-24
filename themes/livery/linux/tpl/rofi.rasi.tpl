@@ -1,7 +1,7 @@
 /* {{LABEL}} // rofi launcher (rendered from linux/tpl/rofi.rasi.tpl) */
 configuration {
     modi: "drun,run,window";
-    show-icons: {{#if ICONS}}true{{/if}}{{#unless ICONS}}false{{/unless}};
+    show-icons: {{#if LAUNCH_ICONS}}true{{/if}}{{#unless LAUNCH_ICONS}}false{{/unless}};
     icon-theme: "Papirus-Dark";
     display-drun: "{{LAUNCH_PROMPT}}";
     display-run: "EXEC";
@@ -26,7 +26,7 @@ configuration {
     data: #{{DATA}};
     alert: #{{ALERT}};
 
-    font: "{{FONT}} 12";
+    font: "{{UI_FONT}} {{LAUNCH_SIZE}}";
     background-color: transparent;
     text-color: @fg;
     margin: 0;
@@ -71,7 +71,7 @@ textbox-slash { content: "/"; }
 
 body {
     orientation: horizontal;
-    children: [ listview, sidebar ];
+    children: [ listview, dossier ];
 }
 listview {
     lines: 12;
@@ -80,14 +80,14 @@ listview {
     scrollbar: false;
     padding: 8px 0;
 }
-sidebar {
+dossier {
     expand: false;
     width: 180px;
     padding: 10px 12px;
     border: 0 0 0 1px;
     border-color: @line;
     background-color: @bg2;
-    children: [ textbox-side, mode-switcher ];
+    children: [ textbox-side ];
 }
 textbox-side {
     expand: true;
@@ -96,6 +96,7 @@ textbox-side {
     text-color: @muted;
 }
 mode-switcher { expand: false; orientation: vertical; spacing: 4px; }
+button { expand: false; }
 button { padding: 3px 8px; text-color: @muted; border-radius: {{RADIUS_HALF}}px; }
 button selected { background-color: @bg3; text-color: @fg; }
 
@@ -104,7 +105,7 @@ element {
     spacing: 10px;
     border-radius: {{RADIUS_HALF}}px;
     margin: 0 6px;
-    children: [ {{#if ICONS}}element-icon, {{/if}}element-text ];
+    children: [ {{#if LAUNCH_ICONS}}element-icon, {{/if}}element-text ];
 }
 element-icon { size: 18px; }
 element-text { text-color: inherit; vertical-align: 0.5; }
@@ -124,3 +125,6 @@ footer {
     children: [ textbox-foot ];
 }
 textbox-foot { content: "{{LAUNCH_FOOT}}"; text-color: @muted; }
+
+/* --- skin: {{LAUNCH_SKIN}} */
+{{> rofi/LAUNCH_SKIN}}

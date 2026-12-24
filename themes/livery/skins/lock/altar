@@ -1,0 +1,66 @@
+# hung on the centre line, gilt
+label {
+    monitor =
+    text = {{LOCK_HEAD}}
+    color = rgba({{ACCENT}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 22
+    position = 0, 250
+    halign = center
+    valign = center
+}
+label {
+    monitor =
+    text = cmd[update:1000] date +"%H:%M"
+    color = rgba({{HI}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 120
+    position = 0, 120
+    halign = center
+    valign = center
+}
+label {
+    monitor =
+    text = cmd[update:60000] date +"{{LOCK_DATE}}"
+    color = rgba({{ACCENT}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 17
+    position = 0, 10
+    halign = center
+    valign = center
+}
+input-field {
+    monitor =
+    size = 320, 44
+    outline_thickness = 1
+    rounding = 0
+    outer_color = rgba({{ACCENT}}ff)
+    inner_color = rgba({{BG}}ee)
+    font_color = rgba({{FG}}ff)
+    font_family = {{UI_FONT}}
+    check_color = rgba({{DATA}}ff)
+    fail_color = rgba({{ALERT}}ff)
+    capslock_color = rgba({{WARN}}ff)
+    dots_size = 0.22
+    dots_spacing = 0.35
+    dots_center = true
+    fade_on_empty = false
+    placeholder_text = <span foreground="##{{MUTED}}">{{LOCK_HINT}}</span>
+    fail_text = <span foreground="##{{ALERT}}">{{LOCK_FAIL}}</span>
+    shadow_passes = 0
+    position = 0, -90
+    halign = center
+    valign = center
+}
+{{#if LOCK_CAPTION}}
+label {
+    monitor =
+    text = {{LOCK_CAPTION}}
+    color = rgba({{MUTED}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 13
+    position = 0, 60
+    halign = center
+    valign = bottom
+}
+{{/if}}

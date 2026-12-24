@@ -1,0 +1,4 @@
+add_newline = true
+format = """
+[{{PROMPT_LEAD}}](#{{ACCENT}})[$username](bold #{{FG}})[@](#{{LINE}})$hostname[ :: ](#{{LINE}})$directory$git_branch$git_status$git_state$python$nodejs$rust$cmd_duration$jobs
+$character"""

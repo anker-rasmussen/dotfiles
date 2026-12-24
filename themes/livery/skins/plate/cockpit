@@ -1,0 +1,14 @@
+# a flight HUD: heading tape, target brackets, a broken horizon. Thin, amber, mostly empty.
+cx=$((W / 2)) cy=$((H * 47 / 100)) d=() t=() hd=$((seed % 36 * 10)) ty0=$((92 * s)) fz=$((15 * s))
+for ((i = -12; i <= 12; i++)); do x=$((cx + i * 22 * s)); l=$((i % 3 == 0 ? 12 * s : 6 * s)); d+=(-draw "line $x,$ty0 $x,$((ty0 + l))")
+  [ $((i % 6)) -eq 0 ] && t+=(-annotate "+$((i * 22 * s))+$((ty0 - 22 * s))" "$(printf %03d $(((hd + i * 5 + 360) % 360)))"); done
+d+=(-draw "polyline $((cx - 6 * s)),$((ty0 + 24 * s)) $cx,$((ty0 + 17 * s)) $((cx + 6 * s)),$((ty0 + 24 * s))")
+bx=$((W * (30 + seed % 40) / 100)) by=$((H * (34 + seed / 7 % 24) / 100)) r=$((46 * s)) k=$((14 * s))
+for q in "-1 -1" "1 -1" "-1 1" "1 1"; do read -r p o <<<"$q"
+  d+=(-draw "polyline $((bx + p * r)),$((by + o * (r - k))) $((bx + p * r)),$((by + o * r)) $((bx + p * (r - k))),$((by + o * r))"); done
+d+=(-draw "line $((cx - 330 * s)),$cy $((cx - 230 * s)),$cy" -draw "line $((cx + 230 * s)),$cy $((cx + 330 * s)),$cy" -draw "circle $cx,$cy $((cx + 3 * s)),$cy")
+magick -size "${W}x${H}" xc:none -fill none -stroke "#$ACCENT" -strokewidth $((s * 3 / 2)) "${d[@]}" -stroke none -fill "#$ACCENT" -font "$FONT" -pointsize $fz \
+  -gravity North "${t[@]}" -gravity NorthWest -annotate "+$((bx + r + 10 * s))+$((by - r))" "$PLATE_TITLE $num" \
+  -fill "#$DATA" -annotate "+$((bx + r + 10 * s))+$((by - r + 18 * s))" "$((seed % 90 / 10 + 1)).$((seed % 10)) LS" "$tmp/hud.png"
+magick "$tmp/hud.png" -channel A -blur "0x$((5 * s))" -level 0,22% +channel -fill "#$BG" -colorize 100 "$tmp/halo.png"
+magick "$tmp/base.png" "$tmp/halo.png" -composite "$tmp/hud.png" -composite -quality 93 "$out"

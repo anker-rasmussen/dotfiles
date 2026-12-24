@@ -1,0 +1,10 @@
+/* no box: a list set straight on the picture, darkened */
+window { fullscreen: true; border: 0; background-color: #{{BG}}cc; }
+mainbox { padding: 17% 34%; spacing: 22px; children: [ textbox-title, inputbar, listview ]; }
+textbox-title { text-color: #{{HI}}; expand: false; font: "{{UI_FONT}} Bold 30"; }
+inputbar { padding: 0 0 12px 0; border: 0 0 2px 0; border-color: @accent; children: [ entry ]; }
+entry { font: "{{UI_FONT}} 16"; }
+listview { lines: 9; padding: 0; }
+element { padding: 7px 0; margin: 0; }
+element normal.normal, element alternate.normal { text-color: @fg; }
+element selected.normal { background-color: transparent; text-color: #{{WARN}}; }

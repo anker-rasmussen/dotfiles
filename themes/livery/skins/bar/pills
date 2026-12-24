@@ -1,0 +1,15 @@
+/* loose stickers on the wallpaper: the bar itself is not there */
+window#waybar { background: transparent; border: none; }
+#custom-sigil, #workspaces, #window, #clock, #cpu, #memory, #network, #pulseaudio, #battery, #tray, #custom-notify {
+    background: #{{BG}}; border: 2px solid #{{LINE}}; border-radius: 15px; margin: 0 3px; padding: 0 11px;
+}
+#custom-sigil { background: #{{ACCENT}}; color: #{{ACCENT_FG}}; border-color: #{{ACCENT}}; }
+#workspaces { padding: 0 6px; }
+#workspaces button { color: #{{MUTED}}; margin: 0; padding: 0 4px; }
+#workspaces button.active { background: transparent; color: #{{ALERT}}; }
+#workspaces button:hover { background: transparent; color: #{{ACCENT}}; }
+#cpu, #memory, #network, #pulseaudio, #battery { color: #{{FG}}; }
+window#waybar.empty #window { background: transparent; border-color: transparent; }
+#custom-notify { color: #{{ALERT}}; }
+/* tray icons are drawn white: give them ink to sit on */
+#tray { background: #{{FG}}; border-color: #{{FG}}; }

@@ -1,0 +1,12 @@
+/* a litany: narrow, tall, centred, gilt double edge */
+window { width: 460px; border: 1px; padding: 5px; }
+mainbox { border: 1px; border-color: @accent; padding: 26px 20px; spacing: 14px; children: [ textbox-title, inputbar, listview, footer ]; }
+textbox-title { text-color: @accent; horizontal-align: 0.5; font: "{{UI_FONT}} 18"; expand: false; }
+inputbar { padding: 0 0 12px 0; children: [ entry ]; }
+entry { horizontal-align: 0.5; }
+listview { lines: 13; padding: 0; }
+element { padding: 5px; }
+element-text { horizontal-align: 0.5; }
+element selected.normal { background-color: transparent; text-color: @accent; }
+footer { border: 0; padding: 0; }
+textbox-foot { horizontal-align: 0.5; }

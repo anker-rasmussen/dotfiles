@@ -1,0 +1,11 @@
+/* a listing on a terminal: no frame, no colour blocks, a prompt and lines */
+window { width: 620px; border: 0; background-color: @bg; padding: 22px 26px; }
+mainbox { children: [ textbox-title, inputbar, listview, footer ]; spacing: 10px; }
+textbox-title { text-color: @fg; expand: false; }
+inputbar { padding: 0; border: 0; children: [ prompt, textbox-sep, entry ]; }
+prompt { text-color: @fg; }
+textbox-sep { text-color: @fg; }
+listview { lines: 14; padding: 0; }
+element { padding: 1px 6px; margin: 0; border-radius: 0; }
+element normal.normal, element alternate.normal { text-color: @fg; }
+footer { padding: 0; border: 0; }

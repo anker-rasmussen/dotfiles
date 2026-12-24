@@ -1,0 +1,10 @@
+/* a predella: gilt double rule, everything hung from the centre */
+window#waybar { border: none; border-bottom: 3px double #{{ACCENT}}; }
+#workspaces button { color: #{{LINE}}; padding: 0 9px; margin: 0; }
+#workspaces button:not(.empty) { color: #{{MUTED}}; }
+#workspaces button.active { background: transparent; color: #{{ACCENT}}; }
+#clock { color: #{{ACCENT}}; font-weight: normal; font-size: 17px; padding: 0 18px; }
+#window { border: none; color: #{{MUTED}}; font-style: italic; }
+#pulseaudio, #battery, #network { border: none; color: #{{DATA}}; margin: 0; }
+#custom-notify { background: transparent; color: #{{ACCENT}}; }
+#workspaces button.empty { color: alpha(#{{MUTED}}, 0.6); }

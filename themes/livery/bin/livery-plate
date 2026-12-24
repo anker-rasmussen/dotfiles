@@ -7,7 +7,8 @@
 #   PLATE_MODE   map (gradient-map luminance) | tint (keep hue, pastel wash)
 #   PLATE_STOPS  gradient stops dark -> light      PLATE_LEVELS  dither levels (0 = smooth)
 #   PLATE_PIXEL  pixel pitch                       PLATE_DITHER  o8x8 | o4x4 | h6x6a | none
-#   PLATE_GLITCH 0|1 sliced scanline offsets       PLATE_HUD     full | cute | none
+#   PLATE_GLITCH 0|1 sliced scanline offsets       PLATE_HUD     full | cute | none | a file in skins/plate
+#   PLATE_GRAIN  film grain, 0 = off               PLATE_FACE    font family for the overlay
 #   PLATE_TITLE PLATE_CLASS PLATE_FOOT PLATE_WARN PLATE_ARCHIVE   HUD strings
 set -euo pipefail
 export LC_ALL=${LC_ALL:-C.UTF-8}   # ${#str} must count characters, not bytes
@@ -19,7 +20,7 @@ W=${size%x*} H=${size#*x}
 : "${PLATE_MODE:=map}" "${PLATE_STOPS:=080808 141312 4a4741 a39e93 eee9de}" "${PLATE_LEVELS:=5}" "${PLATE_PIXEL:=3}"
 : "${PLATE_DITHER:=o8x8}" "${PLATE_GLITCH:=0}" "${PLATE_HUD:=full}"
 : "${PLATE_TITLE:=SPECIMEN PLATE}" "${PLATE_CLASS:=UNCLASSIFIED}" "${PLATE_FOOT:=}" "${PLATE_WARN:=}" "${PLATE_ARCHIVE:=}"
-FONT=${PLATE_FONT:-$(fc-match -f '%{file}' 'DepartureMono Nerd Font Mono' 2>/dev/null || true)}
+FONT=${PLATE_FONT:-$(fc-match -f '%{file}' "${PLATE_FACE:-DepartureMono Nerd Font Mono}" 2>/dev/null || true)}
 [ -f "$FONT" ] || FONT=$(fc-match -f '%{file}' monospace)
 
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
@@ -65,6 +66,10 @@ tint)
 *) echo "PLATE_MODE: map|tint" >&2; exit 2 ;;
 esac
 magick "$tmp/img.png" -filter point -resize "${W}x${H}!" "$tmp/base.png"
+if [ "${PLATE_GRAIN:-0}" != 0 ]; then
+  magick "$tmp/base.png" \( -size "$((W / 2))x$((H / 2))" xc:gray50 -attenuate "$PLATE_GRAIN" +noise Gaussian -colorspace gray -resize "${W}x${H}!" \) \
+    -compose overlay -composite "$tmp/grain.png"; mv "$tmp/grain.png" "$tmp/base.png"
+fi
 
 if [ "$PLATE_HUD" = none ]; then magick "$tmp/base.png" -quality 92 "$out"; exit 0; fi
 
@@ -141,4 +146,8 @@ hud_cute() {
     -quality 92 "$out"
 }
 
-case "$PLATE_HUD" in full) hud_full ;; cute) hud_cute ;; *) magick "$tmp/base.png" -quality 92 "$out" ;; esac
+skin="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../skins/plate/$PLATE_HUD"
+case "$PLATE_HUD" in
+  full) hud_full ;; cute) hud_cute ;;
+  *) [ -f "$skin" ] || { echo "livery-plate: no overlay $PLATE_HUD" >&2; exit 2; }; . "$skin" ;;
+esac

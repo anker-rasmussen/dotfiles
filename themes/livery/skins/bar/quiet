@@ -1,0 +1,12 @@
+/* nothing to notice: no rules, no blocks, one weight, the active workspace only a shade up */
+window#waybar { border: none; }
+#custom-sigil { background: transparent; color: #{{ACCENT}}; font-weight: normal; padding: 0 6px 0 14px; margin: 0; }
+#workspaces { margin: 0 0 0 6px; }
+#workspaces button { color: #{{MUTED}}; margin: 4px 1px; padding: 0 8px; border-radius: 5px; }
+#workspaces button.empty { color: #{{LINE}}; }
+#workspaces button.active { background: #{{BG3}}; color: #{{HI}}; }
+#window { border: none; color: #{{MUTED}}; }
+#clock { font-weight: normal; color: #{{FG}}; padding: 0 14px; }
+#network, #pulseaudio, #battery { border: none; color: #{{MUTED}}; margin: 0; }
+#custom-notify { background: transparent; color: #{{MUTED}}; padding: 0 14px 0 6px; }
+#workspaces button.empty { color: alpha(#{{MUTED}}, 0.6); }

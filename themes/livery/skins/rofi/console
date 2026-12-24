@@ -1,0 +1,12 @@
+/* a nav panel: glass, thin amber, destinations in two columns */
+window { width: 820px; border: 0 1px; border-color: @accent; background-color: #{{BG}}f2; padding: 18px 24px; }
+mainbox { children: [ header, inputbar, listview, footer ]; spacing: 12px; }
+header { background-color: transparent; padding: 0; }
+textbox-title { text-color: @accent; }
+textbox-host { text-color: @muted; }
+inputbar { padding: 8px 0; border: 1px 0; border-color: @line; }
+listview { lines: 10; columns: 2; padding: 0; spacing: 2px 18px; }
+element { margin: 0; padding: 5px 10px; border: 0 0 0 2px; border-color: transparent; }
+element normal.normal, element alternate.normal { text-color: @data; }
+element selected.normal { background-color: #{{ACCENT}}26; text-color: @accent; border-color: @accent; }
+footer { border: 0; padding: 0; }

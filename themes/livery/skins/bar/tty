@@ -1,0 +1,9 @@
+/* one status line: no blocks, no rules, inverse video marks the live cell */
+window#waybar { border: none; background: #{{BG}}; }
+#workspaces { margin: 0; }
+#workspaces button { margin: 0; padding: 0 8px; color: #{{MUTED}}; }
+#workspaces button.active { background: #{{FG}}; color: #{{BG}}; }
+#window { border: none; margin: 0; padding: 0 16px; color: #{{FG}}; }
+#cpu, #memory, #network, #battery, #pulseaudio { border: none; margin: 0; padding: 0 8px; color: #{{FG}}; }
+#clock { background: #{{FG}}; color: #{{BG}}; font-weight: normal; padding: 0 10px; }
+#workspaces button.empty { color: alpha(#{{MUTED}}, 0.6); }

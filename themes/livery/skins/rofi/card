@@ -1,0 +1,10 @@
+/* a card: icons, round corners, air */
+window { width: 520px; border: 2px; border-color: @line; padding: 20px; }
+mainbox { children: [ textbox-title, inputbar, listview ]; spacing: 14px; }
+textbox-title { text-color: @accent; expand: false; font: "{{UI_FONT}} 14"; }
+inputbar { background-color: @bg3; border: 0; border-radius: {{RADIUS}}px; padding: 10px 14px; children: [ prompt, entry ]; }
+prompt { text-color: @accent; }
+listview { lines: 8; padding: 0; spacing: 2px; }
+element { padding: 8px 12px; margin: 0; border-radius: {{RADIUS}}px; }
+element normal.normal, element alternate.normal { text-color: @fg; }
+element selected.normal { background-color: @accent; text-color: @accentfg; }

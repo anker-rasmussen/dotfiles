@@ -1,0 +1,56 @@
+# one very large number
+label {
+    monitor =
+    text = cmd[update:1000] date +"%H%M"
+    color = rgba({{ACCENT}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 230
+    position = 70, -90
+    halign = left
+    valign = top
+}
+label {
+    monitor =
+    text = {{LOCK_HEAD}}
+    color = rgba({{HI}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 26
+    position = 84, -60
+    halign = left
+    valign = top
+}
+input-field {
+    monitor =
+    size = 420, 54
+    outline_thickness = 3
+    rounding = 0
+    outer_color = rgba({{ACCENT}}ff)
+    inner_color = rgba({{BG}}ff)
+    font_color = rgba({{FG}}ff)
+    font_family = {{UI_FONT}}
+    check_color = rgba({{DATA}}ff)
+    fail_color = rgba({{ALERT}}ff)
+    capslock_color = rgba({{WARN}}ff)
+    dots_size = 0.22
+    dots_spacing = 0.35
+    dots_center = false
+    fade_on_empty = false
+    placeholder_text = <span foreground="##{{MUTED}}">{{LOCK_HINT}}</span>
+    fail_text = <span foreground="##{{ALERT}}">{{LOCK_FAIL}}</span>
+    shadow_passes = 0
+    position = -84, 120
+    halign = right
+    valign = bottom
+}
+{{#if LOCK_CAPTION}}
+label {
+    monitor =
+    text = {{LOCK_CAPTION}}
+    color = rgba({{MUTED}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 12
+    position = -84, 84
+    halign = right
+    valign = bottom
+}
+{{/if}}

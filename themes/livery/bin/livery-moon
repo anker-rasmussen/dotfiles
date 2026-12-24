@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Tonight's moon as a Nerd Font weather glyph (28 phases) and, with -n, its name.
+# Counts synodic months from the new moon of 2000-01-06 18:14 UTC; good to a few hours.
+LC_ALL=C awk -v now="$(date +%s)" -v name="${1:-}" 'BEGIN {
+  m = 29.530588853 * 86400; p = ((now - 947182440) % m) / m; i = int(p * 28 + 0.5) % 28
+  c = 58253 + i                                   # U+E38D, first of 28
+  printf "%c%c%c", 224 + int(c / 4096), 128 + int(c / 64) % 64, 128 + c % 64
+  split("new moon,waxing crescent,first quarter,waxing gibbous,full moon,waning gibbous,last quarter,waning crescent", n, ",")
+  if (name == "-n") printf "  %s", n[int(p * 8 + 0.5) % 8 + 1]
+  print "" }'

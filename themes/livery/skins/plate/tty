@@ -1,0 +1,4 @@
+# one inverse-video status line along the foot, like a mainframe terminal
+bh=$((26 * s))
+magick "$tmp/base.png" -fill "#$FG" -draw "rectangle 0,$((H - bh)) $W,$H" -font "$FONT" -pointsize $((18 * s)) -fill "#$BG" \
+  -gravity SouthWest -annotate "+$((16 * s))+$((3 * s))" "$PLATE_TITLE" -gravity SouthEast -annotate "+$((16 * s))+$((3 * s))" "$num/001" -quality 92 "$out"

@@ -1,0 +1,10 @@
+/* a parts schedule: ruled rows, title at the foot like any drawing */
+window { width: 760px; border: 2px; border-color: @fg; }
+mainbox { children: [ inputbar, listview, header ]; }
+inputbar { border: 0 0 1px 0; border-color: @fg; }
+listview { lines: 11; columns: 2; padding: 0; spacing: 0; }
+element { margin: 0; padding: 7px 14px; border: 0 1px 1px 0; border-color: @line; border-radius: 0; }
+element normal.normal, element alternate.normal { text-color: @fg; }
+element selected.normal { background-color: @accent; text-color: @bg; }
+header { background-color: transparent; border: 1px 0 0 0; border-color: @fg; padding: 10px 14px; }
+textbox-title, textbox-host { text-color: @fg; }

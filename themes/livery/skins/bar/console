@@ -1,0 +1,12 @@
+/* panel lighting: amber on black glass, groups split by gaps instead of rules */
+window#waybar { border: none; background: #{{BG}}; }
+#custom-sigil { background: transparent; color: #{{ACCENT}}; font-weight: normal; margin: 0; padding: 0 12px 0 16px; }
+#workspaces { margin: 0; }
+#workspaces button { color: #{{MUTED}}; margin: 0; padding: 0 8px; border-bottom: 2px solid transparent; }
+#workspaces button.empty { color: #{{LINE}}; }
+#workspaces button.active { background: alpha(#{{ACCENT}}, 0.14); color: #{{ACCENT}}; border-bottom: 2px solid #{{ACCENT}}; }
+#window { border: none; }
+#clock { color: #{{ACCENT}}; font-weight: normal; font-size: 14px; }
+#cpu, #memory, #temperature, #network, #pulseaudio, #battery { border: none; margin: 0; color: #{{DATA}}; }
+#custom-notify { background: transparent; color: #{{ACCENT}}; padding: 0 16px 0 8px; }
+#workspaces button.empty { color: alpha(#{{MUTED}}, 0.6); }

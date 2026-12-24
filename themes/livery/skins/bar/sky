@@ -1,0 +1,9 @@
+/* the bar dissolves into the top of the picture */
+window#waybar { border: none; background: linear-gradient(to bottom, alpha(#{{BG}}, 0.86), alpha(#{{BG}}, 0.0)); }
+#custom-sigil { background: transparent; color: #{{HI}}; margin: 0; padding: 0 10px 0 20px; font-weight: bold; }
+#workspaces button { color: alpha(#{{HI}}, 0.55); margin: 0; padding: 0 9px; }
+#workspaces button.active { background: transparent; color: #{{WARN}}; font-weight: bold; }
+#window { border: none; }
+#clock { font-size: 15px; padding: 0 20px 0 12px; }
+#pulseaudio, #battery, #network { border: none; margin: 0; color: #{{HI}}; }
+#custom-notify { background: transparent; color: #{{HI}}; }

@@ -1,0 +1,56 @@
+# a clock, a date, a field
+label {
+    monitor =
+    text = cmd[update:1000] date +"%H:%M"
+    color = rgba({{HI}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 96
+    position = 0, 130
+    halign = center
+    valign = center
+}
+label {
+    monitor =
+    text = cmd[update:60000] date +"{{LOCK_DATE}}"
+    color = rgba({{FG}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 16
+    position = 0, 30
+    halign = center
+    valign = center
+}
+input-field {
+    monitor =
+    size = 300, 46
+    outline_thickness = {{BORDER}}
+    rounding = {{RADIUS}}
+    outer_color = rgba({{LINE}}ff)
+    inner_color = rgba({{BG}}dd)
+    font_color = rgba({{FG}}ff)
+    font_family = {{UI_FONT}}
+    check_color = rgba({{DATA}}ff)
+    fail_color = rgba({{ALERT}}ff)
+    capslock_color = rgba({{WARN}}ff)
+    dots_size = 0.22
+    dots_spacing = 0.35
+    dots_center = true
+    fade_on_empty = false
+    placeholder_text = <span foreground="##{{MUTED}}">{{LOCK_HINT}}</span>
+    fail_text = <span foreground="##{{ALERT}}">{{LOCK_FAIL}}</span>
+    shadow_passes = 0
+    position = 0, -70
+    halign = center
+    valign = center
+}
+{{#if LOCK_CAPTION}}
+label {
+    monitor =
+    text = {{LOCK_CAPTION}}
+    color = rgba({{MUTED}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 11
+    position = 0, 40
+    halign = center
+    valign = bottom
+}
+{{/if}}

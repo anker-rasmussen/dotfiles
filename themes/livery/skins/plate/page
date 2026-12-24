@@ -1,0 +1,5 @@
+# a plate in a book: the picture tipped in on paper, wide margins, an italic caption
+iw=$((W * 74 / 100)) ih=$((H * 70 / 100))
+magick -size "${W}x${H}" "xc:#$BG" \( "$tmp/base.png" -resize "${iw}x${ih}^" -gravity center -extent "${iw}x${ih}" -bordercolor "#$FG" -border $s \) \
+  -gravity center -geometry "+0-$((18 * s))" -composite -font "$FONT" -gravity South \
+  -fill "#$FG" -pointsize $((20 * s)) -annotate "+0+$((62 * s))" "$PLATE_TITLE $num" -quality 95 "$out"

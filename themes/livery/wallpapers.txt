@@ -5,6 +5,8 @@
 #   cute  cute variant                             calm  work variant
 #   jet   afterburner: jets at dusk, synthwave suns
 #   void  starfarer: ships, stations, nebulae, cockpits
+#   flora orchid                                   etching  vellum
+#   night nocturne                                 forge    foundry
 
 # --- signal / dither / ascii
 5ypy88  rq work
@@ -134,11 +136,8 @@ nz3kmy  void
 oxgypp  void
 wyw2y6  void
 j5ko1m  void
-5wv8v8  void
 jx6zgm  void
-dgjqjo  void
 6d9rxq  void
-wygrgx  void
 oxzk8m  void
 k7olxm  void
 jeljy5  void
@@ -146,7 +145,6 @@ mdzdok  void
 01gee9  void
 7jeozo  void
 e76pew  void
-q6512r  void
 eyp3ro  void
 j3g7yy  void
 4vev8n  void
@@ -156,3 +154,76 @@ j3g7yy  void
 4vroqp  void
 dgwg5l  void
 0p7qep  void
+l3zmwy  void
+4dz9ln  void
+ly2ddy  void
+
+# --- flora: flowers in the dark
+lqmzkq  flora
+gwd987  flora
+722k3o  flora
+83y8ey  flora
+vg3k58  flora
+d861jm  flora
+k9o85q  flora
+n6ek3l  flora
+md19yk  flora
+q6253r  flora
+r78q1m  flora
+x1685d  flora
+1j5qyv  flora
+
+# --- etching: engravings, Dore, old prints
+2erzry  etching
+wy212q  etching
+dgl3lg  etching
+2k732x  etching
+83qeko  etching
+nryl51  etching
+nzqe3v  etching
+0q3yv5  etching
+48ky6j  etching
+492l7w  etching
+kw5jv1  etching
+2eq9lm  etching
+83xe1y  etching
+736923  etching
+p82lk9  etching
+
+# --- night: moonlight
+2em38y  night
+5wr3m7  night
+5wzxy3  night
+p9gr2p  night
+vg3wm5  night
+o3z85l  night
+we1oyp  night
+k883md  night
+xlx51z  night
+rqgrz7  night
+vpzkgm  night
+g7v1qq  night
+l8kw5p  night
+0wg61x  night
+7p5j9y  night
+zmjd7o  night
+xlx8ez  night
+
+# --- forge: fire, steel, plant
+0p7p99  forge
+013k9g  forge
+r2erm1  forge
+yjokqg  forge
+wqlz16  forge
+vmpe75  forge
+4vw9ql  forge
+odpxl5  forge
+ym7367  forge
+qdmo25  forge
+0jqzw4  forge
+z8ep6v  forge
+72pyoy  forge
+jeerzw  forge
+1je8wv  forge
+7p39gy  forge
+4l1lj2  forge

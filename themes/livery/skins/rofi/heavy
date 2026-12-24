@@ -1,0 +1,9 @@
+/* big type, one block of colour */
+window { width: 640px; border: 0 0 0 14px; border-color: @accent; background-color: @bg2; }
+mainbox { children: [ textbox-title, inputbar, listview ]; }
+textbox-title { text-color: #{{HI}}; expand: false; padding: 18px 22px 0 22px; font: "{{UI_FONT}} Bold 20"; }
+inputbar { padding: 12px 22px 16px 22px; children: [ entry ]; }
+listview { lines: 9; padding: 0; }
+element { margin: 0; padding: 9px 22px; border-radius: 0; }
+element normal.normal, element alternate.normal { text-color: @fg; }
+element selected.normal { background-color: @accent; text-color: @accentfg; }

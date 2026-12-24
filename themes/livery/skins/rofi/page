@@ -1,0 +1,10 @@
+/* the index at the back of the book: two columns, the chosen entry rubricated */
+window { width: 720px; border: 1px; border-color: @line; padding: 38px 46px; }
+mainbox { children: [ textbox-title, inputbar, listview ]; spacing: 18px; }
+textbox-title { text-color: @accent; expand: false; font: "{{UI_FONT}} 24"; }
+inputbar { padding: 0 0 8px 0; children: [ entry ]; }
+entry { font: "{{UI_FONT}} Italic 14"; }
+listview { lines: 12; columns: 2; padding: 0; spacing: 1px 34px; }
+element { padding: 3px 0; margin: 0; }
+element normal.normal, element alternate.normal { text-color: @fg; }
+element selected.normal { background-color: transparent; text-color: @accent; }

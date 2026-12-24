@@ -1,7 +1,7 @@
 /* {{LABEL}} // waybar (rendered from linux/tpl/waybar/style.css.tpl) */
 * {
-    font-family: "{{FONT}}", "DepartureMono Nerd Font", "Symbols Nerd Font", monospace;
-    font-size: {{FONT_SIZE}}px;
+    font-family: "{{UI_FONT}}", "DepartureMono Nerd Font", "Symbols Nerd Font", monospace;
+    font-size: {{UI_SIZE}}px;
     border: none;
     border-radius: 0;
     min-height: 0;
@@ -97,3 +97,6 @@ window#waybar.empty #window { color: #{{LINE}}; }
     margin-left: 4px;
     border-radius: 0 {{RADIUS}}px {{RADIUS}}px 0;
 }
+
+/* --- skin: {{BAR_SKIN}} */
+{{> bar/BAR_SKIN}}

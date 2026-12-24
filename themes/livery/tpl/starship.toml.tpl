@@ -2,11 +2,7 @@
 # {{LABEL}} prompt (rendered from themes/livery/tpl/starship.toml.tpl).
 # The previous kaomoji prompt is in themes/kaomoji/.
 
-add_newline = true
-format = """
-[{{PROMPT_LEAD}}](#{{ACCENT}})[$username](bold #{{FG}})[@](#{{LINE}})$hostname[ :: ](#{{LINE}})$directory$git_branch$git_status$git_state$python$nodejs$rust$cmd_duration$jobs
-$character"""
-
+{{> prompt/PROMPT_SKIN}}
 [username]
 show_always = true
 style_user = "bold #{{FG}}"

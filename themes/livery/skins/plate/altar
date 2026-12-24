@@ -1,0 +1,8 @@
+# a gilded frame: double rule, a cross at each corner, a caption cut into the foot
+a=$((70 * s)) b=$((78 * s)) d=() q=$((18 * s))
+for c in "$a $a" "$((W - a)) $a" "$a $((H - a))" "$((W - a)) $((H - a))"; do read -r x y <<<"$c"
+  d+=(-draw "line $((x - q)),$y $((x + q)),$y" -draw "line $x,$((y - q)) $x,$((y + q))"); done
+magick -background "#$BG" -fill "#$ACCENT" -font "$FONT" -pointsize $((22 * s)) label:"   $PLATE_TITLE   " "$tmp/cap.png"
+magick "$tmp/base.png" -fill none -stroke "#$ACCENT" -strokewidth $((2 * s)) -draw "rectangle $a,$a $((W - a)),$((H - a))" "${d[@]}" \
+  -strokewidth $s -draw "rectangle $b,$b $((W - b)),$((H - b))" -stroke none \
+  "$tmp/cap.png" -gravity South -geometry "+0+$((a - 10 * s))" -composite -quality 94 "$out"

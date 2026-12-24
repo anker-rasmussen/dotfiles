@@ -1,0 +1,12 @@
+/* one soft floating slab, evenly spaced, nothing ruled */
+window#waybar { background: transparent; border: none; }
+window#waybar > box { border: 1px solid #{{LINE}}; border-radius: 16px; background: #{{BG}}; }
+#custom-sigil { background: transparent; color: #{{ACCENT}}; font-weight: normal; margin: 0; padding: 0 6px 0 16px; }
+#workspaces button { color: #{{LINE}}; padding: 0 6px; }
+#workspaces button:not(.empty) { color: #{{MUTED}}; }
+#workspaces button.active { background: transparent; color: #{{ACCENT}}; }
+#window { border: none; }
+#clock { font-weight: normal; color: #{{FG}}; }
+#network, #pulseaudio, #battery { border: none; margin: 0; color: #{{DATA}}; }
+#custom-notify { background: transparent; color: #{{ACCENT}}; padding: 0 16px 0 6px; }
+#workspaces button.empty { color: alpha(#{{MUTED}}, 0.6); }

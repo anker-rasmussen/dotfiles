@@ -1,0 +1,77 @@
+shape {
+    monitor =
+    size = 620, 560
+    color = rgba({{BG}}ff)
+    rounding = 0
+    border_size = 1
+    border_color = rgba({{MUTED}}ff)
+    position = 0, 60
+    halign = center
+    valign = center
+}
+# a title page
+label {
+    monitor =
+    text = <i>{{LOCK_HEAD}}</i>
+    color = rgba({{HI}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 34
+    position = 0, 210
+    halign = center
+    valign = center
+}
+label {
+    monitor =
+    text = cmd[update:1000] date +"%H:%M"
+    color = rgba({{ACCENT}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 74
+    position = 0, 90
+    halign = center
+    valign = center
+}
+label {
+    monitor =
+    text = <i>{{LOCK_SUB}}</i>
+    color = rgba({{FG}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 16
+    position = 0, 0
+    halign = center
+    valign = center
+}
+input-field {
+    monitor =
+    size = 300, 42
+    outline_thickness = 1
+    rounding = 0
+    outer_color = rgba({{FG}}ff)
+    inner_color = rgba({{BG}}ff)
+    font_color = rgba({{FG}}ff)
+    font_family = {{UI_FONT}}
+    check_color = rgba({{DATA}}ff)
+    fail_color = rgba({{ALERT}}ff)
+    capslock_color = rgba({{WARN}}ff)
+    dots_size = 0.22
+    dots_spacing = 0.35
+    dots_center = true
+    fade_on_empty = false
+    placeholder_text = <span foreground="##{{MUTED}}">{{LOCK_HINT}}</span>
+    fail_text = <span foreground="##{{ALERT}}">{{LOCK_FAIL}}</span>
+    shadow_passes = 0
+    position = 0, -80
+    halign = center
+    valign = center
+}
+{{#if LOCK_CAPTION}}
+label {
+    monitor =
+    text = {{LOCK_CAPTION}}
+    color = rgba({{MUTED}}ff)
+    font_family = {{UI_FONT}}
+    font_size = 12
+    position = 0, 50
+    halign = center
+    valign = bottom
+}
+{{/if}}

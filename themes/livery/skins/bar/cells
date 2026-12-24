@@ -1,0 +1,12 @@
+/* the strip of a title block: every field ruled off, full height */
+window#waybar { border: none; border-bottom: 1px solid #{{MUTED}}; }
+#custom-sigil { background: transparent; color: #{{HI}}; font-weight: normal; margin: 0; padding: 0 16px; border-right: 1px solid #{{MUTED}}; }
+#workspaces { margin: 0; }
+#workspaces button { margin: 0; padding: 0 10px; color: #{{MUTED}}; border-right: 1px solid #{{LINE}}; }
+#workspaces button.active { background: #{{ACCENT}}; color: #{{BG}}; }
+#window { margin: 0; border: none; padding: 0 16px; }
+#clock, #cpu, #memory, #temperature, #network, #pulseaudio, #battery, #tray, #custom-notify {
+    margin: 0; padding: 0 13px; border: none; border-left: 1px solid #{{MUTED}}; font-weight: normal; color: #{{FG}};
+}
+#custom-notify { background: transparent; }
+#workspaces button.empty { color: alpha(#{{MUTED}}, 0.6); }

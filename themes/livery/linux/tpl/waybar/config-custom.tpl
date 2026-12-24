@@ -9,13 +9,13 @@
     "spacing": 0,
     "reload_style_on_change": true,
 
-    "modules-left": ["custom/sigil", "hyprland/workspaces", "hyprland/window"],
-    "modules-center": [{{#if REC}}"custom/rec", {{/if}}"clock"],
-    "modules-right": ["cpu", "memory", "temperature", "network", "pulseaudio", "backlight", "battery", "tray", "custom/notify"],
+    "modules-left": [{{BAR_LEFT_JSON}}],
+    "modules-center": [{{BAR_CENTER_JSON}}],
+    "modules-right": [{{BAR_RIGHT_JSON}}],
 
     "custom/sigil": {
-        "exec": "echo '{{SIGIL}}'",
-        "interval": "once",
+        "exec": "{{SIGIL_EXEC}}",
+        "interval": 3600,
         "format": "{}",
         "tooltip-format": "{{LABEL}} // {{HOST_UC}}\nclick: launcher   right: next wallpaper   middle: next variant",
         "on-click": "livery launcher",
@@ -33,7 +33,7 @@
         "format": "{}",
         "max-length": 54,
         "separate-outputs": true,
-        "rewrite": { "": "{{#if ICONS}}desktop{{/if}}{{#unless ICONS}}NO SUBJECT{{/unless}}" }
+        "rewrite": { "": "{{WINDOW_EMPTY}}" }
     },
     "custom/rec": {
         "exec": "echo '{{REC}}'",
@@ -43,7 +43,7 @@
     },
     "clock": {
         "interval": 1,
-        "format": "{:%H:%M:%S}",
+        "format": "{{CLOCK_MARK}}{:{{CLOCK_FMT}}}{{CLOCK_MARK}}",
         "format-alt": "{:%Y.%m.%d  %a}",
         "tooltip-format": "<tt>{calendar}</tt>",
         "calendar": {
@@ -58,14 +58,14 @@
     },
     "cpu": {
         "interval": 2,
-        "format": "<span color='#{{MUTED}}'>CPU</span> {icon0}{icon1}{icon2}{icon3}{icon4}{icon5}{icon6}{icon7} {usage:>2}%",
+        "format": "<span color='#{{MUTED}}'>{{M_CPU}}</span> {{CPU_GRAPH}}{usage:>2}%",
         "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
         "states": { "critical": 90 },
         "on-click": "~/.config/ml4w/settings/system-monitor.sh"
     },
     "memory": {
         "interval": 5,
-        "format": "<span color='#{{MUTED}}'>MEM</span> {icon} {used:0.1f}G",
+        "format": "<span color='#{{MUTED}}'>{{M_MEM}}</span> {{MEM_GRAPH}}{used:0.1f}G",
         "format-icons": ["▱▱▱▱▱", "▰▱▱▱▱", "▰▰▱▱▱", "▰▰▰▱▱", "▰▰▰▰▱", "▰▰▰▰▰"],
         "states": { "critical": 90 },
         "tooltip-format": "{used:0.1f} / {total:0.1f} GiB  swap {swapUsed:0.1f}G"
@@ -73,33 +73,44 @@
     "temperature": {
         "interval": 5,
         "critical-threshold": 85,
-        "format": "<span color='#{{MUTED}}'>TMP</span> {temperatureC}°"
+        "format": "<span color='#{{MUTED}}'>{{M_TMP}}</span> {temperatureC}°"
     },
     "network": {
+        "interface": "wl*",
         "interval": 3,
-        "format-wifi": "<span color='#{{MUTED}}'>NET</span> {signalStrength}% ↓{bandwidthDownBytes}",
-        "format-ethernet": "<span color='#{{MUTED}}'>NET</span> ETH ↓{bandwidthDownBytes}",
-        "format-disconnected": "<span color='#{{MUTED}}'>NET</span> ----",
-        "max-length": 24,
+        "format-wifi": "<span color='#{{MUTED}}'>{{M_NET}}</span> {signalStrength}% ↓{bandwidthDownBytes}",
+        "format-ethernet": "<span color='#{{MUTED}}'>{{M_NET}}</span> ETH ↓{bandwidthDownBytes}",
+        "format-disconnected": "",
+        "max-length": 60,
+        "tooltip-format": "{essid}  {ifname}  {ipaddr}/{cidr}\n▼ {bandwidthDownBytes}  ▲ {bandwidthUpBytes}",
+        "on-click": "~/.config/ml4w/settings/networkmanager.sh"
+    },
+    "network#wired": {
+        "interface": "en*",
+        "interval": 3,
+        "format-wifi": "<span color='#{{MUTED}}'>{{M_NET}}</span> {signalStrength}% ↓{bandwidthDownBytes}",
+        "format-ethernet": "<span color='#{{MUTED}}'>{{M_NET}}</span> ETH ↓{bandwidthDownBytes}",
+        "format-disconnected": "",
+        "max-length": 60,
         "tooltip-format": "{essid}  {ifname}  {ipaddr}/{cidr}\n▼ {bandwidthDownBytes}  ▲ {bandwidthUpBytes}",
         "on-click": "~/.config/ml4w/settings/networkmanager.sh"
     },
     "pulseaudio": {
-        "format": "<span color='#{{MUTED}}'>VOL</span> {volume:>2}",
-        "format-muted": "<span color='#{{MUTED}}'>VOL</span> --",
-        "format-bluetooth": "<span color='#{{MUTED}}'>VOL</span> {volume:>2}ᴮ",
+        "format": "<span color='#{{MUTED}}'>{{M_VOL}}</span> {volume:>2}",
+        "format-muted": "<span color='#{{MUTED}}'>{{M_VOL}}</span> --",
+        "format-bluetooth": "<span color='#{{MUTED}}'>{{M_VOL}}</span> {volume:>2}ᴮ",
         "scroll-step": 5,
         "on-click": "pavucontrol"
     },
     "backlight": {
-        "format": "<span color='#{{MUTED}}'>LUM</span> {percent:>2}"
+        "format": "<span color='#{{MUTED}}'>{{M_LUM}}</span> {percent:>2}"
     },
     "battery": {
         "interval": 30,
         "states": { "warning": 30, "critical": 15 },
-        "format": "<span color='#{{MUTED}}'>PWR</span> {icon} {capacity}%",
-        "format-charging": "<span color='#{{MUTED}}'>PWR</span> {icon} +{capacity}%",
-        "format-plugged": "<span color='#{{MUTED}}'>PWR</span> {icon} ={capacity}%",
+        "format": "<span color='#{{MUTED}}'>{{M_PWR}}</span> {{BAT_GRAPH}}{capacity}%",
+        "format-charging": "<span color='#{{MUTED}}'>{{M_PWR}}</span> {{BAT_GRAPH}}+{capacity}%",
+        "format-plugged": "<span color='#{{MUTED}}'>{{M_PWR}}</span> {{BAT_GRAPH}}={capacity}%",
         "format-icons": ["[▯▯▯▯▯]", "[▮▯▯▯▯]", "[▮▮▯▯▯]", "[▮▮▮▯▯]", "[▮▮▮▮▯]", "[▮▮▮▮▮]"],
         "tooltip-format": "{timeTo}  {power:0.1f}W"
     },
@@ -113,10 +124,10 @@
         "escape": true,
         "format": "{icon}",
         "format-icons": {
-            "notification": "MSG ●", "none": "MSG ○",
-            "dnd-notification": "DND ●", "dnd-none": "DND ○",
-            "inhibited-notification": "MSG ●", "inhibited-none": "MSG ○",
-            "dnd-inhibited-notification": "DND ●", "dnd-inhibited-none": "DND ○"
+            "notification": "{{MSG_ON}}", "none": "{{MSG_OFF}}",
+            "dnd-notification": "{{DND_ON}}", "dnd-none": "{{DND_OFF}}",
+            "inhibited-notification": "{{MSG_ON}}", "inhibited-none": "{{MSG_OFF}}",
+            "dnd-inhibited-notification": "{{DND_ON}}", "dnd-inhibited-none": "{{DND_OFF}}"
         },
         "tooltip": false,
         "on-click": "swaync-client -t -sw",
