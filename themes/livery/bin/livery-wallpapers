@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Fetch wallpapers for a variant from wallhaven and render them as plates.
+#   livery-wallpapers [VARIANT] [WIDTHxHEIGHT]
+#   livery-wallpapers --tags "rq work" [VARIANT] [WxH]   restrict to ids carrying all these tags
+# Originals:  ~/Pictures/Wallpapers/livery/src/wh-<id>.<ext>   (fetched once, shared by variants)
+# Plates:     ~/Pictures/Wallpapers/livery/<variant>/wh-<id>.jpg (skipped if present; --force to redo)
+set -euo pipefail
+src="${BASH_SOURCE[0]}"
+while [ -L "$src" ]; do d="$(cd "$(dirname "$src")" && pwd)"; src="$(readlink "$src")"; case "$src" in /*) ;; *) src="$d/$src";; esac; done
+here="$(cd "$(dirname "$src")" && pwd)"
+root="$here/.."
+base="${LIVERY_WALLPAPERS:-$HOME/Pictures/Wallpapers/livery}"
+
+tags="" force=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --tags) tags="$2"; shift 2 ;;
+    --work) tags="rq work"; shift ;;          # back-compat
+    --force) force=1; shift ;;
+    *) break ;;
+  esac
+done
+variant="${1:-$(cat "$HOME/.config/livery/variant" 2>/dev/null || echo reliquary)}"
+vfile="$root/variants/$variant.sh"
+[ -f "$vfile" ] || { echo "unknown variant: $variant (have: $(ls "$root/variants" | sed 's/\.sh$//' | tr '\n' ' '))" >&2; exit 2; }
+set -a; . "$vfile"; set +a
+[ -n "$tags" ] || tags="$WALL_TAGS"
+
+size="${2:-}"
+if [ -z "$size" ]; then
+  if command -v hyprctl >/dev/null 2>&1 && hyprctl monitors -j >/dev/null 2>&1; then
+    size="$(hyprctl monitors -j | jq -r 'max_by(.width*.height) | "\(.width)x\(.height)"')"
+  elif [ "$(uname -s)" = Darwin ]; then
+    size="$(system_profiler SPDisplaysDataType 2>/dev/null | awk '/Resolution/{print $2"x"$4; exit}')"
+  fi
+fi
+size="${size:-2880x1920}"
+
+out="$base/$variant"; mkdir -p "$base/src" "$out"
+key=""
+[ -f "$HOME/.config/wallhaven/apikey" ] && key="$(tr -d '[:space:]' < "$HOME/.config/wallhaven/apikey")"
+
+# ids whose tag list contains every wanted tag
+ids=$(grep -vE '^[[:space:]]*(#|$)' "$root/wallpapers.txt" | awk -v want="$tags" '
+  { ok = 1; n = split(want, w, " "); for (i = 1; i <= n; i++) { hit = 0; for (j = 2; j <= NF; j++) if ($j == w[i]) hit = 1; if (!hit) ok = 0 } if (ok) print $1 }')
+
+for id in $ids; do
+  orig=$(ls "$base/src/wh-$id".* 2>/dev/null | head -1 || true)
+  if [ -z "$orig" ]; then
+    url="$(curl -fsS "https://wallhaven.cc/api/v1/w/$id${key:+?apikey=$key}" | jq -r '.data.path' 2>/dev/null || true)"
+    if [ -z "$url" ] || [ "$url" = null ]; then echo "  skip  $id (not on wallhaven)"; continue; fi
+    orig="$base/src/wh-$id.${url##*.}"
+    curl -fsSL -o "$orig" "$url"
+    echo "  got   $id"
+    sleep 1.4   # wallhaven: 45 requests/min
+  fi
+  dst="$out/wh-$id.jpg"
+  if [ "$force" = 1 ] || [ ! -f "$dst" ]; then
+    "$here/livery-plate" "$orig" "$dst" "$size" "wh-$id"
+    echo "  plate $variant/wh-$id"
+  fi
+done
+echo "$variant wallpapers: $out ($(ls "$out" | wc -l | tr -d ' ') plates at $size)"

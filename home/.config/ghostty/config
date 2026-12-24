@@ -1,6 +1,6 @@
 # Ghostty: shared by every machine that runs install.sh.
-# Look: reliquary (themes/reliquary). Per-host overrides go in local.conf next
-# to this file (gitignored); the macOS reliquary installer puts the CRT shader
+# Look: livery (themes/livery). Per-host overrides go in local.conf next
+# to this file (gitignored); the macOS livery installer puts the CRT shader
 # and a bigger font size there.
 
 theme = reliquary

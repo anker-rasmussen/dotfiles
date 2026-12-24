@@ -1,9 +1,0 @@
-[Unit]
-Description=Rotate the reliquary wallpaper every 30 minutes
-
-[Timer]
-OnStartupSec=5min
-OnUnitActiveSec=30min
-
-[Install]
-WantedBy=timers.target

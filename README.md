@@ -43,11 +43,11 @@ Common across both: GNU userland (bash/coreutils/findutils/gnu-sed), modern CLI 
 | `home/.config/btop/` | Catppuccin Mocha theme |
 | `home/.config/fastfetch/` | **macOS**: logo templated per-host |
 | `home/.config/fastfetch-linux/` | **Linux**: linked as `~/.config/fastfetch`; kitty image logo from `logos/` (images not committed) |
-| `home/.config/ghostty/` | Terminal (XDG path on macOS); reliquary theme + CRT shader, per-host `local.conf` |
+| `home/.config/ghostty/` | Terminal (XDG path on macOS); livery theme (reliquary variant by default) + CRT shader, per-host `local.conf` |
 | `home/.config/htop/` | |
 | `home/.config/kitty/` | Terminal on defcom: Catppuccin Mocha, Maple Mono NF, round tabs |
 | `home/.config/nvim/` | Single-file `init.vim` |
-| `home/.config/starship.toml` | Prompt (reliquary; old kaomoji one in `themes/kaomoji/`) |
+| `home/.config/starship.toml` | Prompt (reliquary variant render; old kaomoji one in `themes/kaomoji/`) |
 | `home/.config/tmux/tmux.conf` | Ctrl-a prefix, mouse, vi copy mode |
 | `vscode/User/settings.json` | OS-detected install target |
 | `vscode/extensions.{common,work,home}.txt` | Replayed via `code --install-extension` |
@@ -56,7 +56,7 @@ Common across both: GNU userland (bash/coreutils/findutils/gnu-sed), modern CLI 
 | `macos/defaults.sh` | Tasteful macOS system defaults (run once) |
 | `macos/wallpaper.sh` | Sets desktop wallpaper from `wallpapers/` |
 | `wallpapers/` | Drop images here; first file alphabetically wins |
-| `themes/reliquary/` | Desktop theme family (eleven variants): Hyprland/ML4W layer (fieldcom), macOS installer, wallpaper plates; see its README |
+| `themes/livery/` | Desktop theme family (eleven variants): Hyprland/ML4W layer (fieldcom), macOS installer, wallpaper plates; see its README |
 | `scripts/ssh-bootstrap.sh` | Pushes your SSH key to every host in `~/.ssh/config` |
 
 Excluded by design:

@@ -1,0 +1,7 @@
+[Unit]
+Description=Rotate the livery wallpaper
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/bin/test -e %h/.config/livery/active
+ExecStart=%h/.config/hypr/livery/bin/livery wall next

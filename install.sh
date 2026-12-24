@@ -150,12 +150,12 @@ if [ "$(uname -s)" != "Linux" ]; then
     echo "  render  ~/.config/fastfetch/logo.txt"
 fi
 
-# macOS look: reliquary (themes/reliquary). RELIQUARY_BAR=1 adds the SketchyBar HUD
+# macOS look: livery (themes/livery). LIVERY_BAR=1 adds the SketchyBar HUD
 # on the home profile. Falls back to the plain wallpaper script if skipped.
 if [ "$(uname -s)" = "Darwin" ]; then
-    if [ "${SKIP_RELIQUARY:-0}" != "1" ]; then
-        bar=(); [ "${RELIQUARY_BAR:-0}" = "1" ] && bar=(--bar)
-        "$DOTFILES/themes/reliquary/macos/install.sh" --profile="$PROFILE" "${bar[@]}"
+    if [ "${SKIP_LIVERY:-${SKIP_RELIQUARY:-0}}" != "1" ]; then
+        bar=(); [ "${LIVERY_BAR:-${RELIQUARY_BAR:-0}}" = "1" ] && bar=(--bar)
+        "$DOTFILES/themes/livery/macos/install.sh" --profile="$PROFILE" "${bar[@]}"
     else
         "$DOTFILES/macos/wallpaper.sh"
     fi

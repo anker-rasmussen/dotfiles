@@ -1,5 +1,5 @@
 "$schema" = 'https://starship.rs/config-schema.json'
-# RELIQUARY prompt (rendered from themes/reliquary/tpl/starship.toml.tpl).
+# RELIQUARY prompt (rendered from themes/livery/tpl/starship.toml.tpl).
 # The previous kaomoji prompt is in themes/kaomoji/.
 
 add_newline = true
