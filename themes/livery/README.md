@@ -49,6 +49,7 @@ livery plates [--force]                  # (re)render this variant's plates
 - `linux/init.lua` is required last from `~/.config/hypr/custom.lua` and is inert unless `~/.config/livery/active` exists.
 - `linux/bin/waypaper`: shim for ML4W's monitor listener, which runs `waypaper --restore` at login and on every monitor plugged in; while livery is active that redraws the current plate (`livery wall restore`).
 - `linux/bin/matugen`: shim that stops ML4W's wallpaper hooks from re-deriving colours while livery is active.
+- Login screen: `sudo themes/livery/linux/greeter/install.sh` (run by the installer) adds an SDDM theme that follows the active variant and its lock layout; `--uninstall` puts the previous SDDM theme back. The QML is a root-owned copy because it handles the password, so rerun it after changing `linux/greeter/`. Colours, font and a blurred wallpaper go to `/var/lib/livery-greeter`, which `livery` refreshes on every switch without sudo. Preview: `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/livery`.
 - The reliquary lock screen shows `~/.config/livery/specimen.png` (a local image, not committed).
 
 ## macOS

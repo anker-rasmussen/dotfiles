@@ -7,6 +7,7 @@
 #   livery wall [next|restore|FILE]          restore: redraw the current one
 #   livery plates [--force]                  (re)render this variant's wallpapers
 #   livery lock | launcher
+#   livery greeter                           refresh the login screen's copy of the theme
 set -euo pipefail
 
 STATE="$HOME/.config/livery"
@@ -18,6 +19,7 @@ ML4W="$HOME/.config/ml4w"
 CACHE="$HOME/.cache/livery"
 GHOSTTY_LOCAL="$HOME/.config/ghostty/local.conf"
 ML4W_WALL="$HOME/.cache/ml4w/hyprland-dotfiles/current_wallpaper"   # what ML4W puts back at login
+GREETER="${LIVERY_GREETER:-/var/lib/livery-greeter}"                # login screen data, if installed
 BTOP_CONF="$HOME/.config/btop/btop.conf"
 mkdir -p "$STATE" "$CACHE"
 export PATH="$ROOT/bin:$PATH"
@@ -75,6 +77,27 @@ set_wall() {
     "$ML4W/scripts/ml4w-wallpaper" "$f" --skip-theming >/dev/null 2>&1 \
         || awww img "$f" --transition-type fade >/dev/null 2>&1 || true
     if active; then mkdir -p "$(dirname "$ML4W_WALL")"; echo "$f" > "$ML4W_WALL"; fi
+    greeter_sync || true
+}
+
+# Give the login screen the active variant's look: it cannot read this home, so
+# it gets copies. Off: ML4W's wallpaper with work's neutral layout.
+greeter_sync() {
+    [ -d "$GREETER" ] && [ -w "$GREETER" ] || return 0
+    local v=work img tmp font ext
+    if active; then v="$(current)"; img="$(readlink "$CACHE/current" 2>/dev/null || true)"
+    else img="$(cat "$ML4W_WALL" 2>/dev/null || true)"; fi
+    tmp="$(mktemp -d)"
+    if ! livery-render "$v" "$tmp/r" "$DIR/tpl" >/dev/null 2>&1; then rm -rf "$tmp"; return 1; fi
+    font="$(. "$ROOT/variants/$v.sh"; fc-match -f '%{file}' "${UI_FONT:-$FONT}:style=Regular")"
+    ext="${font##*.}"
+    [ -z "$font" ] || install -m 644 "$font" "$GREETER/font.$ext"
+    if [ -f "$img" ] && magick "${img}[0]" -resize 480x320^ -gravity center -extent 480x320 -blur 0x5 -resize 1920x1280 -quality 92 "$tmp/b.jpg" 2>/dev/null; then
+        install -m 644 "$tmp/b.jpg" "$GREETER/.b.jpg"; mv "$GREETER/.b.jpg" "$GREETER/background.jpg"
+    fi
+    sed -e "s|@BACKGROUND@|$GREETER/background.jpg|" -e "s|@FONT@|${font:+$GREETER/font.$ext}|" "$tmp/r/greeter.conf" > "$GREETER/.t"
+    chmod 644 "$GREETER/.t"; mv "$GREETER/.t" "$GREETER/theme.conf"
+    rm -rf "$tmp"
 }
 
 pick_wall() {
@@ -210,6 +233,7 @@ off)
         rm -f "$ML4W_WALL"      # nothing to go back to: let ML4W pick its default
         restart_waybar
     fi
+    greeter_sync || true
     swaync-client -rs >/dev/null 2>&1 || true
     echo "livery off (ML4W theming restored)"
     ;;
@@ -249,6 +273,9 @@ plates)
     shift
     nice -n 10 livery-wallpapers "$@" "$(current)"
     ;;
+greeter)
+    greeter_sync
+    ;;
 lock)
     pidof hyprlock >/dev/null && exit 0
     if active && [ -f "$BUILD/hyprlock.conf" ]; then exec hyprlock -c "$BUILD/hyprlock.conf"; fi
@@ -263,5 +290,5 @@ status)
     echo "wallpaper: $(readlink "$CACHE/current" 2>/dev/null || echo none)"
     ;;
 *)
-    sed -n '2,10p' "$0"; exit 2 ;;
+    sed -n '2,11p' "$0"; exit 2 ;;
 esac

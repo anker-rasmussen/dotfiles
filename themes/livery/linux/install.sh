@@ -147,4 +147,15 @@ systemctl --user enable --now livery-wallpaper.timer >/dev/null 2>&1 || true
 
 echo "==> activating"
 "$HOME/.local/bin/livery" on
+
+# login screen: root-owned, so it needs sudo once, and again when its code changes
+if command -v sddm >/dev/null; then
+    echo "==> login screen"
+    T=/usr/share/sddm/themes/livery
+    if cmp -s "$LIN/greeter/Main.qml" "$T/Main.qml" && cmp -s "$LIN/greeter/Keyboard.qml" "$T/Keyboard.qml"; then
+        echo "  already installed"
+    elif ! { [ -t 0 ] && sudo "$LIN/greeter/install.sh"; }; then
+        echo "  not installed; run: sudo $LIN/greeter/install.sh"
+    fi
+fi
 echo "backup: $BK"
