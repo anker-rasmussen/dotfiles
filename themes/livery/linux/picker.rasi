@@ -1,0 +1,21 @@
+/* livery variant picker: a swatch book. Colours and font come in through
+   -theme-str (see "pick" in bin/livery), so it follows the active variant
+   and takes ML4W's own colours when livery is off. */
+configuration {
+    show-icons: true;
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+    kb-cancel: "Escape";
+}
+* { background-color: transparent; text-color: @fg; margin: 0; padding: 0; spacing: 0; }
+window { width: 1010px; background-color: @bg; border: 1px; border-color: @line; border-radius: @radius; }
+mainbox { children: [ inputbar, listview ]; padding: 22px; spacing: 16px; }
+inputbar { children: [ prompt, entry ]; spacing: 12px; padding: 0 8px; }
+prompt { text-color: @accent; }
+entry { placeholder: "type to filter"; placeholder-color: @muted; }
+listview { columns: 5; lines: 3; flow: horizontal; fixed-columns: true; fixed-height: false; dynamic: true; scrollbar: false; spacing: 6px; }
+element { orientation: vertical; padding: 10px; spacing: 8px; border: 2px; border-color: transparent; border-radius: @radius; cursor: pointer; }
+element selected.normal { border-color: @accent; }
+element-icon { size: 164px; horizontal-align: 0.5; cursor: inherit; }
+element-text { horizontal-align: 0.5; text-color: @fg; cursor: inherit; }

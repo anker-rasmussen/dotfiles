@@ -3,7 +3,9 @@
 #   livery-wallpapers [VARIANT] [WIDTHxHEIGHT]
 #   livery-wallpapers --tags "rq work" [VARIANT] [WxH]   restrict to ids carrying all these tags
 # Originals:  ~/Pictures/Wallpapers/livery/src/wh-<id>.<ext>   (fetched once, shared by variants)
-# Plates:     ~/Pictures/Wallpapers/livery/<variant>/wh-<id>.jpg (skipped if present; --force to redo)
+# Plates:     ~/Pictures/Wallpapers/livery/<variant>/wh-<id>.jpg 
+#             redone when the variant's plate settings change; --force to redo all
+#   livery-wallpapers --one VARIANT         just the cover plate, right now
 set -euo pipefail
 src="${BASH_SOURCE[0]}"
 while [ -L "$src" ]; do d="$(cd "$(dirname "$src")" && pwd)"; src="$(readlink "$src")"; case "$src" in /*) ;; *) src="$d/$src";; esac; done
@@ -11,12 +13,13 @@ here="$(cd "$(dirname "$src")" && pwd)"
 root="$here/.."
 base="${LIVERY_WALLPAPERS:-$HOME/Pictures/Wallpapers/livery}"
 
-tags="" force=0
+tags="" force=0 one=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --tags) tags="$2"; shift 2 ;;
     --work) tags="rq work"; shift ;;          # back-compat
     --force) force=1; shift ;;
+    --one) one=1; shift ;;
     *) break ;;
   esac
 done
@@ -24,7 +27,7 @@ variant="${1:-$(cat "$HOME/.config/livery/variant" 2>/dev/null || echo reliquary
 vfile="$root/variants/$variant.sh"
 [ -f "$vfile" ] || { echo "unknown variant: $variant (have: $(ls "$root/variants" | sed 's/\.sh$//' | tr '\n' ' '))" >&2; exit 2; }
 set -a; . "$vfile"; set +a
-[ -n "$tags" ] || tags="$WALL_TAGS"
+custom="$tags"; [ -n "$tags" ] || tags="$WALL_TAGS"
 
 size="${2:-}"
 if [ -z "$size" ]; then
@@ -44,20 +47,54 @@ key=""
 ids=$(grep -vE '^[[:space:]]*(#|$)' "$root/wallpapers.txt" | awk -v want="$tags" '
   { ok = 1; n = split(want, w, " "); for (i = 1; i <= n; i++) { hit = 0; for (j = 2; j <= NF; j++) if ($j == w[i]) hit = 1; if (!hit) ok = 0 } if (ok) print $1 }')
 
+ids="$(printf '%s\n' "$ids" | awk -v c="${COVER:-}" '$1 == c { print; next } { r = r $0 "\n" } END { printf "%s", r }')"   # cover first
+[ "$one" = 0 ] || ids="$(printf '%s\n' "$ids" | head -1)"
+
+# A plate is current if it is newer than .stamp, and .stamp is only rewritten
+# when something that shapes the picture changes.
+sum() { if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi | cut -c1-16; }
+hud="$root/skins/plate/${PLATE_HUD:-full}"
+stamp="$({ cat "$here/livery-plate"; [ ! -f "$hud" ] || cat "$hud"; echo "$size"; env | grep -E '^(PLATE_[A-Z_]+=|FONT=|LABEL=|[A-Z][A-Z0-9_]*=[0-9a-fA-F]{6}$)' | LC_ALL=C sort; } | sum)"
+[ "$(cat "$out/.stamp" 2>/dev/null || true)" = "$stamp" ] || echo "$stamp" > "$out/.stamp"
+[ "$force" = 0 ] || touch "$out/.stamp"
+pool="$(printf '%s\n' "$ids" | sum)"
+if [ "$one" = 0 ] && [ -z "$custom" ] && [ "$out/.done" -nt "$out/.stamp" ] && [ "$(cat "$out/.done")" = "$pool" ]; then
+  echo "$variant wallpapers: up to date"; exit 0
+fi
+
+plate() {   # ORIGINAL ID; written aside and moved so a half-made plate is never picked
+  local dst="$out/wh-$2.jpg" t="$out/.wh-$2.$$.jpg"
+  [ "$dst" -nt "$out/.stamp" ] && return 0
+  if "$here/livery-plate" "$1" "$t" "$size" "wh-$2"; then mv "$t" "$dst"; echo "  plate $variant/wh-$2"
+  else rm -f "$t"; echo "  FAIL  $2" >&2; fi
+}
+export -f plate; export out here size variant
+jobs=$(( $(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4) / 2 )); [ "$jobs" -ge 1 ] || jobs=1
+
+missing=""
 for id in $ids; do
   orig=$(ls "$base/src/wh-$id".* 2>/dev/null | head -1 || true)
-  if [ -z "$orig" ]; then
-    url="$(curl -fsS "https://wallhaven.cc/api/v1/w/$id${key:+?apikey=$key}" | jq -r '.data.path' 2>/dev/null || true)"
-    if [ -z "$url" ] || [ "$url" = null ]; then echo "  skip  $id (not on wallhaven)"; continue; fi
-    orig="$base/src/wh-$id.${url##*.}"
-    curl -fsSL -o "$orig" "$url"
-    echo "  got   $id"
-    sleep 1.4   # wallhaven: 45 requests/min
-  fi
-  dst="$out/wh-$id.jpg"
-  if [ "$force" = 1 ] || [ ! -f "$dst" ]; then
-    "$here/livery-plate" "$orig" "$dst" "$size" "wh-$id"
-    echo "  plate $variant/wh-$id"
-  fi
+  if [ -n "$orig" ]; then printf '%s\0%s\0' "$orig" "$id"; else echo "$id" >> "$out/.missing.$$"; fi
+done | MAGICK_THREAD_LIMIT=2 xargs -0 -n 2 -P "$jobs" bash -c 'plate "$1" "$2"' _
+[ ! -f "$out/.missing.$$" ] || { missing="$(cat "$out/.missing.$$")"; rm -f "$out/.missing.$$"; }
+
+for id in $missing; do
+  url="$(curl -fsS "https://wallhaven.cc/api/v1/w/$id${key:+?apikey=$key}" | jq -r '.data.path' 2>/dev/null || true)"
+  if [ -z "$url" ] || [ "$url" = null ]; then echo "  skip  $id (not on wallhaven)"; continue; fi
+  orig="$base/src/wh-$id.${url##*.}"
+  curl -fsSL -o "$orig.part" "$url" && mv "$orig.part" "$orig" || { rm -f "$orig.part"; echo "  skip  $id (download failed)"; continue; }
+  echo "  got   $id"
+  plate "$orig" "$id"
+  sleep 1.4   # wallhaven: 45 requests/min
 done
+[ "$one" = 0 ] || exit 0
+
+if [ -z "$custom" ]; then
+  # plates of pictures that have left this variant's pool (only ones made here)
+  for f in "$out"/wh-*.jpg; do
+    id="$(basename "$f" .jpg)"; id="${id#wh-}"
+    [ ! -f "$f" ] || printf '%s\n' "$ids" | grep -qx "$id" || { rm -f "$f"; echo "  drop  $variant/wh-$id"; }
+  done
+  echo "$pool" > "$out/.done"
+fi
 echo "$variant wallpapers: $out ($(ls "$out" | wc -l | tr -d ' ') plates at $size)"

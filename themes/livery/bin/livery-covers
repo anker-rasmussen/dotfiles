@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Swatch cards for the picker: a variant's cover plate over its palette.
+#   livery-covers             (re)render cards that are missing or out of date
+#   livery-covers --missing   only the missing ones, so the picker opens fast
+# Cards: ~/.cache/livery/covers/<variant>.png. COVER in a variant names the id.
+set -euo pipefail
+src="${BASH_SOURCE[0]}"
+while [ -L "$src" ]; do d="$(cd "$(dirname "$src")" && pwd)"; src="$(readlink "$src")"; case "$src" in /*) ;; *) src="$d/$src";; esac; done
+here="$(cd "$(dirname "$src")" && pwd)"; root="$(cd "$here/.." && pwd)"
+base="${LIVERY_WALLPAPERS:-$HOME/Pictures/Wallpapers/livery}"
+out="$HOME/.cache/livery/covers"; mkdir -p "$out"
+
+if [ "${1:-}" = --card ]; then
+  v="$2"; set -a; . "$root/variants/$v.sh"; set +a
+  tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+  orig="$(compgen -G "$base/src/wh-${COVER:-none}.*" | head -1 || true)"
+  if [ -n "$orig" ]; then
+    # no overlay: it would be unreadable at this size
+    PLATE_HUD=none "$here/livery-plate" "$orig" "$tmp/p.jpg" 960x600 "wh-$COVER" >/dev/null
+  else
+    magick -size 960x600 "gradient:#$BG3-#$BG" "$tmp/p.jpg"
+  fi
+  magick "$tmp/p.jpg" -resize 320x260^ -gravity center -extent 320x260 \
+    \( -size 64x60 "xc:#$BG" "xc:#$FG" "xc:#$ACCENT" "xc:#$DATA" "xc:#$MUTED" +append \) -append "$tmp/c.png"
+  mv "$tmp/c.png" "$out/$v.png"
+  [ -n "$orig" ] || touch -t 200001010000 "$out/$v.png"   # no picture yet: try again next time
+  exit 0
+fi
+
+for f in "$root"/variants/*.sh; do
+  v="$(basename "$f" .sh)"; c="$out/$v.png"
+  if [ -f "$c" ]; then
+    [ "${1:-}" = --missing ] && continue
+    [ "$c" -nt "$f" ] && [ "$c" -nt "$here/livery-plate" ] && continue
+  fi
+  echo "$v"
+done | xargs -P 6 -I{} "$here/livery-covers" --card {}

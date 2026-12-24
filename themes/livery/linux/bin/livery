@@ -37,8 +37,9 @@ vget() { (set -a; . "$ROOT/variants/$(current).sh"; eval "printf %s \"\${$1:-}\"
 walls() { echo "$WALLROOT/$(current)"; }
 
 restart_waybar() {
-    pkill -x waybar 2>/dev/null || true
-    sleep 0.4
+    # already showing livery's bar: reload it in place, no gap
+    if active && pgrep -ax waybar | grep -q 'themes/livery/'; then pkill -USR2 -x waybar; return 0; fi
+    # launch.sh stops the old bar itself
     setsid -f "$HOME/.config/waybar/launch.sh" >/dev/null 2>&1
 }
 
@@ -73,7 +74,9 @@ set_wall() {
 pick_wall() {
     local cur
     cur="$(readlink "$CACHE/current" 2>/dev/null || true)"
-    find "$(walls)" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.png' \) ! -path "$cur" 2>/dev/null | shuf -n1
+    # skip half-made plates, and plates older than the variant's current look
+    find "$(walls)" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.png' \) ! -name '.*' ! -path "$cur" \
+        \( ! -name 'wh-*' -o -newer "$(walls)/.stamp" \) 2>/dev/null | shuf -n1
 }
 
 # render templates for the current variant and point the apps at them
@@ -110,20 +113,52 @@ apply() {
     swaync-client -rs >/dev/null 2>&1 || true
 }
 
-ensure_walls() {
-    local d; d="$(walls)"
-    if [ -z "$(ls -A "$d" 2>/dev/null)" ]; then
-        # first visit: render in the background, carry on once the first plate lands
-        note "Rendering wallpaper plates for $(current)..."
-        setsid -f nice -n 10 "$ROOT/bin/livery-wallpapers" "$(current)" >"$CACHE/plates.log" 2>&1
-        for _ in $(seq 90); do [ -n "$(ls -A "$d" 2>/dev/null)" ] && break; sleep 1; done
+# rofi grid of swatch cards; prints the chosen variant
+pick_variant() {
+    local all=(default $(variants)) cur=default i sel=0 theme base c="$CACHE/covers"
+    active && cur="$(current)"
+    livery-covers --missing >/dev/null 2>&1 || true
+    base="$(cat "$HOME/.cache/ml4w/hyprland-dotfiles/current_wallpaper" 2>/dev/null || true)"
+    active && base="$(cat "$STATE/prev-wallpaper" 2>/dev/null || true)"
+    if [ -f "$base" ] && [ "$(cat "$c/default.src" 2>/dev/null)" != "$base" ]; then
+        magick "$base[0]" -resize 320x320^ -gravity center -extent 320x320 "$c/default.png" 2>/dev/null && echo "$base" > "$c/default.src"
     fi
-    echo "$d" > "$ML4W/settings/wallpaper-folder"
+    if active; then
+        theme="$(. "$ROOT/variants/$cur.sh"; echo "* { bg: #$BG; fg: #$FG; muted: #$MUTED; accent: #$ACCENT; line: #$LINE; radius: ${RADIUS:-0}px; font: \"${UI_FONT:-$FONT} ${LAUNCH_SIZE:-12}\"; }")"
+    else    # ML4W's own colours, not the last variant's
+col() { local h; h="$(sed -nE "s/^ *$1: *(#[0-9a-fA-F]{6});.*/\1/p" "$HOME/.config/rofi/colors.rasi" 2>/dev/null | head -1)"; printf %s "${h:-$2}"; }
+        theme="* { bg: $(col surface '#131313'); fg: $(col on-surface '#e2e2e2'); muted: $(col outline '#919191'); accent: $(col primary '#ffffff'); line: $(col outline-variant '#474747'); radius: 12px; font: \"Sans 11\"; }"
+    fi
+    for i in "${!all[@]}"; do [ "${all[$i]}" = "$cur" ] && sel="$i"; done
+    i="$(for v in "${all[@]}"; do printf '%s\0icon\x1f%s\n' "$v" "$c/$v.png"; done \
+        | rofi -dmenu -i -no-custom -format i -p livery -theme "$DIR/picker.rasi" -theme-str "$theme" -selected-row "$sel")" || return 1
+    echo "${all[$i]}"
+}
+
+# Runs in the background after a switch, so the desktop changes at once and the
+# picture follows. Gives up if another switch has happened in the meantime.
+wall_step() {
+    local v="$1" f
+    mkdir -p "$(walls)"
+    f="$(readlink "$CACHE/current" 2>/dev/null || true)"
+    case "$f" in "$WALLROOT/$v"/*) [ -f "$f" ] || f="" ;; *) f="" ;; esac
+    [ -n "$f" ] || f="$(pick_wall)"
+    if [ -z "$f" ]; then
+        livery-wallpapers --one "$v" >"$CACHE/plates.log" 2>&1 || true
+        f="$(pick_wall)"
+    fi
+    active && [ "$(current)" = "$v" ] || return 0
+    [ -z "$f" ] || set_wall "$f"
+    nice -n 10 livery-wallpapers "$v" >"$CACHE/plates.log" 2>&1 || true
+    nice -n 10 livery-covers >/dev/null 2>&1 || true
 }
 
 case "${1:-status}" in
 on)
+    exec 9>"$CACHE/switch.lock"; flock 9         # quick switches queue up; the last one wins
+    fresh=0
     if ! active; then
+        fresh=1
         cp "$ML4W/settings/waybar-theme.sh" "$STATE/prev-waybar-theme" 2>/dev/null || true
         cp "$ML4W/settings/wallpaper-folder" "$STATE/prev-wallpaper-folder" 2>/dev/null || true
         cat "$HOME/.cache/ml4w/hyprland-dotfiles/current_wallpaper" > "$STATE/prev-wallpaper" 2>/dev/null || true
@@ -136,15 +171,16 @@ on)
     build
     echo "/livery;/livery" > "$ML4W/settings/waybar-theme.sh"
     echo livery > "$ML4W/settings/dock-theme"
-    "$HOME/.local/bin/matugen" image /dev/null >/dev/null 2>&1 || true
-    ensure_walls
-    f="$(readlink "$CACHE/current" 2>/dev/null || true)"
-    case "$f" in "$(walls)"/*) [ -f "$f" ] || f="" ;; *) f="" ;; esac
-    [ -n "$f" ] || f="$(pick_wall)"
-    [ -n "$f" ] && set_wall "$f"
-    apply
+    walls > "$ML4W/settings/wallpaper-folder"
+    apply 9>&-
+    setsid -f "$0" _walls "$(current)" 9>&- >/dev/null 2>&1
+    # the shim's neutral palette is the same for every variant
+    [ "$fresh" = 0 ] || "$HOME/.local/bin/matugen" image /dev/null >/dev/null 2>&1 9>&- || true
     claude_theme auto
     note "$(vget NOTE_ON)"
+    ;;
+_walls)
+    wall_step "$2"
     ;;
 off)
     rm -f "$STATE/active"
@@ -175,9 +211,7 @@ variant)
     list) for v in $(variants); do [ "$v" = "$(current)" ] && echo "* $v" || echo "  $v"; done; exit 0 ;;
     next) all=($(variants)); cur="$(current)"; want="${all[0]}"
           for i in "${!all[@]}"; do [ "${all[$i]}" = "$cur" ] && want="${all[$(( (i + 1) % ${#all[@]} ))]}"; done ;;
-    pick) sel="$(current)" theme=(-theme "$BUILD/rofi.rasi")
-          active || { sel=default theme=(); }       # off: ML4W's own rofi look, not the last variant's
-          want="$( { echo default; variants; } | rofi -dmenu -p VARIANT "${theme[@]}" -select "$sel")" || exit 0 ;;
+    pick) want="$(pick_variant)" || exit 0 ;;
     esac
     [ "$want" = default ] && exec "$0" off
     [ -f "$ROOT/variants/$want.sh" ] || { echo "unknown variant: $want (have: $(variants | tr '\n' ' '))" >&2; exit 2; }
