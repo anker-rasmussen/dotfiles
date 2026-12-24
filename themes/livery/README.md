@@ -7,7 +7,7 @@ A desktop theme family. One variant file generates everything (bar, launcher, lo
 | `reliquary` | classified terminal guarding an artificial deity: black, bone, signal red, phosphor green | full instrument bar, dossier launcher, specimen lock | `rq` pool, dithered plates, the only one with the full HUD overlay |
 | `phosphor` | glass teletype: one green, IBM 3270 face, no decoration | a line of text, `READY >`, a login prompt | `rq` pool, green dither, status line at the foot |
 | `ossuary` | altarpiece: candle-black, bone, gold, set in a serif | roman numerals and ✠ clock, centred litany, bare lock | `rq` pool in gilt, double-ruled frame with the year |
-| `cute` | stickers in a pastel diary | floating pills, hearts for workspaces, soft card | `cute` pool, pastel wash, diary labels |
+| `washi` | stickers in a pastel diary | floating pills, hearts for workspaces, soft card | `cute` pool, pastel wash, diary labels |
 | `work` | nobody should notice it: graphite, Noto Sans | quiet bar, spotlight launcher, plain clock | `calm` pool, smooth duotone, no overlay |
 | `nocturne` | midnight ink and moonlight | near-empty bar; the centre glyph is tonight's real moon phase | `night` pool, film grain, no overlay |
 | `vellum` | a printed book: warm paper, iron-gall ink, oxblood rubric (goes light) | folio-style bar in words, two-column index, a title page | `etching` pool, tipped in as captioned figures |
@@ -58,6 +58,6 @@ livery-mac variant NAME | list                                # re-render, keep 
 livery-mac wall next                                          # also every 30 min (LaunchAgent)
 ```
 The top-level `install.sh` runs this on Darwin (`LIVERY_BAR=1` for the bar, `SKIP_LIVERY=1` to skip it).
-- Ghostty theme + CRT shader (variants with a shader), starship, JankyBorders in the accent colour, appearance (cute and vellum go light), wallpaper plates.
+- Ghostty theme + CRT shader (variants with a shader), starship, JankyBorders in the accent colour, appearance (washi and vellum go light), wallpaper plates.
 - work profile: no bar and no menu-bar changes; the dark variants only use the office-safe wallpaper subset.
 - home + `--bar`: SketchyBar HUD in the variant's colours; the macOS menu bar auto-hides.

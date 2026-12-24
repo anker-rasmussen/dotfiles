@@ -2,7 +2,7 @@
 # Art belongs to the artists; only the ids are committed.
 # Tags pick which variants use an image (variants/*.sh WALL_TAGS):
 #   rq    reliquary / phosphor / ossuary pool      work  office-safe subset of rq
-#   cute  cute variant                             calm  work variant
+#   cute  washi variant                            calm  work variant
 #   jet   afterburner: jets at dusk, synthwave suns
 #   void  starfarer: ships, stations, nebulae, cockpits
 #   flora orchid                                   etching  vellum

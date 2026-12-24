@@ -30,7 +30,11 @@ fi
 export XDG_RUNTIME_DIR WAYLAND_DISPLAY
 
 variants() { ls "$ROOT/variants" | sed 's/\.sh$//'; }
-current() { cat "$STATE/variant" 2>/dev/null || echo reliquary; }
+current() {
+    local v; v="$(cat "$STATE/variant" 2>/dev/null || echo reliquary)"
+    [ "$v" != cute ] || v=washi      # renamed; machines may still have the old name saved
+    echo "$v"
+}
 active() { [ -e "$STATE/active" ]; }
 note() { notify-send -a livery -u low "$(current | tr a-z A-Z)" "$1" 2>/dev/null || true; }
 vget() { (set -a; . "$ROOT/variants/$(current).sh"; eval "printf %s \"\${$1:-}\"") }

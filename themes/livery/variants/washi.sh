@@ -1,5 +1,5 @@
-# cute: a pastel pixel diary. Light, soft, rounded, still crafted.
-LABEL='CUTE'
+# washi: a pastel pixel diary, held together with paper tape. Light, soft, rounded, still crafted.
+LABEL='WASHI'
 BG=fff6f9 BG2=ffeef4 BG3=fde2ec LINE=f4c9da MUTED=89677b FG=5b4060 HI=3a2540
 ACCENT=ff8fb8 ACCENT_FG=3a2540 DATA=9a7fe0 ALERT=ff4f86 WARN=f2b45a
 ANSI='5b4060 d03068 20805a 9a660e 5c6cb9 9059b7 177c8d fff6f9 a58196 b54d77 317e5d 946911 626dac 895fa9 337a87 ffffff'

@@ -42,6 +42,7 @@ fi
 if [ -z "$VARIANT" ]; then
     VARIANT="$(cat "$HOME/.config/livery/variant" 2>/dev/null || true)"
     [ -n "$VARIANT" ] || { [ "$PROFILE" = work ] && VARIANT=work || VARIANT=reliquary; }
+    [ "$VARIANT" != cute ] || VARIANT=washi      # renamed
 fi
 
 MAC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -100,7 +101,7 @@ link "$B/bordersrc" "$HOME/.config/borders/bordersrc"; chmod +x "$B/bordersrc"
 command -v brew >/dev/null 2>&1 && brew services restart borders >/dev/null 2>&1 || true
 
 echo "==> appearance"
-dark=true; case "$VARIANT" in cute|vellum) dark=false ;; esac
+dark=true; case "$VARIANT" in washi|vellum) dark=false ;; esac
 osascript -e "tell application \"System Events\" to tell appearance preferences to set dark mode to $dark" || true
 # Claude Code's -ansi themes use the terminal palette; follow light/dark (other themes left alone)
 cs="$HOME/.claude/settings.json"
@@ -109,7 +110,7 @@ if [ -f "$cs" ] && command -v jq >/dev/null 2>&1 && jq -e '.theme == "dark-ansi"
     new="$(jq --arg t "$t" '.theme = $t' "$cs")" && printf '%s\n' "$new" > "$cs"
 fi
 case "$VARIANT" in
-    cute) defaults write -g AppleAccentColor -int 6 ;;      # pink
+    washi) defaults write -g AppleAccentColor -int 6 ;;      # pink
     work) defaults write -g AppleAccentColor -int 4 ;;      # blue
     *)    defaults write -g AppleAccentColor -int -1 ;;     # graphite
 esac

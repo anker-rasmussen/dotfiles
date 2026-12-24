@@ -1,4 +1,4 @@
-# orchid: dark plum and dusty rose. Soft like cute, but grown up and after dark.
+# orchid: dark plum and dusty rose. Soft like washi, but grown up and after dark.
 LABEL='ORCHID'
 BG=120d12 BG2=181118 BG3=211821 LINE=352735 MUTED=8e748c FG=e3d3df HI=f7edf4
 ACCENT=d98fb0 ACCENT_FG=120d12 DATA=b9a3d9 ALERT=e0607a WARN=e0b37a

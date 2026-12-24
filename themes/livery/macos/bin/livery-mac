@@ -5,6 +5,7 @@ set -euo pipefail
 here="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 STATE="$HOME/.config/livery"
 variant="$(cat "$STATE/variant" 2>/dev/null || echo reliquary)"
+[ "$variant" != cute ] || variant=washi      # renamed
 profile="$(cat "$STATE/profile" 2>/dev/null || echo home)"
 dir="${LIVERY_WALLPAPERS:-$HOME/Pictures/Wallpapers/livery}/$variant"
 state="$STATE/current-wallpaper"
