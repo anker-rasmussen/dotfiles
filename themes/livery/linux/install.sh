@@ -127,6 +127,9 @@ if [ -f "$HOME/.local/bin/matugen" ] && [ ! -L "$HOME/.local/bin/matugen" ]; the
 fi
 link "$LIN/bin/matugen" "$HOME/.local/bin/matugen"
 
+# waypaper shim: ML4W's monitor listener restores waypaper's picture at login
+if [ -x /usr/bin/waypaper ]; then link "$LIN/bin/waypaper" "$HOME/.local/bin/waypaper"; fi
+
 echo "==> wallpapers"
 # older installs kept fitted originals at the top level; they become plate sources
 W="$HOME/Pictures/Wallpapers/livery"; mkdir -p "$W/src"

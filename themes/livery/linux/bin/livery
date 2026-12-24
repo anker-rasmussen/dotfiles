@@ -4,7 +4,7 @@
 #   livery on | off | status
 #   livery variant [NAME|default|next|pick|list]   default = livery off (your ML4W setup)
 #   livery shader [default|off|static|live|cycle]
-#   livery wall [next|FILE]
+#   livery wall [next|restore|FILE]          restore: redraw the current one
 #   livery plates [--force]                  (re)render this variant's wallpapers
 #   livery lock | launcher
 set -euo pipefail
@@ -17,6 +17,7 @@ WALLROOT="${LIVERY_WALLPAPERS:-$HOME/Pictures/Wallpapers/livery}"
 ML4W="$HOME/.config/ml4w"
 CACHE="$HOME/.cache/livery"
 GHOSTTY_LOCAL="$HOME/.config/ghostty/local.conf"
+ML4W_WALL="$HOME/.cache/ml4w/hyprland-dotfiles/current_wallpaper"   # what ML4W puts back at login
 BTOP_CONF="$HOME/.config/btop/btop.conf"
 mkdir -p "$STATE" "$CACHE"
 export PATH="$ROOT/bin:$PATH"
@@ -73,6 +74,7 @@ set_wall() {
     ln -sfn "$f" "$CACHE/current"
     "$ML4W/scripts/ml4w-wallpaper" "$f" --skip-theming >/dev/null 2>&1 \
         || awww img "$f" --transition-type fade >/dev/null 2>&1 || true
+    if active; then mkdir -p "$(dirname "$ML4W_WALL")"; echo "$f" > "$ML4W_WALL"; fi
 }
 
 pick_wall() {
@@ -165,7 +167,8 @@ on)
         fresh=1
         cp "$ML4W/settings/waybar-theme.sh" "$STATE/prev-waybar-theme" 2>/dev/null || true
         cp "$ML4W/settings/wallpaper-folder" "$STATE/prev-wallpaper-folder" 2>/dev/null || true
-        cat "$HOME/.cache/ml4w/hyprland-dotfiles/current_wallpaper" > "$STATE/prev-wallpaper" 2>/dev/null || true
+        prev="$(cat "$ML4W_WALL" 2>/dev/null || true)"
+        case "$prev" in ""|"$WALLROOT"/*) ;; *) echo "$prev" > "$STATE/prev-wallpaper" ;; esac
         cp "$ML4W/settings/dock-theme" "$STATE/prev-dock-theme" 2>/dev/null || true
     fi
     touch "$STATE/active"
@@ -204,6 +207,7 @@ off)
     if [ -n "$prev" ] && [ -f "$prev" ]; then
         "$ML4W/scripts/ml4w-wallpaper" "$prev" >/dev/null 2>&1 || true
     else
+        rm -f "$ML4W_WALL"      # nothing to go back to: let ML4W pick its default
         restart_waybar
     fi
     swaync-client -rs >/dev/null 2>&1 || true
@@ -236,7 +240,8 @@ shader)
     ;;
 wall)
     arg="${2:-next}"
-    if [ "$arg" = next ]; then f="$(pick_wall)"; else f="$(realpath "$arg")"; fi
+    if [ "$arg" = restore ]; then f="$(readlink "$CACHE/current" || true)"; [ -f "$f" ] || f="$(pick_wall)"
+    elif [ "$arg" = next ]; then f="$(pick_wall)"; else f="$(realpath "$arg")"; fi
     [ -n "$f" ] && [ -f "$f" ] || { echo "no wallpaper found in $(walls) (run: livery plates)" >&2; exit 1; }
     set_wall "$f"
     ;;

@@ -47,6 +47,7 @@ livery plates [--force]                  # (re)render this variant's plates
 - Rendered config lives in `~/.config/livery/build/`; waybar's and the dock's theme dirs, swaync's import, the starship config and a managed block in `~/.config/ghostty/local.conf` all point there. btop gets `~/.config/btop/themes/livery.theme` and `color_theme = "livery"` (the previous value is restored on `off`; open btop windows reload live).
 - Switching between variants reloads waybar in place; wallpaper work happens in the background, cover picture first, and out-of-date plates refresh themselves.
 - `linux/init.lua` is required last from `~/.config/hypr/custom.lua` and is inert unless `~/.config/livery/active` exists.
+- `linux/bin/waypaper`: shim for ML4W's monitor listener, which runs `waypaper --restore` at login and on every monitor plugged in; while livery is active that redraws the current plate (`livery wall restore`).
 - `linux/bin/matugen`: shim that stops ML4W's wallpaper hooks from re-deriving colours while livery is active.
 - The reliquary lock screen shows `~/.config/livery/specimen.png` (a local image, not committed).
 

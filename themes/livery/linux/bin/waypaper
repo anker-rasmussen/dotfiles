@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# LIVERY waypaper shim, installed as ~/.local/bin/waypaper. ML4W runs
+# "waypaper --restore" whenever a monitor appears, login included, which puts
+# waypaper's own saved picture over the livery one. While livery is active a
+# restore brings back the current plate; everything else is a passthrough.
+if [ -e "$HOME/.config/livery/active" ] && [ "${1:-}" = --restore ]; then
+    exec "$HOME/.config/hypr/livery/bin/livery" wall restore
+fi
+exec /usr/bin/waypaper "$@"
