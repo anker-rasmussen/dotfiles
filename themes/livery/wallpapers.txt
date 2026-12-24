@@ -7,29 +7,31 @@
 #   void  starfarer: ships, stations, nebulae, cockpits
 #   flora orchid                                   etching  vellum
 #   night nocturne                                 forge    foundry
+#   crt   phosphor                                 nave     ossuary
+#   draft blueprint
 
 # --- signal / dither / ascii
-5ypy88  rq work
-7jmpy9  rq work
-mlr3x1  rq work
-k8l167  rq work
+5ypy88  rq work crt draft
+7jmpy9  rq work crt draft
+mlr3x1  rq work crt draft
+k8l167  rq work crt
 og7vpm  rq work
 9omgp1  rq
 yq2zwl  rq
-8xzqvo  rq work
-13lyrw  rq work
+8xzqvo  rq work crt
+13lyrw  rq work crt
 
 # --- hud / schematic
-49o92w  rq work
-kxm5v7  rq work
-yqmx5d  rq work
-yx76z7  rq work
-xl8w7l  rq work
-yx7jdk  rq
+49o92w  rq work crt draft
+kxm5v7  rq work draft
+yqmx5d  rq work crt draft
+yx76z7  rq work crt draft
+xl8w7l  rq work crt
+yx7jdk  rq crt
 
 # --- industrial / megastructure (Nihei-adjacent)
 k92pw7  rq
-qr5dql  rq work
+qr5dql  rq work draft
 lqjmjp  rq
 7pm6m3  rq work
 vq75j8  rq work
@@ -38,30 +40,30 @@ e87jk8  rq
 qrr21r  rq
 
 # --- biomechanical
-0w887x  rq
+0w887x  rq nave
 g8mppq  rq
-nkk8j7  rq
+nkk8j7  rq nave
 nroqeq  rq
-nzopvg  rq
+nzopvg  rq nave
 eol1k8  rq
-4de8v3  rq
+4de8v3  rq nave
 vgj8lp  rq
-p2xdym  rq
+p2xdym  rq nave
 8xzywo  rq
 8x3zmk  rq
-o5oomm  rq
-r7zl3j  rq
+o5oomm  rq nave
+r7zl3j  rq nave
 
 # --- techno-gothic / halo
-qrj31d  rq
-xew6xd  rq
-zpvqyj  rq work
+qrj31d  rq nave
+xew6xd  rq nave
+zpvqyj  rq work nave
 zpqz5j  rq
-gwwg5l  rq
+gwwg5l  rq nave
 9d152k  rq
-3zqk8y  rq
+3zqk8y  rq nave
 ly9q5p  rq
-mlo89k  rq
+mlo89k  rq nave
 d8pk1g  rq
 5y7e99  rq
 g87x8l  rq
@@ -89,7 +91,7 @@ vpo7gm  calm
 3qrxw6  calm
 k82ew7  calm
 1qrv33  calm
-9orv6d  calm
+4vyd84  calm
 ogw5jm  calm
 rqy5lm  calm
 8g8eg1  calm
@@ -110,7 +112,7 @@ nm2vyy  jet
 ne6jok  jet
 0wel76  jet
 x1zzj3  jet
-lyw2jq  jet
+e7oe98  jet
 e8r92k  jet
 kw38m7  jet
 eok76w  jet
@@ -227,3 +229,399 @@ jeerzw  forge
 1je8wv  forge
 7p39gy  forge
 4l1lj2  forge
+
+# --- jet: more
+ym86gl  jet
+0wex7q  jet
+431vxv  jet
+4861d1  jet
+4vzl1m  jet
+k93vrd  jet
+ox7wd9  jet
+j5j88q  jet
+nkqq36  jet
+1kvol3  jet
+lmy752  jet
+n69w2q  jet
+01z2yw  jet
+l8w95q  jet
+mp22mk  jet
+lqoegy  jet
+oxw1wp  jet
+d5z9dj  jet
+nege7k  jet
+72j5v9  jet
+l3qwjq  jet
+4oxvw5  jet
+
+# --- void: more
+kwd36d  void
+ox6zrl  void
+5g9ed8  void
+x6e13v  void
+lygg6r  void
+o5d1zm  void
+gw2gyq  void
+zyglwy  void
+3kdl13  void
+l3e33l  void
+28ve6m  void
+r2eg1w  void
+x6pd8z  void
+zmr6qv  void
+4v8m9l  void
+eoj9qr  void
+4ddk8g  void
+e7zqro  void
+0j82jm  void
+3l11zv  void
+dgwl63  void
+
+# --- night: more
+5g22q5  night
+vpyekp  night
+m3dqj8  night
+39go6v  night
+3ld95v  night
+g7l1j7  night
+9doozw  night
+exk2g8  night
+qz9y8r  night
+dpxqvo  night
+d61kgg  night
+x8z9yo  night
+vqjkw5  night
+qzj79q  night
+yqjdpd  night
+212krm  night
+3q5g5v  night
+d61z1m  night
+xlw9e3  night
+7jxkqe  night
+4lgz32  night
+zm6qmw  night
+l3edjp  night
+xee72o  night
+ey7prw  night
+4yxpl7  night
+3qqdg6  night
+oglrv9  night
+l8l9gq  night
+l3y9my  night
+gp62wd  night
+gw22el  night
+858pv2  night
+
+# --- flora: more
+gpk393  flora
+21kz5g  flora
+q6yvdq  flora
+6q336x  flora
+9moo5k  flora
+8o3o7k  flora
+x8lp7z  flora
+3q6kjv  flora
+7j3p19  flora
+j51y8m  flora
+o58o59  flora
+13gqw1  flora
+3q77p6  flora
+4ym1p7  flora
+md7pvy  flora
+433qdv  flora
+3926g3  flora
+nerd38  flora
+49rrgx  flora
+0q6wld  flora
+xlo8o3  flora
+rq2e8m  flora
+0j285m  flora
+g85ded  flora
+3z9ppv  flora
+45o7j1  flora
+4oxx8p  flora
+42k5qg  flora
+475zlo  flora
+5g38q7  flora
+ex986l  flora
+d6jzvg  flora
+qrp87d  flora
+0jdepm  flora
+48kkyo  flora
+4y5qyd  flora
+pok67e  flora
+
+# --- cute: more
+og93m7  cute
+q2yg97  cute
+d65ppm  cute
+6k3ppx  cute
+5ym379  cute
+4ylgl0  cute
+rdz9j1  cute
+lmo76p  cute
+3zy1y9  cute
+28wqwg  cute
+7j3lve  cute
+3q9qky  cute
+96l5xd  cute
+3qkzqv  cute
+9mjoy1  cute
+4gj334  cute
+q6go6l  cute
+k762j7  cute
+x621xo  cute
+vg6dqp  cute
+rr2yow  cute
+l8kmop  cute
+5gym13  cute
+dgeymj  cute
+213edy  cute
+96mp5x  cute
+2y6zl6  cute
+5gk8y8  cute
+vqoo1p  cute
+8grq9o  cute
+e8w56o  cute
+xeprdl  cute
+5yrxr8  cute
+qz6195  cute
+vpz2g5  cute
+lyz3d2  cute
+zyerpj  cute
+lyyg8p  cute
+
+# --- calm: more
+6d8wgq  calm
+48gv20  calm
+47ol30  calm
+28vjgm  calm
+1qkod1  calm
+zx9z8j  calm
+rqgylq  calm
+j8pyvq  calm
+nzjv9g  calm
+4lr9py  calm
+j8zklm  calm
+yjez2l  calm
+po83kj  calm
+rrpp6m  calm
+8x98w2  calm
+qzm89d  calm
+gpmv53  calm
+xe5pxo  calm
+wyzweq  calm
+5wqpd1  calm
+jx83y5  calm
+8g5p52  calm
+85z1o1  calm
+4y25ld  calm
+nm72xm  calm
+4o8rrp  calm
+kxygyd  calm
+47lpy0  calm
+1q3p63  calm
+g7l3l7  calm
+lmo8wp  calm
+nm5p7k  calm
+d5l8zl  calm
+x67j2o  calm
+q638o5  calm
+ym2ell  calm
+2el229  calm
+
+# --- crt: phosphor: old computers, code, wireframes
+y8mrvl  crt
+zyzj1w  crt
+yq769k  crt
+lnzdw4  crt
+ym163k  crt
+472kr3  crt
+4226v6  crt
+48xdp1  crt
+lm6d2r  crt
+476vye  crt
+g8plm3  crt
+vmryw8  crt
+0qmxdd  crt
+9dz1ox  crt
+42kgdg  crt
+lyje9y  crt
+yq2z7x  crt
+1qrwv9  crt
+6l7zv6  crt
+47x3v0  crt
+4v9k3l  crt
+mpg3j1  crt
+3kpw5y  crt
+nrl2yw  crt
+k9r787  crt
+p2kk9j  crt
+g87vqe  crt
+4yzwkn  crt
+nkyexq  crt
+3qqqkv  crt
+y85ojk  crt
+vpppml  crt
+g771we  crt
+vqg9o8  crt
+d63r8g  crt
+r2jedw  crt
+833w52  crt
+e72xqo  crt
+xlge6v  crt
+
+# --- nave: ossuary: cathedrals, gilt, bone
+96g2p8  nave
+0j1roy  nave
+3q2783  nave
+8g7m31  nave
+g8339q  nave
+v9dg78  nave
+jeyo1m  nave
+6lmekx  nave
+48qlr1  nave
+nmvym8  nave
+5gl9j3  nave
+3lo1y6  nave
+eydx7o  nave
+gp82kq  nave
+jex89m  nave
+l8y212  nave
+xllj5l  nave
+nzx9qo  nave
+vgezyp  nave
+mpelxm  nave
+nr5x9q  nave
+9oe6pk  nave
+yx7lpd  nave
+5y3pd8  nave
+9oz79k  nave
+j8qyzm  nave
+48mvd1  nave
+w58wwr  nave
+mdokp8  nave
+gjqoqe  nave
+wy65dq  nave
+lqlkyp  nave
+mpjwl8  nave
+4x3vez  nave
+p26jl3  nave
+kw7x1q  nave
+6qkq27  nave
+
+# --- draft: blueprint: schematics, bridges, engines
+ym8337  draft
+28v6j9  draft
+838wmy  draft
+5w1l85  draft
+nkd1zm  draft
+gwz7vq  draft
+286vr9  draft
+pkxm7p  draft
+v9j235  draft
+j52xvm  draft
+48pk21  draft
+42oljg  draft
+3zvv3d  draft
+2k9eqx  draft
+48rwek  draft
+3k591v  draft
+495pd0  draft
+mlpxrk  draft
+4399kd  draft
+lydogq  draft
+7jwkm9  draft
+qz7dl5  draft
+d82gym  draft
+8g59ly  draft
+je115m  draft
+q6jvjl  draft
+6lw13w  draft
+n68rdw  draft
+qd2wod  draft
+nz3m5o  draft
+0jg3em  draft
+ne83qk  draft
+0ww1kr  draft
+j3d195  draft
+lmqmyq  draft
+vgmgp8  draft
+x83z2l  draft
+g81313  draft
+gp9yql  draft
+2ej1vx  draft
+e7z7x8  draft
+0j1pwm  draft
+
+# --- etching: more
+zx7p1w  etching
+jxxll5  etching
+l85edy  etching
+j5jgrw  etching
+3qrdr6  etching
+eoxlmr  etching
+vgdqmm  etching
+2yz686  etching
+we13qx  etching
+0qqgzd  etching
+nk5kx7  etching
+g83zel  etching
+x1z3xv  etching
+ymzmyk  etching
+2k2rmg  etching
+rq3dmq  etching
+95ey38  etching
+o3yyrp  etching
+xl77vl  etching
+43k73y  etching
+4gxrq0  etching
+0jdxrp  etching
+yqwgxx  etching
+2yxg89  etching
+po5m5p  etching
+72jl5o  etching
+x1p233  etching
+rqwl61  etching
+ym5dyx  etching
+rrerk1  etching
+nz3dry  etching
+dgeyql  etching
+odez59  etching
+01qgxw  etching
+d827dj  etching
+
+# --- forge: more
+4lkry0  forge
+0q1yg7  forge
+73l7e9  forge
+2yv2rm  forge
+72mq8y  forge
+g7w1yd  forge
+v9w7em  forge
+9dqpz1  forge
+g8yo2q  forge
+og127l  forge
+exmjkk  forge
+p912ep  forge
+gwq21q  forge
+47yv53  forge
+76wm5v  forge
+zmxjdy  forge
+r7r3xj  forge
+4lwgwq  forge
+49z8ow  forge
+3kl2j3  forge
+lqq3pr  forge
+dpddwl  forge
+7pr36e  forge
+k7e5w6  forge
+xl5yzv  forge
+399l83  forge
+x6qexo  forge
+8x58jj  forge
+4y26lx  forge
+xl9qjz  forge
+zm9koo  forge
+nr67yj  forge
+43dgjd  forge
