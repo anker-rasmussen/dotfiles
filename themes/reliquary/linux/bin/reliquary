@@ -157,8 +157,9 @@ variant)
     list) for v in $(variants); do [ "$v" = "$(current)" ] && echo "* $v" || echo "  $v"; done; exit 0 ;;
     next) all=($(variants)); cur="$(current)"; want="${all[0]}"
           for i in "${!all[@]}"; do [ "${all[$i]}" = "$cur" ] && want="${all[$(( (i + 1) % ${#all[@]} ))]}"; done ;;
-    pick) sel="$(current)"; active || sel=default
-          want="$( { echo default; variants; } | rofi -dmenu -p VARIANT -theme "$BUILD/rofi.rasi" -select "$sel")" || exit 0 ;;
+    pick) sel="$(current)" theme=(-theme "$BUILD/rofi.rasi")
+          active || { sel=default theme=(); }       # off: ML4W's own rofi look, not the last variant's
+          want="$( { echo default; variants; } | rofi -dmenu -p VARIANT "${theme[@]}" -select "$sel")" || exit 0 ;;
     esac
     [ "$want" = default ] && exec "$0" off
     [ -f "$ROOT/variants/$want.sh" ] || { echo "unknown variant: $want (have: $(variants | tr '\n' ' '))" >&2; exit 2; }
