@@ -46,7 +46,7 @@ if [ "$PLATE_GLITCH" = 1 ]; then
   done
 fi
 
-magick "$in" -resize "${sw}x${sh}^" -gravity center -extent "${sw}x${sh}" +repage "$tmp/fit.png"
+magick "$in" -background black -alpha remove -alpha off -resize "${sw}x${sh}^" -gravity center -extent "${sw}x${sh}" +repage "$tmp/fit.png"
 case "$PLATE_MODE" in
 map)
   # dark variants want a black field: invert images that are mostly bright
