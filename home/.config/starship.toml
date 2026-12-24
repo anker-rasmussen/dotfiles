@@ -17,7 +17,7 @@ format = "[$user]($style)"
 ssh_only = false
 trim_at = "."
 format = "[$hostname]($style)"
-style = "#77736b"
+style = "#7d7970"
 ssh_symbol = "↯"
 
 [directory]
@@ -43,17 +43,17 @@ format = "[$state( $progress_current/$progress_total)]($style) "
 
 [python]
 symbol = "py "
-style = "#77736b"
+style = "#7d7970"
 format = "[$symbol$version( $virtualenv)]($style) "
 
 [nodejs]
 symbol = "js "
-style = "#77736b"
+style = "#7d7970"
 format = "[$symbol$version]($style) "
 
 [rust]
 symbol = "rs "
-style = "#77736b"
+style = "#7d7970"
 format = "[$symbol$version]($style) "
 
 [cmd_duration]
